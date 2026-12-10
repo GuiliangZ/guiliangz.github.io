@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://guiliangz.github.io/sitemap.xml
