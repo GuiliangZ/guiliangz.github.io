@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#122f2a">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-Jxtlnc720GOi138dh+qyJxYHMIg1ZrizpEnwrypHJoY='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Max 画画机器人 · 现场使用手册</title>
 <meta name="description" content="一张照片如何变成一幅线稿？跟着猫咪示例，了解 Max 的接待步骤、开画确认、停止提示和能力边界。">
 <link rel="canonical" href="https://guiliangz.github.io/max-draw/">
@@ -237,6 +237,98 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:350px){.try-row .primary,#guest-qr{font-size:14px;padding:10px 12px}.title .local-only{font-size:11px}}
 @media print{.guide-links,.title .local-only{display:none}}
 
+
+.mx-plot .mx-trace{display:none}
+.mx-plot.mx-in-motion .mx-trace{display:inline}
+.mx-plot.mx-in-motion .mx-guide-cat{opacity:.14;stroke-dasharray:4 14;stroke-width:4}
+.mx-plot.mx-in-motion .mx-still-pen{visibility:hidden}
+.illustration.mx-plot figcaption{position:static;text-align:left;margin:-1px 0 0 6%;font-size:11px;letter-spacing:.04em;color:#b0c8bf}
+.mx-animation-caption{display:flex;align-items:center;justify-content:space-between;gap:14px;width:88%;margin:3px auto 0}
+.mx-animation-caption button{color:var(--lime);display:inline-flex;gap:8px;align-items:center;justify-content:center;min-width:82px;min-height:40px;font:550 14px/1.25 var(--sans);border:1px solid #b5cfac8a;border-radius:24px;white-space:nowrap;flex:none}
+.mx-animation-caption button:hover{color:var(--pine);background:var(--lime);text-decoration:none}
+.mx-animation-caption button:before{display:block;box-sizing:content-box;content:'';width:3px;height:11px;border-inline:3px solid currentColor}
+.mx-animation-caption button[data-state="play"]:before{height:0;width:0;border:6px solid transparent;border-right:0;border-left:10px solid currentColor}
+.mx-animation-caption button[data-state="replay"]:before{content:'↻';font:19px/1 var(--sans);width:auto;height:auto;border:0}
+.mx-step{flex:1;min-width:0;color:#f8f9ee;font:500 14px/1.4 var(--sans);letter-spacing:.01em}
+.mx-step>div{display:flex;gap:5px;margin-top:8px}
+.mx-step i{display:block;flex:1;height:3px;background:#ffffff30;border-radius:9px;overflow:hidden}
+.mx-step i:first-child{flex:1.5}
+.mx-step i:before{content:'';display:block;background:var(--lime);height:100%;transform-origin:left;transform:scaleX(var(--mx-left,0))}
+@media(max-width:420px){.mx-animation-caption{gap:10px;width:94%}.mx-animation-caption button{min-width:74px}.mx-step{font-size:13px}.illustration.mx-plot figcaption{margin-left:3%}}
+@media print{.mx-animation-caption,.mx-plot.mx-in-motion .mx-trace{display:none!important}.mx-plot.mx-in-motion .mx-guide-cat{opacity:1;stroke-dasharray:none;stroke-width:6}.mx-plot.mx-in-motion .mx-still-pen{visibility:visible}}
+
+
+/* Max — inline illustrated field guide */
+.mx-story{--mx-olive:#dfeea6;--mx-green:#235f4d;--mx-edge:#ccdad0;--mx-sheet:#f4f7eb;margin:24px 0;border:1px solid var(--mx-edge);border-radius:18px;background:#fff;overflow:hidden;scroll-margin-top:20px;min-width:0}
+.mx-stage{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:stretch}
+.mx-view{display:grid;align-items:center;position:relative;overflow:hidden;background-color:var(--mx-sheet);background-image:radial-gradient(#a7b9976b .85px,transparent .95px);background-size:16px 16px;min-width:0;padding:12px 6%;isolation:isolate}
+.mx-view>svg{width:100%;max-width:490px;justify-self:center;overflow:visible;font-family:var(--sans);font-weight:600;line-height:1}
+.mx-copy{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:26px clamp(24px,3.1vw,48px);color:var(--ink);min-width:0}
+.mx-label{display:flex;align-items:center;gap:9px;color:var(--mx-green);font-size:13px;line-height:1.4;font-weight:650;letter-spacing:.06em}
+.mx-label:before{content:"";display:block;border:6px solid transparent;border-right:0;border-left:9px solid currentColor}
+.mx-no{margin-left:auto;font:600 13px/1.45 ui-monospace,monospace;letter-spacing:.06em}
+.mx-head{font-weight:660;font-size:clamp(21px,2vw,28px);line-height:1.35;letter-spacing:-.025em}
+.mx-explain{color:var(--muted);font-size:15px;line-height:1.72;min-height:5.16em;overflow-wrap:anywhere}
+.mx-story button{text-align:center;font-size:14px;line-height:1.45;font-weight:600;cursor:pointer;color:var(--mx-green);padding:9px 13px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px}
+.mx-story button:focus-visible{outline-offset:-3px}
+.mx-story button:hover{text-decoration:none;background-color:#eaf1e7}
+.mx-controls{display:flex;gap:6px;align-items:center}
+.mx-story .mx-go{color:#fff;background:var(--pine);padding-inline:17px;min-width:94px}
+.mx-story .mx-go:hover{background:#285846}
+.mx-story button svg{height:16px;width:16px}
+.mx-tabs{border-top:1px solid var(--mx-edge);display:grid;grid-template-columns:repeat(var(--steps),minmax(0,1fr));gap:6px;padding:9px}
+.mx-tabs button{font-size:15px;position:relative;overflow:hidden;min-width:0;padding:10px 4px;gap:6px}
+.mx-tabs button[aria-pressed=true]{background:#e6efdb;color:#153f33}
+.mx-tabs button[aria-pressed=true]:before{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--mx-green);transform-origin:left;transform:scaleX(var(--mx-fill,1))}
+.mx-tabs span{font:500 12px/1 ui-monospace,monospace;opacity:.82}
+.mx-story[data-guide="stop"]{--mx-sheet:#fff4e9;--mx-edge:#e7cec2;--mx-green:#88392a}
+.mx-story[data-guide="stop"] .mx-tabs button[aria-pressed=true]{background:#fff0e6;color:#793023}
+.mx-story[data-guide="stop"] .mx-go{background:#71352a}
+.mx-story[data-guide="stop"] .mx-head{color:#80372a}
+.mx-story[data-guide="guest"]{--mx-sheet:#173e35;--mx-edge:#c0d1c4}
+.mx-story[data-guide="guest"] .mx-view{background-image:radial-gradient(#aec89e45 .85px,transparent .95px)}
+.mx-story[data-guide="guest"] .mx-copy{background:#fffcf3}
+.mx-story[data-guide="field"]{--mx-sheet:#eff2e4}
+.mx-quick{display:inline-flex;align-items:center;gap:6px}
+#desk .quick .mx-quick{color:var(--pine);background:#e2eead;border-color:#cddd9f}
+.mx-quick svg{width:15px}
+.mx-notify{display:flex;gap:15px;align-items:center;margin:14px 0;padding:13px 16px;background:#edf3e5;border-radius:12px;font-size:14px;line-height:1.6}
+.mx-notify svg{width:108px;flex-shrink:0}
+.mx-notify b{display:block}
+.mx-queue{margin-top:-8px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;border-radius:13px;padding:16px 20px;background:#ebf0df;color:#254939;font-size:14px;line-height:1.5}
+.mx-queue output{font-size:17px;font-weight:620}
+.mx-queue label{display:flex;align-items:center;gap:8px;font-weight:600}
+.mx-queue select{font:inherit;cursor:pointer;border:1px solid #b1c1ad;border-radius:6px;background:#fff;color:#16342b;padding:8px 10px}
+.mx-people{display:flex;gap:3px;flex:1;justify-content:center}
+.mx-people svg{width:20px;color:#b9c9b2}
+.mx-people svg.mx-in{color:#235f4d}
+.mx-queue small{color:#496154;font-size:13px}
+@media(max-width:960px){
+ .mx-copy{padding:22px;gap:10px}.mx-view{padding-inline:3.5%}.mx-tabs button{font-size:14px}
+ .mx-queue small{flex-basis:100%}.mx-explain{min-height:6.88em}
+}
+@media(max-width:740px){
+ .mx-story{margin:18px 0;border-radius:14px}.mx-stage{display:flex;flex-direction:column}
+ .mx-view{padding:10px 4%}.mx-view>svg{max-width:390px}.mx-copy{padding:17px 18px 14px;gap:8px}
+ .mx-head{font-size:21px}.mx-explain{font-size:14px;min-height:5.16em}
+ .mx-story button{min-height:40px}.mx-tabs{gap:4px;padding:7px}
+ .mx-tabs button{font-size:14px;padding:8px 2px;gap:4px}.mx-tabs span{font-size:11px}
+ .mx-tabs:has(>:nth-child(5)){grid-template-columns:repeat(3,1fr)}
+ .mx-queue{gap:10px;padding:12px 14px}.mx-people{order:1;flex-basis:100%}.mx-queue small{order:2}
+ .mx-queue output{font-size:15px}.mx-notify{gap:8px;padding:10px;font-size:13px}.mx-notify svg{width:78px}
+}
+@media(max-width:420px){
+ .mx-story .mx-tabs button{font-size:13px}.mx-tabs:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mx-copy{padding-inline:14px}.mx-explain{min-height:6.88em}.mx-label{font-size:12px}.mx-controls{gap:4px}
+ .mx-story .mx-controls button{padding-inline:10px;font-size:13px;min-width:0}
+}
+@media(max-width:350px){.mx-head{font-size:19px}.mx-tabs span{display:none}.mx-label{letter-spacing:0}.mx-view{padding-inline:2%}.mx-story .mx-controls button{gap:4px;padding-inline:8px}}
+@media print{.mx-story,.mx-quick,.mx-queue,.mx-notify{display:none!important}}
+
+@media(max-width:550px){
+ #desk .quick:has(.mx-quick){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ #desk .quick:has(.mx-quick) a{display:flex;align-items:center;justify-content:center}
+}
 </style>
 </head>
 <body id="top">
@@ -464,5 +556,477 @@ $('print').onclick=()=>window.print();
 let folded=[];
 window.addEventListener('beforeprint',()=>{folded=Array.from(document.querySelectorAll('details:not([open])'));folded.forEach(d=>d.open=true)});
 window.addEventListener('afterprint',()=>folded.forEach(d=>d.open=false));
+
+;(()=>{
+function maxDrawHero(figure) {
+ const noop=()=>{};
+ if(!figure||figure.classList.contains('mx-plot'))return noop;
+ const sheet=figure.querySelector('svg > g:last-of-type');
+ const ink=sheet?.querySelector('g[stroke-width="6"]'), pen=sheet?.lastElementChild;
+ const caption=figure.querySelector('figcaption');
+ if(!ink||!pen||!caption||!ink.isConnected)return noop;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const clone=ink.cloneNode(false), marker=pen.cloneNode(true);
+ const captions=['先勾出猫脸轮廓','抬笔换位，画出表情','最后添上四根胡须','线稿完成'];
+ const layer=document.createElementNS(ink.namespaceURI,'g');
+ layer.setAttribute('class','mx-trace');
+ layer.setAttribute('aria-hidden','true');
+ layer.append(clone,marker);
+ sheet.appendChild(layer);
+ const penShadow=marker.firstElementChild;
+ // Split the original compound path at its pen lifts. Coordinates use the cat's local frame.
+ const paths=[ink.firstElementChild.getAttribute('d'),
+  'M254 316q38-49 76 0','M470 316q38-49 76 0','M374 354h52l-26 21Z',
+  'M400 375q-30 46-73 14','M400 375q30 46 73 14','M206 354l-97-15',
+  'M206 383l-97 9','M594 354l97-15','M594 383l97 9'];
+ let deadline=0,from={x:148.5,y:176};
+ const strokes=paths.map((d,i)=>{
+  const path=ink.firstElementChild.cloneNode(false);
+  path.setAttribute('d',d);
+  clone.appendChild(path);
+  const length=path.getTotalLength();
+  path.style.strokeDasharray=(length+1)+' '+(length+1);
+  function point(p){
+   const q=path.getPointAtLength(p*length);
+   return {x:61+.5*q.x,y:36+.5*q.y};
+  }
+  const to=point(0);
+  const begin=deadline;
+  const down=begin+(i?145+Math.hypot(to.x-from.x,to.y-from.y)*1.18:160);
+  deadline=down+(i?195+1.85*length:3800);
+  const stroke={path,length,point,begin,down,end:deadline,from,to};
+  from=point(1);
+  return stroke;
+ });
+ const duration=deadline+350;
+ figure.classList.add('mx-plot');
+ pen.classList.add('mx-still-pen');
+ ink.classList.add('mx-guide-cat');
+ const bar=document.createElement('div');
+ bar.className='mx-animation-caption';
+ bar.innerHTML='<div class="mx-step"><span></span><div aria-hidden="true"><i></i><i></i><i></i></div></div><button type="button"></button>';
+ const line=bar.querySelector('span'),button=bar.querySelector('button');
+ const tracks=[...bar.querySelectorAll('i')];
+ const boundaries=[0,strokes[1].begin,strokes[6].begin,duration];
+ caption.before(bar);
+ let elapsed=motion.matches?duration:0,running=!motion.matches,frame=0,last=0,stage=-1,visible=true,disposed=false;
+ function label(){
+  const name=running?'暂停':elapsed<duration?'继续':motion.matches&&stage<0?'播放':'重播';
+  button.textContent=name;
+  button.dataset.state=running?'pause':name==='重播'?'replay':'play';
+  button.setAttribute('aria-label',name+'猫咪线稿动画');
+ }
+ const clamp=t=>Math.max(0,Math.min(t,1));
+ function render(){
+  const index=elapsed>=duration?3:elapsed>=boundaries[2]?2:elapsed>=boundaries[1]?1:0;
+  if(index!==stage){
+   stage=index;
+   line.textContent=captions[stage];
+   figure.classList.toggle('mx-in-motion',stage<3);
+  }
+  tracks.forEach((track,i)=>track.style.setProperty('--mx-left',clamp((elapsed-boundaries[i])/(boundaries[i+1]-boundaries[i])).toFixed(4)));
+  if(stage===3)return;
+  let nib,lift=0;
+  for(const stroke of strokes){
+   const {path,length,begin,down,end,from,to}=stroke;
+   const progress=clamp((elapsed-down)/(end-down));
+   if(!progress){
+    path.style.visibility='hidden';
+    if(elapsed>=begin){
+     const t=(elapsed-begin)/(down-begin),mix=t*t*(3-2*t);
+     lift=Math.sin(t*Math.PI);
+     nib={x:from.x+(to.x-from.x)*mix,y:from.y+(to.y-from.y)*mix};
+    }
+   }else{
+    path.style.visibility='visible';
+    path.style.strokeDashoffset=length*(1-progress);
+    if(elapsed<end)nib=stroke.point(progress);
+   }
+  }
+  if(!nib){
+   const t=clamp((elapsed-deadline)/350);
+   lift=Math.sin(t*Math.PI);
+   nib={x:from.x+(409-from.x)*t,y:from.y+(231-from.y)*t};
+  }
+  const tilt=Math.min(46,11+(nib.y-80)*.24);
+  marker.setAttribute('transform','translate('+nib.x+' '+(nib.y-8*lift)+') rotate(-'+tilt+')');
+  penShadow.setAttribute('transform','translate('+(-5*lift)+' '+(5*lift)+')');
+ }
+ function tick(now){
+  frame=0;
+  if(disposed||!running||document.hidden||!visible)return;
+  if(last)elapsed=Math.min(duration,elapsed+Math.min(80,now-last));
+  last=now;
+  render();
+  if(elapsed===duration){running=false;label();return}
+  frame=requestAnimationFrame(tick);
+ }
+ function sync(){
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;last=0;
+  if(!disposed&&running&&!document.hidden&&visible)frame=requestAnimationFrame(tick);
+ }
+ button.onclick=()=>{
+  if(elapsed===duration)elapsed=0;
+  running=!running;
+  render();label();sync();
+ };
+ const reduce=()=>{if(motion.matches){elapsed=duration;running=false;render();label();sync()}};
+ const io=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting&&entry.intersectionRatio>=.12;
+  sync();
+ },{threshold:[0,.12]}):null;
+ io?.observe(figure);
+ document.addEventListener('visibilitychange',sync);
+ motion.addEventListener?.('change',reduce);
+ label();render();sync();
+ return ()=>{
+  disposed=true;sync();io?.disconnect();
+  document.removeEventListener('visibilitychange',sync);
+  motion.removeEventListener?.('change',reduce);
+  layer.remove();bar.remove();
+  figure.classList.remove('mx-plot','mx-in-motion');
+  ink.classList.remove('mx-guide-cat');pen.classList.remove('mx-still-pen');
+ };
+}
+
+
+// Each plate is an illustration. Playback only changes this drawing.
+function mountMaxLessons(){
+ const node=(s,parent=document)=>parent.querySelector(s),el=(tag,cl)=>{const a=document.createElement(tag);a.className=cl;return a};
+ const disposers=[], motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const hero=node('.illustration');
+ if(hero&&typeof maxDrawHero==='function')disposers.push(maxDrawHero(hero));
+ if(!node('#enter'))return ()=>disposers.forEach(f=>f?.());
+ const isTeam=!!node('#desk'),engineer=!!node('#trials');
+ const ink='#173c32',green='#32775e',mute='#507369',white='#fffef8',grass='#dfeeaa',clay='#bc6441',gold='#f3ce89',rust='#923b27',peach='#ffdfce',mist='#e4efde';
+ const box=(x,y,w,h,fill=white,r=9,line='none',sw=1.8)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+line+'" stroke-width="'+sw+'"/>';
+ const circ=(x,y,r,fill=ink,line='none',w=1.5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+line+'" stroke-width="'+w+'"/>';
+ const path=(d,c=ink,w=2.6,attrs='')=>'<path d="'+d+'" stroke="'+c+'" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+w+'" '+attrs+'/>';
+ const text=(x,y,s,size=16,fill=ink,weight=600,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-weight="'+weight+'" font-size="'+size+'" fill="'+fill+'">'+s+'</text>';
+ const group=(x,y,s,z=1,angle=0)=>'<g transform="translate('+x+' '+y+') rotate('+angle+') scale('+z+')">'+s+'</g>';
+ const fx=(type,content,start=0,ms=650)=>'<g data-fx="'+type+'" data-delay="'+start+'" data-ms="'+ms+'">'+content+'</g>';
+ const draw=(d,c=ink,w=3,t=0,ms=800)=>fx('ink',path(d,c,w,'pathLength="1"'),t,ms);
+ const pill=(x,y,w,s,bg=ink,c=white,size=15)=>group(x,y,box(-w/2,-16,w,32,bg,16)+text(0,5,s,size,c));
+ const tick=(x,y,t=0,bg=green)=>group(x,y,fx('pop',circ(0,0,15,bg),t,360)+draw('M-7 0l5 5 10-11',white,3,t+200,350));
+ const arrow=(x,y,dx,t=0,c=green)=>group(x,y,draw('M0 0H'+dx,c,2.8,t,470)+draw('M'+(dx-7)+' -6l7 6-7 6',c,2.8,t+380,210)+fx('travel',circ(0,0,4,c),t+400,750),dx/40);
+ const scaledCat=(s=ink,fill='none',ani=false,delay=0)=>{
+  const face='M-58 -13L-60 -58L-25 -34Q0 -41 25 -34L60 -58L58 -13C95 65 -95 65 -58 -13Z', eyes='M-37 -4q10 -12 20 0M17 -4q10 -12 20 0',nose='M-6 5H6L0 11Z M0 11Q-8 23 -17 15M0 11Q8 23 17 15',beard='M-50 7l-26 -5M-50 15l-25 5M50 7l26 -5M50 15l25 5';
+  const pen=(d,t,ms)=>ani?draw(d,s,3.6,delay+t,ms):path(d,s,3.6);
+  return (fill!=='none'?'<path fill="'+fill+'" d="'+face+'"/>':'')+pen(face,0,1550)+pen(eyes,1550,460)+pen(nose,2010,500)+pen(beard,2510,640)
+ };
+ const cat=(x,y,z=1,c=ink,filled=false,ani=false,d=0)=>group(x,y,scaledCat(c,filled?gold:'none',ani,d),z);
+ const photo=(x,y,z=1,angle=-5)=>group(x,y,box(-83,-68,166,144,'#09251c29',7)+box(-86,-72,166,144,white,7,ink,2)+box(-77,-63,148,114,'#b6dbc8',3)+circ(47,-38,13,'#fff8be')+cat(0,4,.9,ink,true)+box(-19,59,34,3,mute),z,angle);
+ const page=(x,y,z=1,body='',angle=0)=>group(x,y,box(-97,-74,206,160,'#0d35261c',4)+box(-103,-80,206,160,white,4,ink,1.7)+path('M-92 -60v-9h10 M82 -69h10v9 M-92 60v9h10 M82 69h10v-9',mute,1.2)+body,z,angle);
+ const pencil=(x,y,angle=-48,c=ink)=>group(x,y,'<path d="M0 0 24 -8v16Z" fill="#e3b577"/>'+path('M0 0h6',c,3)+box(21,-9,69,18,c,4)+box(28,-9,4,18,gold,0)+box(39,-5,40,2,'#ffffff60'),1,angle);
+ const tablet=(x,y,body='',z=1)=>group(x,y,box(-86,-76,172,160,ink,13)+box(-78,-66,156,140,white,7)+circ(0,-71,1.8,'#9fb5a7')+body,z);
+ const mobile=(x,y,body='',z=1)=>group(x,y,box(-53,-91,106,182,ink,18)+box(-47,-85,94,170,white,13)+box(-12,-81,24,5,ink,3)+box(-15,75,30,3,ink,2)+body,z);
+ const mac=(x,y,body='',z=1)=>group(x,y,box(-95,-67,190,127,ink,10)+box(-87,-59,174,111,white,4)+box(-109,57,218,12,ink,6)+box(-20,58,40,3,'#b5c8b4',3)+body,z);
+
+ const ticket=(x,y,z=1)=>group(x,y,box(-86,-41,172,82,grass,10,ink,2)+path('M-17 -34v68',mute,1.4,'stroke-dasharray="4 5"')+cat(-52,2,.37)+text(32,-2,'# 07',25)+text(32,23,'MOMO',14,mute),z);
+ const scan=(x,y,w=120,t=0)=>group(x,y,fx('scan',box(-w/2,-1,w,3,clay,2),t,1150));
+ const person=(x,y,c=green,z=1)=>group(x,y,circ(0,-19,12,c)+'<path d="M-21 22v-8a21 20 0 1 1 42 0v8Z" fill="'+c+'"/>',z);
+ const strokeCard=(x,y,t=0)=>group(x,y,box(-60,-70,120,140,white,8,ink)+box(-25,-77,50,17,gold,5,ink)+[0,1,2].map(i=>group(0,i*33-33,box(-42,-8,16,16,mist,3,green)+box(-14,-4,52,7,'#91ad9b',3)+draw('M-39 -1l4 5 11-14',green,3,t+500*i,350))).join(''));
+ const choices=(x,y,rows,sel)=>group(x,y,rows.map((s,i)=>group(0,i*42,box(-65,-16,130,32,sel===i?grass:mist,7)+text(0,5,s,16))).join(''));
+ const tap=(x,y,t)=>group(x,y,fx('tap',circ(0,0,14,'none',clay,3),t,760)+fx('tapDot',circ(0,0,6,clay,white,2),t+75,510));
+ const entered=(i)=>{
+  const pc=mac(86,103,text(0,-23,'Mac',23)+box(-62,-7,124,32,mist,5)+text(0,15,'当天站点',18),.74);
+  const stand=tablet(245,103,cat(0,-10,.68)+pill(0,48,125,'Get drawn',grass,ink,18),.69);
+  const remote=mobile(385,103,text(0,-43,'Host',18)+ticket(0,-7,.45)+pill(0,45,80,'# 07',grass,ink,18),.81);
+  return [pc,stand,remote].map((s,j)=>'<g opacity="'+(j===i?1:.47)+'">'+(j===i?fx('up',s,0,540):s)+'</g>').join('')+
+   (i===1?arrow(163,103,24,320):i===2?arrow(306,103,35,320):'')+
+   (i===0?tick(145,64,700):i===1?tap(276,139,970):tap(397,141,940))+
+   ['开站检查','拍照排队','核对开画'].map((s,j)=>text([86,245,385][j],208,s,18,i===j?ink:mute,i===j?750:500)).join('');
+ };
+ // The two pens follow the same paths that are progressively revealed.
+ const twoPens=(fields=false)=>{
+  const travel=side=>{
+   const paths=['M0 -37.5Q-12.5 -37.5 -25 -34L-60 -58L-58 -13C-66.5 26 -33.25 45.5 0 45.5','M-37 -4q10 -12 20 0','M0 5H-6L0 11Q-8 23 -17 15','M-50 7l-26 -5','M-50 15l-25 5'];
+   const penColor=fields?(side?clay:green):'#4c816c';
+   const body=paths.map(d=>path(d,ink,3.6,'pathLength="1"')).join('')+'<g data-nib>'+group(0,0,pencil(0,0,-137,penColor),.77)+'</g>';
+   return '<g data-track="pen" transform="translate(0 7) scale('+(side?'-1':'1')+' 1)">'+body+'</g>'
+  };
+  return travel(false)+travel(true)
+ };
+ const reception=i=>{
+  const arr=[
+   ()=>fx('slide',photo(105,112,1,-8))+arrow(201,112,43,520,grass)+tablet(342,109,fx('pop',photo(2,-10,.68,0),910)+pill(0,55,141,'Choose a photo',grass,ink,15))+tap(394,164,1780),
+   ()=>tablet(107,109,cat(0,-4,.85,ink,false,true)+pill(0,55,129,'Send to Max',grass,ink))+tap(152,164,2920)+arrow(207,111,36,3100,grass)+fx('up',ticket(348,111,1.05),3570),
+   ()=>fx('slide',ticket(115,99,1.04))+text(115,179,'客人票号',18,white)+draw('M208 99H279',grass,2.3,550,700)+mobile(337,110,text(0,-50,'At the robot',13)+ticket(0,-8,.47)+text(0,36,'Station',15)+text(0,55,'ready',15))+tick(389,82,1400),
+   ()=>path('M21 49v144h200',grass,5)+fx('paper',page(124,112,.92,path('M-68 -54H68',green,2)+text(0,-29,'页脚朝 Max',17)+text(0,15,'Letter',25)+text(0,43,'横向放纸',17)),10,1100)+arrow(238,114,43,1350,grass)+mobile(355,111,text(0,-44,'# 07',19)+text(0,-11,'Start drawing',13)+box(-41,7,82,32,mist,7)+group(-41,7,fx('grow',box(0,0,82,32,grass,7),2550,1000))+text(0,28,'Hold to start',12)+text(0,59,'约 1 秒',14))+tap(387,140,2460),
+   ()=>page(230,112,1.22,path('M0 -65v130','#c5cebe',1,'stroke-dasharray="3 5"')+twoPens())+group(154,215,box(0,0,152,4,'#608274')+fx('grow',box(0,0,152,4,grass),500,3170)),
+   ()=>fx('slide',page(130,111,1,cat(0,9,1),-5))+scan(129,111,160,680)+tick(218,56,1840)+fx('up',text(348,79,'Finished',23,white)+pill(348,119,150,'检查纸面',grass,ink,18)+text(348,167,'再交给客人',17,white),2200)
+  ];
+  return arr[i]()
+ };
+
+
+ const stopSigns=i=>{
+  const a=['Stopping…','Not stopped','Stopped'][i],b=['仍可能在动','还没确认','仍须看双臂'][i];
+  return group(107,114,box(-90,-78,180,156,white,14,ink,3)+box(-78,-67,156,24,peach,6)+text(0,-50,'示例画面',14,rust)+text(0,-6,a,21,rust)+text(0,54,b,17)+fx('grow',box(-49,15,98,5,clay),200,770))+
+   draw('M252 31V203',rust,3,0,1100)+
+   fx('retreat',person(336,92,clay,1.5),180,1350)+fx('retreat',person(398,102,ink,1.2),310,1350)+
+   draw('M282 150h114m-11-10 11 10-11 10',rust,3,350,850)+text(350,192,'保持距离',19,rust);
+ };
+ const selectMode=i=>{
+  const manual=i===1,old=i===2;
+  return fx('up',mobile(67,95,ticket(0,-27,.5)+text(0,21,old?'只展示':'核对图号',17)+text(0,49,old?'不开画':'# 07',18),.79),0,400)+
+   (old?fx('pop',circ(143,92,15,peach)+path('M137 86l12 12m0-12-12 12',rust,3),280):arrow(116,92,40,330))+
+   fx('up',mac(232,94,text(0,-15,['按图号提交','读回核对','用旧流程'][i],20)+pill(0,21,139,['Mac','工程师','工程师'][i],grass,ink,20),.68),840)+
+   arrow(313,92,35,1750)+fx('up',page(403,93,.47,cat(0,8,1)),2270)+
+   (manual?group(30,185,box(0,0,400,33,white,8,ink)+fx('grow',box(1,1,238,31,grass,7),100,1420)+group(240,1,fx('grow',box(0,0,159,31,peach,7),1570,990))+text(118,22,'60 秒内核对并执行',16)+text(320,22,'再等 ≥ 40 秒',16,rust)):pill(230,194,old?285:320,old?'队伍不会自动转给旧流程':'主持人确认后，按本张图的编号提交',ink,white,16));
+ };
+ const quality=i=>{
+  if(i===0)return fx('up',photo(95,115,1,-6))+arrow(193,113,47,500)+page(350,116,.89,cat(0,10,1,ink,false,true,930));
+  if(i===1)return page(230,112,1.22,box(-87,-60,87,123,'#e6efdc',0)+box(0,-60,87,123,'#f8e5c3',0)+path('M0 -61v124',mute,1.5,'stroke-dasharray="4 5"')+twoPens(true))+text(48,180,'左区',18,green)+text(412,180,'右区',18,rust);
+  const seam=i===2;
+  const pair =group(230,100,
+    '<clipPath id="mx-cut-a"><rect x="-80" y="-77" width="80" height="150"/></clipPath><clipPath id="mx-cut-b"><rect x="0" y="-77" width="80" height="150"/></clipPath>'+
+    '<g clip-path="url(#mx-cut-a)">'+cat(0,0)+'</g><g clip-path="url(#mx-cut-b)">'+(seam?fx('slip',cat(0,0),500,800):cat(0,0,'1','#acb8ad'))+'</g>'+
+    (seam?path('M0 -51v110',clay,1.3,'stroke-dasharray="3 4"'):fx('pop',box(44,1,17,25,white,0),350)),1.32);
+  return page(230,104,1.17)+pair+fx('pop',circ(seam?230:299,seam?159:118,26,'none',clay,3),1480)+draw(seam?'M247 179l44 23h26':'M320 133l53 42v15',clay,2,1880,430)+fx('up',text(388,212,seam?'两半没对齐':'墨淡、断线',17,rust),2200);
+ };
+ const passing=i=>{
+  if(i===0)return fx('slide',ticket(85,105,.85))+path('M192 38v151',clay,3,'stroke-dasharray="5 7"')+fx('pop',pill(194,188,98,'停收',peach,rust,17),390)+page(324,104,.9,cat(0,8))+tick(398,49,1250);
+  if(i===1)return mac(127,114,choices(0,-22,['当日汇总','清理目录'],0)+tick(66,-22,430)+tick(66,20,1170),.9)+arrow(237,112,43,1490)+fx('up',strokeCard(364,111,1900),1700);
+  return fx('slide',person(65,100,green,1.5))+fx('up',person(127,100,green,1.5),210)+text(95,174,'两人取笔',17)+arrow(175,106,38,970)+fx('up',pencil(250,145,-86)+pencil(283,145,-86),1110)+fx('up',box(223,122,89,57,ink,8)+text(267,156,'收好',17,white),1500)+fx('slide',strokeCard(391,114,2260),1920);
+ };
+ const field=i=>{
+  if(i===0)return mac(124,109,choices(0,-27,['当天档位','站点地址'],0),.91)+arrow(233,109,44,600)+fx('up',mobile(350,110,text(0,-42,'当班',17)+text(0,-15,'主持人',18)+tick(0,25,1460)),1010);
+  if(i===1)return engineer?fx('slide',person(50,100,green)+person(107,100,ink)+person(164,100,clay))+text(107,167,'三人准备',17)+page(323,112,1.05,draw('M-57 -22v42M57 -22v42',ink,3,650,750)+path('M0 -44v85',mute,1.5,'stroke-dasharray="3 5"')+draw('M-30 0h60',ink,3,1150,660))+scan(323,111,147,1920):entered(1);
+  if(i===2)return engineer?quality(2):fx('slide',ticket(126,111,1.05))+arrow(232,111,39,650)+mobile(350,111,ticket(0,-17,.47)+tick(0,31,1300));
+  return strokeCard(107,118,0)+arrow(192,111,52,1200)+mac(341,113,text(0,-12,'保存记录',21)+tick(0,22,1940),.84)
+ };
+ const routes=i=>{
+  const labels=['公开体验','岗位工具','现场排队','私下交接'],dest=['只在本机','选岗位','当天站点','当班人员'];
+  return mac(118,111,cat(0,-7,.57)+text(0,36,labels[i],20),.93)+arrow(229,111,53,450)+fx('up',mobile(355,112,(i===0?cat(0,-11,.47):i===2?ticket(0,-16,.47):person(0,-12,green,.8))+text(0,41,dest[i],16)),1100)+tick(396,46,1750);
+ };
+ const chapters=[
+  ['field',engineer?'工程师值班演示':'主持人值班演示',field,[
+   ['定档',engineer?'先和负责人确认档位':'先问清今天用哪一档',engineer?'根据现场彩排结果选流程，再把当天站点地址和档位私下交给主持人。':'和工程师核对当天档位、网址和停止分工。上面的选项只会切换说明。'],
+   ['准备',engineer?'量笔要三个人一起做':'台面给客人，手机留给自己',engineer?'用废纸按正式清单检查纸位、两侧标记和中缝。确认纸面合格后再记录结果。':'现场 iPad 选 Stand 供客人选图。手机选 Host remote，留在能看到双臂的位置。'],
+   ['核对',engineer?'检查两边的线能否接上':'对一遍票号和线稿',engineer?'图上是接缝错位的例子。发现异常先停收客人，按现场流程排查，重新验证。':'让客人确认昵称和线稿。核对纸张和现场状态，等大家都退开，再按当天流程操作。'],
+   ['交班','先保存，再换班',engineer?'保存验收表和当班摘要，交代未解决的问题。按清单完成收工后再退出各设备。':'复制值班摘要，告诉下一班还有哪些客人和问题。确认有人接手后再退出设备角色。']
+  ]],
+  ['enter','三台设备怎么分工',entered,[
+   ['Mac','先从工程师的 Mac 拿网址','工程师完成现场检查，告诉主持人今天用哪种流程、站点地址是什么。公开手册不会连接设备。'],
+   ['iPad','把平板留给客人','现场平板选择 Stand。客人点 Get drawn 拍照、选图和看进度，平板不能开画。'],
+   ['手机','主持人用手机核对','在现场站点选择 Host remote。核对当前客人和准备情况，确保能亲眼看到双臂。']
+  ]],
+  ['guest','自动档接待演示',reception,[
+   ['选照片','挑一张主体清楚的近照','在现场台面点 Get drawn。点 Take a photo 拍一张，或用 Choose a photo 从相册选。'],
+   ['看线稿','满意了再排队','核对线稿，填昵称，点 Send to Max。示例里的猫拿到 07 号，此时还没开画。'],
+   ['对票号','从平板换到主持人手机','在 At the robot 下对照 07 号、MOMO 和猫咪缩略图。等 Station ready 和开始按钮都就绪。'],
+   ['放好纸','横放纸，清场后再确认','确认能靠近后放好新纸。双手离开，所有人退开，确认看得见双臂，再点 Start drawing 并按住约一秒。'],
+   ['看进度','第一笔之后才报笔数','Getting ready… 表示仍在准备。等系统核对结果，不要重复提交，所有人留在工作区外。'],
+   ['交画','先看双臂，再看纸面','看到 Finished，现场确认双臂停稳归位后检查墨迹和中缝。合格才交画，再叫下一位。']
+  ]],
+  ['stop','停止提示示例 · 非实时状态',stopSigns,[
+   ['请求中','Stopping…','停止请求已经发出。双臂可能还在动，所有人退开。发生异常时立即按现场应急流程处理。'],
+   ['未确认','Not stopped','还没有停稳的证据。保持距离，立即叫工程师，不能靠刷新网页或重新开画判断。'],
+   ['已反馈','Stopped','程序收到了停止证据。还要亲眼确认双臂停稳，笔可能仍压在纸上，不能直接抽纸。']
+  ],true],
+  ['mode','分工演示 · 不切换现场档位',selectMode,[
+   ['自动档','主持人确认，Mac 提交','现场演练通过后才能使用。主持人核对客人并确认开始，Mac 按这张图的编号提交。'],
+   ['手动保底','工程师核对并操作','60 秒窗口内核对图和模板，仅执行一次。正常到期后至少再等 40 秒，系统明确没开始才能重新申请。'],
+   ['Plan C','沿用已验证的旧流程','必要演练未通过就走旧流程。新网页最多用来拍照、排队或展示，不点 Start，队伍也不会自动转过去。']
+  ],true],
+  ['limits','从预览到纸面',quality,[
+   ['轮廓','照片里哪些东西会留下？','先在选图设备上提取轮廓。颜色和小细节可能消失，复杂背景也可能变成杂线，先看预览再决定。'],
+   ['分区','两支笔分左右区域画','Mac 会把线条分配到左右两区。图中底色帮助区分区域，纸上只画线。中缝需要人工检查。'],
+   ['错位','两半都画了，也可能对不齐','留意脸部轮廓跨过中线的地方。发现错位就请工程师排查纸位和笔的位置，先别交画。'],
+   ['断线','进度走完，墨也可能没跟上','看看胡须和脸颊有没有明显变浅或缺口。遇到漏墨、断线要暂停接客，请工程师处理。']
+  ]],
+  ['close','收工顺序',passing,[
+   ['停收','最后一张交完，先停收','核对没有未处理的任务或告警，确认两臂停稳归位。关闭网页或关站不能代替停止动作。'],
+   ['关站','由工程师核对收工结果','按清单关闭站点，核实当日汇总、当天转换目录清理结果，以及站点程序是否已退出。'],
+   ['收笔','两人取笔，记录问题','由工程师安排两人按现场清单取笔。收好工具，经现场负责人确认后恢复设置，留下交班记录。']
+  ]],
+  ['tools','入口怎么分',routes,[
+   ['体验','只想试一张照片','公开体验页在本机生成和保存线稿。它不会加入现场队伍。'],
+   ['岗位','主持人和工程师用岗位码','两种岗位码都直接打开公开工作台，分享时不会带上当天站点或本班的记录。'],
+   ['客人','现场排队用当天的客人码','优先使用台面 iPad。客人码仅供获准访问站点的设备使用，不能拿公开体验码代替。'],
+   ['交接','交接码只给当班主持人','交接码含现场地址。12 小时内可预填，仍要当面向工程师核实。不要投屏或发给客人。']
+  ],true]
+ ];
+
+
+ const svg=(body,view='0 0 460 230')=>'<svg viewBox="'+view+'" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';
+ const icons={
+  play:svg('<path fill="currentColor" d="M6 3v18l15-9z"/>','0 0 24 24'),
+  pause:svg(box(5,3,5,18,'currentColor',1)+box(14,3,5,18,'currentColor',1),'0 0 24 24'),
+  replay:svg(path('M3 10a9 9 0 1 1 2 8M3 4v6h6','currentColor',2.2),'0 0 24 24'),
+  next:svg(path('M6 4l8 8-8 8m12-16v16','currentColor',2.2),'0 0 24 24')
+ };
+ function frames(view){
+  const shapes=Array.from(view.querySelectorAll('[data-fx]'),obj=>{
+   const {fx:k,delay,ms}=obj.dataset;
+   const seg=k==='ink'?obj.firstElementChild:null;
+   if(seg)seg.setAttribute('stroke-dasharray','1 1');
+   let prev=-1;
+   return time=>{
+    const f=Math.min(1,Math.max(0,(time-Number(delay))/Number(ms)));
+    if(f===prev)return;
+    prev=f;
+    const v=1-(1-f)**3;
+    if(k==='ink'){seg.setAttribute('stroke-dashoffset',1-f);return}
+    const p=k==='retreat'||k==='slip'?1:k==='tap'||k==='scan'||k==='tapDot'||k==='travel'?Math.min(1,f*6,(1-f)*7):Math.min(1,f*5);
+    obj.setAttribute('opacity',p);
+    let change='';
+    if(k==='up')change='translate(0 '+(25*(1-v))+')';
+    if(k==='slide')change='translate('+(-34*(1-v))+' 0)';
+    if(k==='slip')change='translate(0 '+16*v+')';
+    if(k==='tap')change='scale('+(0.38+f*1.8)+')';
+    if(k==='grow')change='scale('+f+' 1)';
+    if(k==='travel')change='translate('+(40*f)+' 0)';
+    if(k==='paper')change='translate(0 '+(-40*(1-v))+') rotate('+(-6*(1-v))+' 124 112)';
+    if(k==='retreat')change='translate('+(-41*(1-v))+' 0)';
+    if(k==='scan')change='translate(0 '+(128*f-64)+')';
+    if(k==='pop'){
+     if(!obj.hasAttribute('style')){obj.style.transformBox='fill-box';obj.style.transformOrigin='center'}
+     obj.style.transform='scale('+(0.5+v*.5+Math.sin(f*Math.PI)*.065)+')'
+    }
+    if(change)obj.setAttribute('transform',change)
+   }
+  });
+  for(const pair of view.querySelectorAll('[data-track]')){
+   const track=Array.from(pair.querySelectorAll(':scope > path'));
+   const nib=node('[data-nib]',pair),lens=track.map(p=>p.getTotalLength());
+   const breaks=[0,1350,1770,2270,2720,3170],gap=105;
+   track.forEach(p=>p.setAttribute('stroke-dasharray','1 1'));
+   let parked=false;
+   shapes.push(t=>{
+    if(parked)return;
+    const now=t-500;
+    let tip={x:0,y:-37.5};
+    for(let j=0;j<track.length;j++){
+     const start=breaks[j],duration=breaks[j+1]-start-gap;
+     const fraction=Math.min(1,Math.max(0,(now-start)/duration));
+     const p=track[j];
+     p.setAttribute('stroke-dashoffset',1-fraction);
+     p.setAttribute('opacity',fraction?1:0);
+     if(now<start||now>=breaks[j+1])continue;
+     tip=p.getPointAtLength(lens[j]*fraction);
+     if(fraction===1){
+      const next=track[j+1]?.getPointAtLength(0)||{x:-89,y:23};
+      const f=(now-start-duration)/gap;
+      tip={x:tip.x*(1-f)+next.x*f,y:tip.y*(1-f)+next.y*f-4*Math.sin(Math.PI*f)}
+     }
+    }
+    if(now>=3170){parked=true;tip={x:-89,y:23}}
+    nib.setAttribute('transform','translate('+tip.x+' '+tip.y+')')
+   })
+  }
+  return t=>{for(const render of shapes)render(t)}
+ }
+ function watch(item,drive){
+  let active=typeof IntersectionObserver==='undefined',handle=0,last=null,closed=false;
+  const update=now=>{
+   handle=0;
+   if(!active||document.hidden||closed)return;
+   const delta=last===null?0:Math.min(125,now-last);last=now;
+   if(drive(delta))handle=requestAnimationFrame(update)
+  };
+  const renew=()=>{
+   if(handle)cancelAnimationFrame(handle);
+   last=null;handle=0;
+   if(!closed&&active&&!document.hidden)handle=requestAnimationFrame(update)
+  };
+  const io=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(([e])=>{
+   active=e.isIntersecting&&(e.intersectionRatio>=.34||e.intersectionRect.height>=200);renew()
+  },{threshold:[0,.25,.34,.5,.8]}):null;
+  io?.observe(item);document.addEventListener('visibilitychange',renew);
+  disposers.push(()=>{closed=true;renew();io?.disconnect();document.removeEventListener('visibilitychange',renew)});
+  return renew
+ }
+ const pad=n=>String(n).padStart(2,'0');
+ for(const [id,title,art,steps,independent=false] of chapters){
+  const section=node('#'+id);
+  if(!section)continue;
+  const area=el('div','mx-story');area.dataset.guide=id;area.setAttribute('role','group');area.setAttribute('aria-label',title);
+  area.innerHTML='<div class="mx-stage"><div class="mx-view" aria-hidden="true"></div><div class="mx-copy"><div class="mx-label">'+title+'<span class="mx-no"></span></div><div class="mx-head"></div><div class="mx-explain"></div><div class="mx-controls"><button type="button" class="mx-go"></button><button type="button" class="mx-again">'+icons.replay+'重看这步</button></div></div></div><div class="mx-tabs" role="group" aria-label="选择图解" style="--steps:'+steps.length+'">'+steps.map(([s],i)=>'<button type="button">'+(independent?'':'<span>'+pad(i+1)+'</span>')+s+'</button>').join('')+'</div>';
+  const anchor=node(({guest:'.panel',stop:'.note.warn',mode:'table',close:'ol',tools:'details',enter:'.grid',limits:'table',field:'.readiness'})[id],section);
+  if(!anchor)continue;
+  anchor.insertAdjacentElement(id==='stop'?'afterend':'beforebegin',area);
+  const part=s=>node('.mx-'+s,area),tabs=[...area.querySelectorAll('.mx-tabs button')],go=part('go'),again=part('again'),view=part('view');
+  let current=0,elapsed=0,playing=true,tour=!independent,render=()=>{},ended=false,still=false;
+  const duration=independent?3650:6200;
+  function labels(){
+   const last=current===steps.length-1;
+   go.innerHTML=still?icons.play+(independent?'播放':'从这步播放'):playing?icons.pause+'暂停':!ended?icons.play+'继续':independent?icons.replay+'重播':last?icons.replay+'从头播放':icons.play+'继续连播';
+   again.hidden=independent||ended&&last||still;
+   go.setAttribute('aria-label',go.textContent+' · '+title);
+   again.setAttribute('aria-label','重看'+steps[current][0])
+  }
+  function paint(){
+   render(elapsed);
+   tabs[current].style.setProperty('--mx-fill',Math.max(.025,elapsed/duration).toFixed(3))
+  }
+  function load(i,chain,reduced=false){
+   current=i;tour=chain;still=reduced;playing=!reduced;ended=reduced;elapsed=reduced?duration:0;
+   part('no').textContent=pad(i+1)+' / '+pad(steps.length);
+   part('head').textContent=steps[i][1];
+   part('explain').textContent=steps[i][2];
+   tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+   view.innerHTML=svg(art(i));render=frames(view);paint();labels()
+  }
+  const renew=watch(area,dt=>{
+   if(!playing)return false;
+   elapsed=Math.min(duration,elapsed+dt);paint();
+   if(elapsed>=duration){
+    if(tour&&current+1<steps.length)load(current+1,true);
+    else{playing=false;ended=true;labels()}
+   }
+   return playing
+  });
+  const pick=i=>{load(i,false,motion.matches);renew()};
+  tabs.forEach((b,j)=>{b.onclick=()=>pick(j);b.onkeydown=e=>{
+   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+   e.preventDefault();const next=(j+(e.key==='ArrowLeft'?-1:1)+tabs.length)%tabs.length;tabs[next].focus();pick(next)
+  }});
+  again.onclick=()=>{load(current,false);renew()};
+  go.onclick=()=>{
+   if(still)load(current,!independent);
+   else if(ended){
+    if(independent)load(current,false);
+    else load(current+1===steps.length?0:current+1,true);
+   }else{playing=!playing;labels()}
+   renew()
+  };
+  function reduce(){if(motion.matches){load(current,false,true);renew()}}
+  motion.addEventListener?.('change',reduce);disposers.push(()=>motion.removeEventListener?.('change',reduce));
+  load(0,!independent,motion.matches);renew()
+ }
+ if(isTeam){
+  const a=el('a','mx-quick');a.href='#field';a.innerHTML=icons.play+'看值班动画';node('#desk .quick')?.append(a);
+ }else{
+  const a=node('.guide-links a[href="#guest"]');if(a)a.textContent='看六步动画 ↓';
+ }
+ const share=node('#share .share-buttons');
+ if(share){
+  const demo=el('div','mx-notify');
+  demo.innerHTML=svg(group(38,50,box(-29,-37,58,74,white,4,ink)+cat(0,-6,.29)+box(-17,16,34,3,green))+arrow(80,50,38,180)+fx('up',mobile(155,50,cat(0,0,.45),.5),880)+tick(177,24,1450),'0 0 198 100')+'<div><b>分享的是手册</b>扫码能看步骤和动画。现场排队请找主持人。</div>';
+  share.after(demo);const drawIcon=frames(demo);let time=motion.matches?2300:0;
+  drawIcon(time);watch(demo,dt=>{time=motion.matches?2300:time+dt;drawIcon(time);return time<2300})()
+ }
+ const lane=el('div','mx-queue');
+ lane.innerHTML='<label>前面还有<select aria-label="估算等待时间，前面未开画的张数">'+Array.from({length:13},(_,i)=>'<option value="'+i+'">'+i+' 张</option>').join('')+'</select></label><div class="mx-people" aria-hidden="true">'+svg(person(18,24,'currentColor',.8),'0 0 36 46').repeat(12)+'</div><output></output><small>只算未开画的作品，另加当前这张的剩余时间、换纸和维护。</small>';
+ node('[data-guide="limits"]')?.after(lane);
+ const seats=Array.from(lane.querySelectorAll('svg')),boxCount=node('select',lane),other=node('#ahead');
+ const count=animate=>{
+  const n=Number(boxCount.value);
+  node('output',lane).textContent=n?'约 '+3*n+'–'+5*n+' 分钟':'没有等待开画的作品';
+  seats.forEach((s,i)=>{
+   s.getAnimations?.().forEach(a=>a.cancel());s.classList.toggle('mx-in',i<n);
+   if(animate&&!motion.matches&&i<n)s.animate?.([{transform:'translateY(5px)',opacity:.1},{transform:'translateY(0)',opacity:1}],{duration:310,delay:60*i,fill:'backwards'})
+  })
+ };
+ boxCount.value=other?.value||'3';count(false);
+ boxCount.onchange=()=>{if(other){other.value=boxCount.value;other.onchange?.()}count(true)};
+ other?.addEventListener('change',()=>{boxCount.value=other.value;count(false)});
+ return ()=>disposers.forEach(f=>f?.())
+}
+mountMaxLessons();
+})();
 </script>
 </body></html>
