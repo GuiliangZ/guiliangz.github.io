@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-active="" data-public-role="e"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="x-dns-prefetch-control" content="off"><meta name="theme-color" content="#122f2a"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-t9ZSbDH8S2CovqaLVaWoDt3Zxp2gU1ekNDDB6eByIYE='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Max · 工程师工作台</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23122f2a'/%3E%3Cpath d='M8 17V7l8 5h8l8-5v10a12 11 0 1 1-24 0zm5 2h3m8 0h3m-8 4h2' fill='none' stroke='%23ffe7aa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<html lang="zh-CN" data-active="" data-public-role="e"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="x-dns-prefetch-control" content="off"><meta name="theme-color" content="#122f2a"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-P00iKyAbf2rfpXxDI35vDJM6Wh46Kwxkr7R1wMtE2Ok='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Max · 工程师工作台</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23122f2a'/%3E%3Cpath d='M8 17V7l8 5h8l8-5v10a12 11 0 1 1-24 0zm5 2h3m8 0h3m-8 4h2' fill='none' stroke='%23ffe7aa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>:root{--ink:#142e29;--muted:#465f58;--pine:#122f2a;--accent:#276a57;--lime:#dfeea6;--rule:#d4ddd4;--white:#fff;--cream:#f7f8f2;--red:#992f26;--serif:Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
@@ -504,7 +504,7 @@ section,details,h3,[id=lookup],.found{scroll-margin-top:12px}
  <details id="routes"><summary>手册码、岗位码、交接码和客人码，扫哪个？</summary>
  <ul><li><b>手册和岗位入口</b>直接打开对应页面，主持人和工程师各有一张工作台二维码。分享岗位入口不会带上现场地址或值班记录。</li>
  <li><b>当班交接码</b>由工程师在新站开站后生成，含当天地址和建议档位，只私下给当班主持人。12 小时内可预填。任何人都能制作交接码，先向现场工程师当面核实，再选择档位并生成入口。</li>
- <li><b>公开体验码</b>供客人试用，只在手机上生成线稿和模拟绘制，不能在现场排队。</li>
+ <li><b>公开体验码</b>可试用本机线稿或 GPT 线稿，不进入现场排队。本机模式不上传照片。客人主动同意后，GPT 模式才会通过本站后端把压缩照片发给 OpenAI。昵称只留在本机。本站后端不保存图片，OpenAI 按其数据政策处理，可能保留相关数据。</li><li><b>GPT 每日额度</b>全站共 50 次，按浏览器匿名编号计每位访客最多 30 次，洛杉矶当地时间每天零点重置。额度用完仍可选择本机模式。两种模式的动画都只演示画线，不会让机器人动作。</li>
  <li><b>现场客人码</b>指向当天的选图与排队页。优先使用台面 iPad。只让获准访问现场站点的设备扫码，不要开放机器人网络。换地址后撤下旧桌牌。</li></ul>
  <p>工作台不会自动连接机器人。现场站点的 PIN 另由工程师私下交给主持人。提前下载离线版，断网也能看指引和生成二维码。</p>
  </details>
@@ -825,7 +825,7 @@ section,details,h3,[id=lookup],.found{scroll-margin-top:12px}
 <div role="status" id="toast" hidden></div>
 <dialog id="fallback"><div><b>请复制下面的内容</b><button id="closeText">关闭 ×</button></div><textarea readonly id="copyBody" aria-label="可复制的内容" rows="4"></textarea></dialog>
 </div>
-<script type="application/json" id="workspace-e">{"role":"e","name":"工程师","refs":[["Max 画画图解","用模拟截图熟悉现场流程和异常提示。","https://guiliangz.github.io/max-draw/"],["客人体验 · 免登录","用示例或照片预览、模拟绘制、保存线稿。不会加入现场队伍。","https://guiliangz.github.io/max-draw/guest/"]],"docs":[],"consoles":[],"trial":[["RD · 真实设备对假机器人","iPad 和手机排队，短按与键盘不开画，两手机同时按只开始一次。分别检查断网、拒绝原因和输错五次后仍能用台面 Stop。"],["RO · 离线规划","代表图和中缝图可规划，确认实际数量及类别。"],["RA · 自动动作开关","按工程师清单私下留存两份原始记录。每项变更先获准，随后核对三项自动动作均已关闭。"],["R0 · 模拟提交","真正的 现场控制台 模拟端应答结构相符，开站自检逐项有结果。"],["R1 · 只读","设备身份、状态、画面、测笔记录、技能校验和开机时间均核实。"],["R2 · 不落笔","只处理指定图号，检查前后状态一致。现场确认手臂未动、无遗留任务。"],["RG · 白板笔","首次受控抬笔、三人夹笔量笔，双笔均有测量记录，夹持记录正确，中缝不超过 1 毫米。"],["R7 · 故意拒绝","现场确认拒绝时未开画，主持人能看懂处置方法，结束后复核彩排开关。"],["RP · Letter 纸位","核对四角、挡条和纸面留白，记录四边实测及中缝。"],["R3 · 手动档","工程师在 现场控制台 操作，核对量笔、画图、进度、归位、提示过期。网页 Stop 只能提示找工程师。"],["R5 · 自动画图","用正常设置画完样例，记录预计和实测秒数，偏差超过 20% 再修正估时。"],["R6 · 两次原地停止","分别测量画画和量笔时从按 Stop 到实际停稳的时间，均应不超过 5 秒。页面不得提前确认，不能复位。另验归位和重画。"],["RS · 黑色 Sharpie","核对笔杆夹持、洇墨、垫纸、笔压、点画法、盖帽前后中缝和换笔。"],["R9 · 连续五张","真实设备上连续五张，含桥和 App 分别重启，记录是否漏画、重画、失去 Stop 或断队。"],["RC · 早上开站","前晚正常收工，早上从关机到 Station ready 全程计时，写回工程师清单。"]],"duties":["按验收结果和负责人决定核对档位、用笔及停止分工。Plan C 停用新站。","核对电源、网络、设备身份和自动动作开关。确认机器人空闲，无遗留任务。","新站开站后完成自检。手动档核对三个模板，确保没有其他程序发图。","核对纸位和垫纸。三人配合量笔，检查两支笔的记录和中缝。","确认 Station ready 并向主持人说明停止方式。手动档工程师全程在场。","收工前核实双臂停稳，无待处理运行和告警。停站后核对当天汇总。","按清单两人取笔。逐项获准后恢复开关，并交接未决事项。"],"commands":[],"site":{"network":[192,168,0],"excluded":[29],"default":4318,"blocked":[4319,13579,13580,13600,24678,7897],"guest":"?role=guest","card":"card"},"hideLegacy":[2,4]}</script>
+<script type="application/json" id="workspace-e">{"role":"e","name":"工程师","refs":[["Max 画画图解","用模拟截图熟悉现场流程和异常提示。","https://guiliangz.github.io/max-draw/"],["客人体验 · 免登录","本机模式不上传照片。选 GPT 须先同意将压缩照片发给 OpenAI。两种模式都能保存线稿，不进现场队伍。","https://guiliangz.github.io/max-draw/guest/"]],"docs":[],"consoles":[],"trial":[["RD · 真实设备对假机器人","iPad 和手机排队，短按与键盘不开画，两手机同时按只开始一次。分别检查断网、拒绝原因和输错五次后仍能用台面 Stop。"],["RO · 离线规划","代表图和中缝图可规划，确认实际数量及类别。"],["RA · 自动动作开关","按工程师清单私下留存两份原始记录。每项变更先获准，随后核对三项自动动作均已关闭。"],["R0 · 模拟提交","真正的 现场控制台 模拟端应答结构相符，开站自检逐项有结果。"],["R1 · 只读","设备身份、状态、画面、测笔记录、技能校验和开机时间均核实。"],["R2 · 不落笔","只处理指定图号，检查前后状态一致。现场确认手臂未动、无遗留任务。"],["RG · 白板笔","首次受控抬笔、三人夹笔量笔，双笔均有测量记录，夹持记录正确，中缝不超过 1 毫米。"],["R7 · 故意拒绝","现场确认拒绝时未开画，主持人能看懂处置方法，结束后复核彩排开关。"],["RP · Letter 纸位","核对四角、挡条和纸面留白，记录四边实测及中缝。"],["R3 · 手动档","工程师在 现场控制台 操作，核对量笔、画图、进度、归位、提示过期。网页 Stop 只能提示找工程师。"],["R5 · 自动画图","用正常设置画完样例，记录预计和实测秒数，偏差超过 20% 再修正估时。"],["R6 · 两次原地停止","分别测量画画和量笔时从按 Stop 到实际停稳的时间，均应不超过 5 秒。页面不得提前确认，不能复位。另验归位和重画。"],["RS · 黑色 Sharpie","核对笔杆夹持、洇墨、垫纸、笔压、点画法、盖帽前后中缝和换笔。"],["R9 · 连续五张","真实设备上连续五张，含桥和 App 分别重启，记录是否漏画、重画、失去 Stop 或断队。"],["RC · 早上开站","前晚正常收工，早上从关机到 Station ready 全程计时，写回工程师清单。"]],"duties":["按验收结果和负责人决定核对档位、用笔及停止分工。Plan C 停用新站。","核对电源、网络、设备身份和自动动作开关。确认机器人空闲，无遗留任务。","新站开站后完成自检。手动档核对三个模板，确保没有其他程序发图。","核对纸位和垫纸。三人配合量笔，检查两支笔的记录和中缝。","确认 Station ready 并向主持人说明停止方式。手动档工程师全程在场。","收工前核实双臂停稳，无待处理运行和告警。停站后核对当天汇总。","按清单两人取笔。逐项获准后恢复开关，并交接未决事项。"],"commands":[],"site":{"network":[192,168,0],"excluded":[29],"default":4318,"blocked":[4319,13579,13580,13600,24678,7897],"guest":"?role=guest","card":"card"},"hideLegacy":[2,4]}</script>
 <script>(()=>{
 'use strict';
 function maxDrawHero(figure) {
@@ -1068,7 +1068,7 @@ function mountMaxLessons(){
   return strokeCard(107,118,0)+arrow(192,111,52,1200)+mac(341,113,text(0,-12,'保存记录',21)+tick(0,22,1940),.84)
  };
  const routes=i=>{
-  const labels=['公开体验','岗位工具','现场排队','私下交接'],dest=['只在本机','选岗位','当天站点','当班人员'];
+  const labels=['公开体验','岗位工具','现场排队','私下交接'],dest=['本机 / GPT','选岗位','当天站点','当班人员'];
   return mac(118,111,cat(0,-7,.57)+text(0,36,labels[i],20),.93)+arrow(229,111,53,450)+fx('up',mobile(355,112,(i===0?cat(0,-11,.47):i===2?ticket(0,-16,.47):person(0,-12,green,.8))+text(0,41,dest[i],16)),1100)+tick(396,46,1750);
  };
  const chapters=[
@@ -1113,7 +1113,7 @@ function mountMaxLessons(){
    ['收笔','两人取笔，记录问题','由工程师安排两人按现场清单取笔。收好工具，经现场负责人确认后恢复设置，留下交班记录。']
   ]],
   ['tools','入口怎么分',routes,[
-   ['体验','只想试一张照片','公开体验页在本机生成和保存线稿。它不会加入现场队伍。'],
+   ['体验','只想试一张照片','本机模式不上传照片。选 GPT 并同意后，本站才会把压缩照片发给 OpenAI。两种模式都不进入现场队伍。'],
    ['岗位','主持人和工程师用岗位码','两种岗位码都直接打开公开工作台，分享时不会带上当天站点或本班的记录。'],
    ['客人','现场排队用当天的客人码','优先使用台面 iPad。客人码仅供获准访问站点的设备使用，不能拿公开体验码代替。'],
    ['交接','交接码只给当班主持人','交接码含现场地址。12 小时内可预填，仍要当面向工程师核实。不要投屏或发给客人。']
