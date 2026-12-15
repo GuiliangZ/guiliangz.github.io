@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-active="" data-public-role="h"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="x-dns-prefetch-control" content="off"><meta name="theme-color" content="#122f2a"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-P00iKyAbf2rfpXxDI35vDJM6Wh46Kwxkr7R1wMtE2Ok='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Max · 主持人工作台</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23122f2a'/%3E%3Cpath d='M8 17V7l8 5h8l8-5v10a12 11 0 1 1-24 0zm5 2h3m8 0h3m-8 4h2' fill='none' stroke='%23ffe7aa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<html lang="zh-CN" data-active="" data-public-role="h"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="x-dns-prefetch-control" content="off"><meta name="theme-color" content="#122f2a"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-yKLEAYHZqg5f+rb4FZvTtnBIAu5PiglfjgvXXe8RdWY='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Max · 主持人工作台</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23122f2a'/%3E%3Cpath d='M8 17V7l8 5h8l8-5v10a12 11 0 1 1-24 0zm5 2h3m8 0h3m-8 4h2' fill='none' stroke='%23ffe7aa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>:root{--ink:#142e29;--muted:#465f58;--pine:#122f2a;--accent:#276a57;--lime:#dfeea6;--rule:#d4ddd4;--white:#fff;--cream:#f7f8f2;--red:#992f26;--serif:Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
@@ -504,7 +504,7 @@ section,details,h3,[id=lookup],.found{scroll-margin-top:12px}
  <details id="routes"><summary>手册码、岗位码、交接码和客人码，扫哪个？</summary>
  <ul><li><b>手册和岗位入口</b>直接打开对应页面，主持人和工程师各有一张工作台二维码。分享岗位入口不会带上现场地址或值班记录。</li>
  <li><b>当班交接码</b>由工程师在新站开站后生成，含当天地址和建议档位，只私下给当班主持人。12 小时内可预填。任何人都能制作交接码，先向现场工程师当面核实，再选择档位并生成入口。</li>
- <li><b>公开体验码</b>可试用本机线稿或 GPT 线稿，不进入现场排队。本机模式不上传照片。客人主动同意后，GPT 模式才会通过本站后端把压缩照片发给 OpenAI。昵称只留在本机。本站后端不保存图片，OpenAI 按其数据政策处理，可能保留相关数据。</li><li><b>GPT 每日额度</b>全站共 50 次，按浏览器匿名编号计每位访客最多 30 次，洛杉矶当地时间每天零点重置。额度用完仍可选择本机模式。两种模式的动画都只演示画线，不会让机器人动作。</li>
+ <li><b>公开体验码</b>可试用本机线稿或 GPT 线稿，不进入现场排队。本机模式不上传照片。客人主动同意后，GPT 模式才会通过本站后端把压缩照片发给 OpenAI。昵称只留在本机。本站后端不保存图片，OpenAI 按其数据政策处理，可能保留相关数据。</li><li><b>双笔预览</b>按现场转换规则分配笔画。公开体验采用更保守的范围，分笔后最多 50 笔、1.55 米、956 个路径点，预计不超过 5 分 30 秒。点「左笔」或「右笔」看分工。可保存 PNG 或按笔分组的 SVG。该检查不代替真机规划。</li><li><b>GPT 每日额度</b>全站共 50 次，按浏览器匿名编号计每位访客最多 30 次，洛杉矶当地时间每天零点重置。额度用完仍可选择本机模式。两种模式的动画都只演示画线，不会让机器人动作。</li>
  <li><b>现场客人码</b>指向当天的选图与排队页。优先使用台面 iPad。只让获准访问现场站点的设备扫码，不要开放机器人网络。换地址后撤下旧桌牌。</li></ul>
  <p>工作台不会自动连接机器人。现场站点的 PIN 另由工程师私下交给主持人。提前下载离线版，断网也能看指引和生成二维码。</p>
  </details>
@@ -1071,7 +1071,7 @@ function mountMaxLessons(){
    ['收笔','两人取笔，记录问题','由工程师安排两人按现场清单取笔。收好工具，经现场负责人确认后恢复设置，留下交班记录。']
   ]],
   ['tools','入口怎么分',routes,[
-   ['体验','只想试一张照片','本机模式不上传照片。选 GPT 并同意后，本站才会把压缩照片发给 OpenAI。两种模式都不进入现场队伍。'],
+   ['体验','只想试一张照片','选 GPT 并同意后才会上传照片。本机描线不上传。看左右笔分工，保存双笔线稿，不进入现场队伍。'],
    ['岗位','主持人和工程师用岗位码','两种岗位码都直接打开公开工作台，分享时不会带上当天站点或本班的记录。'],
    ['客人','现场排队用当天的客人码','优先使用台面 iPad。客人码仅供获准访问站点的设备使用，不能拿公开体验码代替。'],
    ['交接','交接码只给当班主持人','交接码含现场地址。12 小时内可预填，仍要当面向工程师核实。不要投屏或发给客人。']
