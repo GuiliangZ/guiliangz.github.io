@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f8fb">
+<title>双臂解魔方 · 5 号机 | RUA 技能实验报告</title>
+<meta name="description" content="从桌面抓取到最后一次拧转，逐步查看 5 号机的 22 步解法、实拍关键帧、换手记录和三档速度仿真对照。">
+<style>:root{--navy:#162339;--ink:#132139;--dim:#53647b;--line:#dae1e9;--blue:#194fd3;--tint:#edf3ff;--paper:#f6f8fb;--pine:#0a7164;--orange:#a04b0b;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:var(--paper);scroll-padding-top:140px}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,ul,ol,dl{margin:0}body{overflow-wrap:break-word;font-variant-numeric:tabular-nums}button,input,select{font:inherit;accent-color:var(--blue)}a{color:var(--blue);text-decoration:none}button,select{border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;border-radius:8px}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #6da3ff;outline-offset:3px}a:hover{text-decoration:underline}button:hover,select:hover{border-color:#91abd3}button[aria-pressed=true],button.is-on{background:var(--tint);border-color:#93b0f7;color:#1544bc}.wrap{width:min(1220px,calc(100% - 11vw));margin:auto}.skip{position:fixed;top:-90px;padding:.7em;background:#fff;z-index:30}.skip:focus{top:5px}header{position:sticky;z-index:8;top:0;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}.top,.brand,.tools,.actions,.chips,.downloads,footer>div,.filter-head,.filters,.smallhead,.simtitle{display:flex;align-items:center;gap:12px}.top{justify-content:space-between;min-height:66px}.brand{color:var(--ink);gap:9px}.brand:hover{text-decoration:none}.brand strong{font:800 24px/1 Arial;letter-spacing:-1.3px}.brand span{color:var(--dim);font-size:.9rem;padding-left:14px;margin-left:6px;border-left:1px solid var(--line)}.tools{gap:10px;font-size:.85rem}.tools select,.tools button,.tools a,.filters select,button.small{padding:7px 12px;font-size:14px;border-radius:7px}.switch{display:flex;align-items:center;gap:7px;margin-right:10px;cursor:pointer;color:var(--dim)}.switch input{position:absolute;opacity:0}.switch i{display:block;height:18px;width:30px;background:#c0cad9;border-radius:15px;position:relative}.switch i:before{content:"";position:absolute;left:3px;top:3px;background:white;width:12px;height:12px;border-radius:100%}.switch input:checked+i{background:var(--blue)}.switch input:checked+i:before{left:15px}.switch input:focus-visible+i{outline:2px solid var(--blue);outline-offset:2px}
+#links{border-top:1px solid #eef1f6}#links .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;overflow-x:auto;scrollbar-width:thin}#links a{font-size:13px;white-space:nowrap;color:var(--dim);padding:10px 0 11px;border-bottom:2px solid transparent}#links a:hover,#links a[aria-current]{color:var(--blue);border-color:var(--blue);text-decoration:none}#links a span{font:500 11px var(--mono);opacity:.85;margin-right:5px}.hero{padding:52px 0 64px}.hero-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:4.6%;align-items:center}.over,.micro{display:flex;align-items:center;font-weight:700;letter-spacing:.05em;font-size:.84rem;color:var(--blue);gap:9px}.over b{font:600 14px var(--mono);border-right:1px solid #9fb6f5;padding-right:.8em}.over em{height:1px;width:27px;background:currentColor;opacity:.65}h1,h2,h3{font-weight:700;line-height:1.24;letter-spacing:-.025em}h1{font-size:clamp(42px,4.8vw,69px);margin:16px 0 20px;white-space:nowrap;letter-spacing:-.055em}h1 span{color:var(--blue);margin-left:5px}h2{font-size:clamp(29px,3vw,42px);margin:10px 0 15px}h3{font-size:20px}.dek{font-size:clamp(18px,1.55vw,22px);line-height:1.68;max-width:29em}.dek strong{white-space:nowrap;color:var(--blue)}.summary,.chapter>p,.bodycopy{font-size:16px;color:var(--dim);max-width:55em}.summary{margin:13px 0 22px;max-width:33em}.actions{flex-wrap:wrap}.primary,.outline,.downloads a{display:inline-flex;justify-content:center;align-items:center;gap:9px;border-radius:8px;padding:11px 18px;font-size:.94rem;font-weight:600}.primary{background:var(--blue);color:#fff}.outline,.downloads a{color:var(--ink);background:#fff;border:1px solid #ccd6e2}.primary:hover{background:#153ea9;text-decoration:none}.outline:hover,.downloads a:hover{color:var(--blue);border-color:#8eaafa;text-decoration:none}
+.hero-view{border-radius:16px;overflow:hidden;background:white;border:1px solid var(--line);box-shadow:0 16px 38px rgba(30,54,103,.08)}.photo{position:relative}.photo img,figure img,video{display:block;width:100%;height:auto;max-width:100%}.photo-tag,#photoTime{position:absolute;background:rgba(10,22,43,.86);border:1px solid #ffffff30;color:white;font-size:12px;line-height:18px;padding:5px 10px;border-radius:5px;display:flex;align-items:center;gap:7px;top:16px;left:16px}.photo-tag i{width:7px;height:7px;border-radius:10px;background:#b0d4ff}#photoTime{inset:auto 14px 12px auto;font-family:var(--mono)}.hero-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0 12px}.hero-tabs button{border:0;border-bottom:3px solid transparent;font-size:14px;color:var(--dim);background:white;border-radius:0;padding:13px 0 10px}.hero-tabs button[aria-pressed=true]{color:var(--blue);border-color:currentColor;font-weight:700}.hero-tabs button+button:before{content:"";width:1px;height:1em;background:var(--line);float:left;margin-top:4px}.hero-tabs button:focus-visible{outline-offset:-3px}.headnote{display:flex;align-items:baseline;gap:17px;margin:42px 0 18px;padding-top:25px;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}.micro{white-space:nowrap}.metrics,.facts,.steps,.two,.deploygrid{display:grid;gap:16px}.metrics,.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.metrics article,.plot,.note,.deploygrid article,.player,.limits,.tile{background:white;border:1px solid var(--line);border-radius:13px;padding:21px}.metrics article:first-child{background:var(--navy);border-color:var(--navy);color:#fff}.metrics article b{display:block;font:650 clamp(27px,2.3vw,37px)/1.26 Arial,sans-serif;letter-spacing:-.04em;margin:8px 0}.metrics article strong{font-size:14px;font-weight:600}.metrics article p,.caption{font-size:13px;line-height:1.65;color:var(--dim)}.metrics article:first-child p{color:#c1cfe4}.caption{margin-top:12px}.caption a{text-decoration:underline}.hint{display:none;background:#fff9e9;border-left:3px solid #deab48;color:#704911;padding:12px 16px;margin:20px 0;font-size:14px}.with-hints .hint{display:block}.part{padding:60px 0;border-top:1px solid var(--line)}.chapter{margin-bottom:27px}.chapter>p{font-size:17px}.steps{gap:10px;margin:23px 0 35px}.steps img,.wrist img,.frame,video{border-radius:11px;overflow:hidden}.steps figcaption{margin-top:9px;font-weight:600;font-size:15px}.steps b{display:inline-block;margin-right:7px;color:var(--blue);font:600 14px var(--mono)}.facts,.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.facts article{border-top:1px solid var(--line);padding:20px 15px 4px 0}.facts p,.callout p,.deploygrid p,.limits p,.note p,.wrist p,.player p{margin-top:9px;color:var(--dim);font-size:15px}.facts h3,.deploygrid h3,.limits h3{font-size:19px}.sub{margin:33px 0 13px}.video-layout{display:grid;grid-template-columns:1.9fr 1fr;gap:26px;align-items:start}.frame{background:#0e1a30}.frame video,.film video{aspect-ratio:896/560;background:#101b30;object-fit:contain}.film video{aspect-ratio:16/9}.chips,.filters,.downloads{flex-wrap:wrap;gap:7px}.chips{margin-top:13px}.chips button{padding:6px 10px;font-size:.85rem}.chips button span{font-family:var(--mono);font-size:12px;color:var(--dim);margin-right:6px}.library{display:grid;gap:9px}.library button{display:flex;align-items:center;text-align:left;gap:13px;padding:9px 12px}.library img{width:86px;aspect-ratio:16/9;object-fit:cover;border-radius:5px}.library button span,.library button strong{display:block}.library strong{font-size:.96rem}.library button span{font-size:13px;color:var(--dim)}.note{font-size:14px;margin-top:14px;padding:15px 18px}.note p{font-size:14px}.table{width:100%;max-width:100%;overflow:auto;border-radius:11px;border:1px solid var(--line);background:#fff;margin:13px 0}.table table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;color:#263851;text-align:left}th,td{padding:13px 15px;vertical-align:top}th{white-space:nowrap;font-weight:600;color:var(--ink)}thead th{color:#475d79;background:#eef2f8}tr+tr,tr:first-child{border-top:1px solid #e7ebf1}thead tr:first-child{border-top:none}tbody tr:hover{background:#fafcff}td.num,th.num{text-align:right;white-space:nowrap}.tag{display:inline-block;padding:2px 9px;color:#254985;background:#e9eff9;border-radius:5px;font-size:12px;line-height:1.7;font-weight:600;white-space:nowrap}.pass{background:#deefe9;color:#12624e}.warn{background:#ffefdc;color:#893e08}.blue{color:var(--blue)}.muted{color:var(--dim)}.notice,.callout{background:var(--tint);padding:18px 21px;border-radius:11px;font-size:15px;color:#24427a;margin-top:18px}.callout h3{font-size:18px}.callout p{color:#304974}.special{margin:12px 0 18px}.mat table{table-layout:fixed}.mat button{border:1px solid #b7d2cb;padding:11px 3px;font:600 18px/1.45 var(--mono);border-radius:7px;width:100%;background:#dcf2ec;color:#12624e}.mat .mid{background:#e5ebfa;border-color:#c6d2e8;color:#254985}.mat .low{background:#ffe8d3;border-color:#efc396;color:#90460b}.mat button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #194fd3}.mat td{padding:9px}.mat th{vertical-align:middle;white-space:normal}.mat td,.mat th{text-align:center}.mat th:first-child{width:145px;text-align:left}.player{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:28px;padding:19px;margin:18px 0}.player aside{padding-right:12px}.player h3{margin-top:11px;font-size:22px}.player aside p{font-size:15px;line-height:1.75}.simtitle,.smallhead,.filter-head{justify-content:space-between}.simtitle{padding:1px 2px 12px;font-size:14px}.simtitle b{font-family:var(--mono);color:var(--dim)}canvas{display:block;width:100%;border-radius:10px;background:#f4f7fc}.controls{display:flex;gap:14px;align-items:center;margin-top:14px}.controls input{flex:1;min-width:45px}.controls output{min-width:70px;text-align:right;white-space:nowrap;font-size:13px;font-family:var(--mono)}.small{color:var(--blue);border:1px solid #bbcaf0;white-space:nowrap}.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.kv:first-child{margin-top:12px}.kv span{color:var(--dim)}.kv b{font-weight:600}.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.choices button{font-size:13px;padding:6px 10px}details{margin:16px 0}summary{cursor:pointer;color:#204ab3;font-weight:600;font-size:15px}.metrics+.two{margin-top:19px}.smallhead{font-weight:600;letter-spacing:0}.smallhead span{font-size:13px;color:var(--dim);font-weight:400}.plot svg{width:100%;display:block;margin:12px 0 0}.bars{margin-top:15px}.barrow{display:grid;grid-template-columns:minmax(95px,1.3fr) 2fr 45px;align-items:center;padding:6px 0;gap:9px;font-size:14px}.track{height:8px;border-radius:3px;background:#eaf0f7;overflow:hidden}.track i{display:block;height:100%;background:#3c68ce;border-radius:3px}.barrow b{text-align:right;font-family:var(--mono);font-size:14px}.filter-head{margin:28px 0 0;flex-wrap:wrap}#logs .table{max-height:455px}#logs thead th{position:sticky;top:0;z-index:1}#logs th,#logs td{white-space:nowrap;padding:11px 12px}.wrist img{width:100%;height:auto;aspect-ratio:1.6;object-fit:cover}.wrist figcaption{display:flex;align-items:center;justify-content:space-between;font-weight:500;margin-top:12px}.wrist figcaption span{font-family:var(--mono);font-size:13px;color:var(--dim)}.wrist p{margin-top:3px}.limits article{padding:16px 0}.limits article+article{border-top:1px solid var(--line)}.limits article:last-child{padding-bottom:0}.limits h3{color:var(--pine)}.limits+.limits h3{color:var(--orange)}.limits b{font-size:16px}.limits p{margin-top:4px}.deploygrid{grid-template-columns:repeat(3,minmax(0,1fr))}.deploygrid article>span{font:600 13px var(--mono);color:var(--blue)}.deploygrid h3{margin-top:14px}.downloads{margin-top:21px}.downloads a{font-size:14px;padding:9px 13px}code{font: .92em var(--mono);background:#e9eef7;color:#264873;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);padding:26px 0;background:#fff}footer>div{flex-wrap:wrap;font-size:14px;color:var(--dim)}footer span{margin-right:auto}footer a{font-weight:500;color:var(--dim);padding:5px}
+@media(max-width:1050px){.wrap{width:calc(100% - 64px)}.hero-grid{gap:26px;grid-template-columns:1fr 1fr}.video-layout{grid-template-columns:1.5fr 1fr;gap:18px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.library img{width:71px}.hero{padding:39px 0 50px}#links .wrap{gap:23px}.part{padding:48px 0}.player{grid-template-columns:1.32fr 1fr}.metrics article{padding:17px}}
+@media(max-width:800px){.wrap{width:calc(100% - 40px)}.hero-grid,.video-layout,.player,.deploygrid,.two{grid-template-columns:minmax(0,1fr)}.intro{max-width:610px}.intro h1{font-size:clamp(40px,7.5vw,56px)}.hero-grid{gap:24px}.hero-view{max-width:680px}.hero{padding-top:30px}.headnote{margin-top:25px}.library{grid-template-columns:repeat(2,minmax(0,1fr))}.library button{padding:9px}.player aside{padding:3px}.steps{grid-template-columns:repeat(2,1fr);gap:17px 12px}.table:not(.mat) table{min-width:600px}.mat th:first-child{width:110px}.mat th,.mat td{padding:7px 4px}.mat button{font-size:14px}.tools{gap:7px}.tools button,.tools a{font-size:12px}.brand span{display:none}#logs .table{max-height:430px}}
+@media(max-width:560px){:root{scroll-padding-top:120px}.wrap{width:calc(100% - 32px)}.brand svg{width:28px;height:28px}.brand strong{font-size:20px}.brand{gap:6px}.tools{font-size:12px}.tools select{max-width:94px;padding:6px;font-size:12px}.tools button,.tools a{padding:6px 8px}.switch{margin:0 3px 0 0;gap:5px}.switch i{width:25px;height:15px}.switch i:before{width:9px;height:9px}.switch input:checked+i:before{left:13px}.top{min-height:58px}.part{padding:36px 0}h2{font-size:28px}.intro h1{font-size:clamp(34px,10vw,49px);margin:15px 0}.dek{font-size:18px}.summary,.bodycopy,.chapter>p{font-size:15px}.actions{gap:9px}.actions a{padding:10px 11px;font-size:14px}.over{font-size:12px}.headnote{display:block;margin:26px 0 15px;padding-top:18px}.headnote p{margin-top:5px;font-size:14px}.metrics{gap:10px}.metrics article{padding:13px}.metrics article strong{font-size:13px}.metrics article b{font-size:26px}.metrics article p{font-size:12px}.hero-tabs button{font-size:13px;padding:9px 1px 8px}.photo-tag{top:8px;left:8px;font-size:11px;padding:3px 6px}#photoTime{bottom:7px;right:7px;top:auto;font-size:11px;padding:3px 7px}.facts{grid-template-columns:1fr;gap:15px}.facts article{padding:14px 0 0}.facts h3,.deploygrid h3,.limits h3{font-size:18px}.chapter{margin-bottom:19px}.mat th:first-child{width:74px}.mat button{font-size:12px;border-radius:5px;white-space:nowrap;padding:9px 0}.mat td{padding:5px 2px}.mat th{font-size:12px;padding:6px}.plot,.player,.note,.deploygrid article,.limits{padding:14px}.library button{display:block;line-height:1.3}.library img{display:none}.library strong{font-size:14px}.library button span{font-size:12px;margin-top:4px}.chips button{padding:6px 9px}.controls{gap:9px}.filter-head h3{font-size:18px}.filters select{font-size:13px;max-width:155px}.wrist figcaption{font-size:14px}.sub{font-size:18px;margin-top:26px}.downloads a{padding:8px 10px;font-size:13px}footer>div{gap:4px 10px;font-size:13px}footer span{width:100%}}
+@media(max-width:420px){#pdf{display:none}.tools select{width:88px}}
+@media print{body{background:#fff;color:#141b2e}.wrap{width:100%}header,footer,.actions,.downloads,.switch,.controls,.chips,.filters,.hero-tabs,.hint{display:none!important}.hero-grid{grid-template-columns:1fr 1fr}.part,.hero{padding:22px 0}.chapter{break-after:avoid}.metrics{grid-template-columns:1fr 1fr}.table,#logs .table{overflow:visible;max-height:none}.table table{min-width:0!important;font-size:9pt}th,td,#logs th,#logs td{padding:4px!important}.metrics article,.plot,figure,tr,.player,article,video{break-inside:avoid}h1{font-size:32pt}h2{font-size:23pt}.two,.facts{grid-template-columns:1fr 1fr}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.sim-heading,.review-buttons{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.sim-heading{margin-bottom:14px}.sim-heading span{color:var(--dim);font-size:14px}.review-cards article:first-child{background:#11685f;border-color:#11685f}.review-cards article:first-child p{color:#d3f5eb}.review-copy{margin:14px 0 22px}.review-buttons{gap:7px;margin:14px 0 0}.review-buttons button{border:1px solid var(--line);border-radius:7px;color:var(--dim);font-size:14px;padding:7px 12px;background:white}.review-buttons button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}.review-buttons button:hover{border-color:var(--blue)}#logs tr:has(.matched) th{font-weight:700;color:var(--pine)}#movieNote b{color:var(--pine)}.review-cards b{font-size:clamp(24px,2.2vw,34px)}
+@media(max-width:560px){.sim-heading{gap:4px;align-items:flex-start;flex-direction:column}.review-buttons button{padding:6px 8px;font-size:12px}.review-buttons{gap:5px}.hero .dek{font-size:19px}.hero .summary{font-size:15px}.filters select{max-width:100%}}
+/* The same links work on Pages, via a local server and from the offline ZIP. */
+.view-nav{display:inline-flex;align-items:center;flex:none;border-radius:10px;padding:3px;background:#edf1f7;border:1px solid #e3e9f2;gap:3px;line-height:1.35}
+.view-nav a{display:inline-flex;gap:6px;align-items:center;justify-content:center;border-radius:7px;font-size:14px;font-weight:600;padding:7px 16px;white-space:nowrap;text-decoration:none;color:#3b506f}
+.view-nav a:hover{color:#174bd2;background:#f8faff;text-decoration:none}
+.view-nav a[aria-current="page"]{background:#fff;color:#164cd2;box-shadow:0 1px 5px #1935681c,0 1px 1px #14294e12}
+.view-nav svg{width:16px;height:16px;flex:none}
+@media(min-width:1151px){header .top{position:relative}header .top>.view-nav{position:absolute;left:50%;transform:translateX(-50%)}}
+@media(max-width:1150px){header .top{gap:10px}.view-nav a{padding:7px 10px}.brand span{display:none}}
+@media(max-width:740px){.view-nav a{font-size:13px;padding:7px 11px}.view-nav svg{display:none}
+  .report-top{flex-wrap:wrap;min-height:0;padding:9px 0 7px;row-gap:6px!important}.report-top .tools{width:100%;justify-content:flex-end}.report-top .tools .switch{margin-right:auto}
+  html:has(.report-top){scroll-padding-top:160px}.report-top #pdf{display:inline-flex}
+}
+@media(max-width:380px){.view-nav{padding:2px}.view-nav a{padding:7px 8px;font-size:12px}.report-top .tools{justify-content:space-between;gap:4px}}
+@media print{.view-nav{display:none}}
+
+
+[hidden],.compact .extended{display:none!important}
+body{font-feature-settings:"tnum"}.tools #pdf{font-weight:600;white-space:nowrap}
+button:disabled{color:#aab3c3;background:#f4f6f9;cursor:default}
+.metrics article small,.offsets small{font-size:.56em;color:var(--dim);font-weight:500}
+.metrics article b{font-variant-numeric:tabular-nums}.metrics article:first-child b{color:white}
+.stamp{position:absolute;bottom:12px;right:14px;padding:6px 9px;border-radius:5px;font:13px var(--mono);color:white;background:#09172cdc}
+.photo img{aspect-ratio:1.6;object-fit:contain;background:var(--navy)}
+.library button span{font-family:var(--mono)}.library strong{color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.library button[aria-pressed=true] strong{color:var(--blue)}
+.library img{aspect-ratio:1.6}.library button{width:100%}
+dialog{max-width:min(96vw,1320px);padding:12px;background:white;border:1px solid var(--line);border-radius:14px;color:var(--ink)}
+dialog::backdrop{background:#0d1d37cd}dialog img{display:block;max-width:100%;max-height:77vh;border-radius:7px;margin:8px auto 0}
+dialog b{font-size:14px;margin-right:16px}
+.timeline{display:flex;height:28px;border-radius:6px;overflow:hidden;margin-top:18px}
+.ticks,.segments{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--dim);margin-top:7px}
+.segments{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:21px;font:inherit}
+.segments span{display:block;font-size:14px}.segments b{display:block;font:600 17px/1.7 var(--mono);color:var(--navy)}
+.segments span:before{content:"";display:inline-block;width:10px;height:10px;background:var(--color);border-radius:3px;margin-right:7px}
+.timeline div{background:var(--color);min-width:2px}
+:is(.timeline,.segments) div:nth-child(1){--color:#52688c}
+:is(.timeline,.segments) div:nth-child(2){--color:#0b8473}
+:is(.timeline,.segments) div:nth-child(3){--color:#94bbfb}
+:is(.timeline,.segments) div:nth-child(4){--color:#2353c7}
+:is(.timeline,.segments) div:nth-child(5){--color:#d08236}
+#task .facts{margin-top:20px}
+#workbench{padding:22px 25px}.move-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;margin:18px 0 20px}
+#net{display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:3%;margin:10px auto 29px;width:min(88%,440px);aspect-ratio:1.33}
+.face{border-radius:8%;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));background:#25354f;gap:3%;padding:3%}
+.face.turning{outline:3px solid #2254e4;outline-offset:3px}
+.face span{display:grid;place-items:center;border-radius:13%;font:700 clamp(10px,1.4vw,18px)/1 Arial;color:#fff}
+.face span:is([data-face=U],[data-face=L],[data-face=D]){color:#17253c}
+#workbench .controls button{height:36px;min-width:36px}#workbench .controls button.small{min-width:62px}
+.inspect{align-self:center;display:grid;gap:15px;padding:17px;border:1px solid #dfe6f0;border-radius:11px;background:#f7f9fc}
+#refFrame{display:flex;gap:0;flex-direction:column;align-items:flex-start;justify-content:center}
+#refFrame img{aspect-ratio:1.6;max-height:215px;object-fit:contain;background:#132139;border-radius:7px}
+#refFrame .caption{margin-top:6px}#ref[hidden]+.caption{padding:33px 14px;background:#eaf0f9;text-align:center;border-radius:7px;width:100%}
+#sequence{display:grid;grid-template-columns:repeat(23,1fr);gap:5px}
+#sequence button{position:relative;padding:7px 0}
+#sequence small,#sequence b{display:block;font:500 11px var(--mono);color:var(--dim)}
+#sequence b{font-size:16px;font-weight:700;color:var(--ink);margin-top:5px}
+#sequence button:first-child b{font:600 13px/19px inherit;font-size:12px;line-height:19px}
+#sequence button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+#sequence button[aria-pressed=true] *{color:#fff}
+#sequence .unclear:after{content:"";position:absolute;top:3px;right:3px;height:6px;width:6px;border-radius:50%;background:#e27c11}
+.unclearCell{color:var(--orange);background:#fff2e4}
+.offsets{display:flex;gap:18px;flex-wrap:wrap;margin:20px 0;font:600 clamp(18px,2vw,25px) Arial;color:var(--blue)}
+.jump{display:inline-block;margin-top:15px;font-size:14px;font-weight:600}.jump:hover{text-decoration:underline}
+#speeds{margin:15px 0;display:grid;gap:6px}.speed{display:grid;gap:22px;align-items:center;padding:13px 14px;grid-template-columns:auto 1fr 70px;text-align:right;font-size:15px}
+.speed .track{height:18px;background:#e7ecf6}.speed .track i{background:#83a2de}
+.speed[aria-pressed=true] .track i{background:var(--blue)}
+#fleet th,#fleet td:nth-child(2){white-space:nowrap}
+#fleet td:nth-child(2){font-family:var(--mono);font-size:13px}
+#downloads a{cursor:pointer}
+@media(max-width:1060px){
+#sequence{grid-template-columns:repeat(12,1fr)}#net{margin:22px auto 30px}
+.move-grid{gap:20px}.controls{gap:8px}
+}
+@media(max-width:800px){
+.move-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+.inspect{grid-template-columns:1fr 1.2fr;align-items:center}
+#workbench{padding:16px}#net{width:min(94%,390px)}.face span{font-size:clamp(11px,3.1vw,16px)}
+.segments{grid-template-columns:repeat(3,1fr);gap:12px 8px}
+#sequence{grid-template-columns:repeat(8,1fr)}.facts{gap:15px}
+}
+@media(max-width:560px){
+#workbench{padding:12px}.smallhead{gap:5px;flex-wrap:wrap}.smallhead h3{font-size:17px}
+#sequence{grid-template-columns:repeat(6,1fr)}
+#sequence button{padding:5px 0}#sequence small{font-size:10px}
+#net{width:95%;gap:3.6%;margin-top:10px}.face.turning{outline-width:2px;outline-offset:2px}
+.inspect{display:block;padding:12px}#refFrame{margin-top:10px}
+#workbench .controls output{min-width:48px;font-size:12px}
+#workbench .controls button.small{min-width:48px;padding:4px}
+#workbench .controls button{min-width:30px}.controls button{font-size:13px;padding:6px}
+.speed{gap:10px;padding:10px;grid-template-columns:auto 1fr 58px;font-size:14px}
+.segments b{font-size:14px}.segments span{font-size:12px}.segments span:before{margin-right:5px}
+.offsets{gap:13px}.library{grid-template-columns:repeat(3,1fr)}
+}
+@media print{
+@page{size:A4;margin:13mm}
+:root{background:white}body{font-size:11pt}.hero-grid,.move-grid,.video-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.intro h1{font-size:32pt}.intro .dek,.chapter>p{font-size:12pt}
+.part,.hero{padding:18px 0}.plot,.metrics article{padding:12px}.headnote{margin:16px 0}
+.summary,.bodycopy,.facts p,.limits p,.deploygrid p{font-size:10pt}
+.library,.jump,.hint,dialog{display:none!important}#photos aside .note{margin-top:0}
+#ledger{break-before:page}#net{width:94%}.face span{font-size:10pt}
+#sequence{grid-template-columns:repeat(12,1fr)}.inspect{display:block}
+#workbench .controls{display:none}.deploygrid{grid-template-columns:repeat(3,1fr)}
+.segments{grid-template-columns:repeat(5,1fr)}.segments b{font-size:11pt}
+.table{max-height:none!important;overflow:visible!important}.table table{min-width:0!important;font-size:9pt}
+.facts,.two{grid-template-columns:1fr 1fr}
+}
+
+video{display:block;width:100%;aspect-ratio:1.6;object-fit:contain;pointer-events:none;background:#101820}
+video[hidden]{display:none!important}
+.library video{width:100px;border-radius:6px}dialog video{max-height:75vh;max-width:100%;width:880px}
+@media(max-width:560px){.library video{width:72px}}
+</style></head>
+<body>
+<a class="skip" href="#demo-rubik">跳至报告</a>
+<header><div class="wrap top report-top">
+<a class="brand" href="#demo-rubik" aria-label="回到结论"><svg viewBox="0 0 40 40" width="33" height="33" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2455d8"/><path d="m5 20 15-14 15 14-15 14z" fill="white"/><path d="m5 20 15 2 15-2-15 14z" fill="#9abaff"/><path d="m20 6 1 15 14-1z" fill="#ceddff"/><path d="m6 20 15 2 13-2M20 7l1 15" fill="none" stroke="#2455d8" stroke-width="1.1"/></svg><strong>RUA</strong><span>技能实验报告</span></a>
+<nav class="view-nav" aria-label="报告版本"><a href="#simple" id="simpleLink"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></svg>简化版</a><a href="#demo-rubik" id="fullLink" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 3v18h17M8 16V9m5 7V5m5 11v-4"/></svg>完整报告</a></nav>
+<div class="tools">
+<label class="switch"><input type="checkbox" id="guides"><i></i>读数说明</label>
+<select aria-label="章节目录" id="contents"><option value="">报告目录</option></select>
+<button id="pdf">打印 / PDF</button>
+</div></div>
+<nav id="links" aria-label="报告章节"><div class="wrap"></div></nav>
+</header>
+<main>
+<section id="demo-rubik" data-name="结论" class="wrap hero">
+<div class="hero-grid">
+<div class="intro">
+<div class="over"><b>01</b> 实验结论 <em></em> 5 号机　/　三阶魔方</div>
+<h1>双臂解魔方<span>.</span></h1>
+<p class="dek">两只手交替抓握，悬空完成 <strong>22 步拧转</strong>。全程没有检测到掉落，最后的六面复核未通过。</p>
+<p class="summary">按起始读色和已执行的步序推算，六面都已同色。末轮复查还有 9 格看不清，实物是否复原仍待确认。</p>
+<div class="actions"><a class="primary" href="#moves"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M3 1.7v12.6L14.2 8Z"/></svg>逐步看解法</a><a class="outline" href="#photos">查看实拍 ↘</a></div>
+</div>
+<figure class="hero-view">
+<div class="photo"><img id="heroImage" alt="5 号机实拍" width="1280" height="800"><div class="photo-tag"><i></i><span id="heroLabel">5 号机实拍</span></div><span id="photoTime"></span></div>
+<figcaption class="hero-tabs" id="heroTabs"></figcaption>
+</figure></div>
+<div class="hint">计时从控制程序接入开始，到本轮结果写入为止。图中展示抽取的关键帧，时间为相对起点的分、秒。整页只读，所有交互均在浏览器本地完成。</div>
+<div class="headnote"><div class="micro">实机记录</div><p>5 号机单次记录　·　56 mm 魔方　·　版本 <code>0.1.0-3581736d</code>　·　一次抓起　·　最终状态 <span class="tag warn">复核未通过</span></p></div>
+<div class="metrics">
+<article><strong>已执行 / 计划步数</strong><b>22 / 22</b><p>最后一步 F′，前面逆时针转 90°</p></article>
+<article><strong>最后一步完成时间</strong><b>23:47.6</b><p>算上末轮复核，全程 29 分 24 秒</p></article>
+<article><strong>换手次数</strong><b>24 <small>次</small></b><p>含末轮复核，交接时另有 4 次重夹</p></article>
+<article><strong>清楚的颜色比对</strong><b>24 / 26</b><p>另有 2 次未判定，均在第 12 步</p></article>
+</div>
+<p class="caption">本页复盘一轮实机调试。步数完成比例和视觉检查次数均不能作为整机成功率。</p>
+</section>
+<section id="task" data-name="任务与计时" class="wrap part extended">
+<div class="chapter"><div class="over"><b>02</b> 任务与计时</div>
+<h2>求解只花了几秒，时间花在哪里？</h2>
+<p>求解器耗时 2.1 秒。手腕相机要绕开夹爪看清色块。每换一个转动面，两只手还要重新分工，给转动的那一层留出空间。从开始执行解法到最后一步，用了 20 分 16.8 秒。</p></div>
+<div class="plot">
+<div class="smallhead">实机流程 <span>总计 1,764 秒</span></div>
+<div class="timeline" id="timeline" aria-hidden="true"></div><div class="ticks"><span>00:00</span><span>29:24</span></div>
+<div class="segments" id="segments"></div>
+</div>
+<div class="facts">
+<article><h3>先定位，再近看</h3><p>胸前相机先找桌上的魔方，右腕相机再靠近测量。两次定位相差 9.3 毫米。右手把魔方夹正，换个方向重新夹住，一次抓起。</p></article>
+<article><h3>读出一个可成立的初态</h3><p>六面共 54 格，起始读色有 5 格未知。程序依据中心色和棱块、角块的组合规则，筛到唯一候选，随后从 6 组解法里选出本轮的 22 步。</p></article>
+</div>
+<p class="hint">准备与抓取按首次抓起计时，读色截至第一次成功分类。规划包含求解和动作选择。执行计入换手、重夹和逐次核对。末轮复核从最后一次拧转完成算到结果写入。</p>
+</section>
+<section id="photos" data-name="相机实拍" class="wrap part">
+<div class="chapter"><div class="over"><b>03</b> 相机实拍</div>
+<h2>从桌面到两只手之间</h2>
+<p id="photoLead">这些图片由机器人在定位和对准时拍下，拍摄间隔不固定。拖动滑块可以按顺序查看。</p></div>
+<div class="video-layout"><div>
+<figure class="hero-view"><div class="photo"><img id="still" alt="5 号机相机记录" width="1280" height="800"><div class="photo-tag"><i></i><span id="viewLabel"></span></div><span class="stamp" id="viewTime"></span></div></figure>
+<div class="controls"><button class="small" id="playFrames">连播</button><input type="range" id="frame" step="1" min="0" value="0" aria-label="切换实拍帧"><output id="count" for="frame"></output>
+<button class="small" id="enlarge">放大</button></div>
+<p class="caption">公开版仅保留魔方和夹爪附近画面。连播按相同间隔展示选帧。最后一张照片距第 22 步完成约 3 分钟，后续步骤可查看<a href="#moves">解法推演</a>。</p>
+</div><aside><div class="library" id="library" aria-label="实拍选段"></div>
+<div class="note"><strong>如何看换手</strong><p>先看夹爪遮住了哪几层，再看哪个面可以独立转动。相机固定在手腕上，魔方在画面中的朝向也会随手腕改变。</p></div></aside></div>
+<div class="hint">手腕相机拍到的是它对面的夹持区域。画面切换到左腕或右腕，不代表这只手正在拧转。相机时间与动作完成时间分别标注。</div>
+</section>
+<section id="moves" data-name="22 步解法" class="wrap part">
+<div class="chapter"><div class="over"><b>04</b> 22 步解法</div>
+<h2>跟着每一次转动，看六面如何变化</h2>
+<p>点选任一步，展开图会显示完成这一步后的推算状态。蓝框标出转动面。图中用六种示意色区分面，中心字母固定，方便对照。</p></div>
+<div class="plot" id="workbench">
+<div class="smallhead"><h3 id="moveTitle" aria-live="polite"></h3><span class="tag" id="stepStamp"></span></div>
+<div class="move-grid">
+<div><div id="net" role="img" aria-label="按解法推算的魔方展开图"></div>
+<div class="controls"><button id="playMoves" class="small">播放</button><button id="prev" aria-label="上一步">←</button><input type="range" id="move" step="1" min="0" max="22" value="1" aria-label="选择解法步骤"><button id="next" aria-label="下一步">→</button><output id="progress" for="move"></output></div></div>
+<div class="inspect"><div class="annotation" id="stepDetail"></div><figure id="refFrame"><img id="ref" alt=""><figcaption id="refNote" class="caption"></figcaption></figure></div>
+</div>
+<div id="sequence" role="group" aria-label="按步序选择转动"></div>
+<p class="caption">U 上　R 右　F 前　D 下　L 左　B 后。正对该面看，单个字母代表顺时针转 90°，加 ′ 为逆时针转 90°，加 2 为转 180°。橙点表示有比对未判定或缺少比对。</p>
+</div>
+<div class="notice"><b>最后一步能说明什么？</b>　逻辑展开图六面同色，说明这组解法可以复原起始读到的状态。第 21 步转了两段，只记录到一次比对。第 22 步没有比对记录，末轮复核也未读全六面。</div>
+<p class="hint">4 个半圈分两次拧，合计转动 26 段。另有 26 次颜色比对，其中 24 次清楚，2 次未判定。两类记录独立计数，比对按下一步开始转动前的时间窗口归入本步。力与力矩取各步的分段峰值。</p>
+<details class="extended" id="ledger"><summary>展开 22 步的时间、转动手与受力记录</summary><div class="table" tabindex="0"><table><thead><tr><th>步序</th><th>转动</th><th>完成时刻</th><th>转动手</th><th>力 · N</th><th>力矩 · N·m</th><th>转动段数</th><th>清楚 / 比对</th></tr></thead><tbody id="moveRows"></tbody></table></div></details>
+</section>
+<section id="holding" data-name="换手与复核" class="wrap part extended">
+<div class="chapter"><div class="over"><b>05</b> 换手与复核</div><h2>接稳了，另一只手才松开</h2>
+<p>夹住两层的手负责托住魔方，另一只手只转动外层。换手时，两只手会短暂地一起夹持。控制器检查开度、指垫受力和手腕负载，再让原来的手逐渐松开。</p></div>
+<div class="two">
+<article class="plot"><div class="smallhead"><h3>第 12 步前的三次调整</h3><span>右手横向位移</span></div>
+<div class="offsets"><span>−4.1 <small>mm</small></span><span>+4.1 <small>mm</small></span><span>−5.2 <small>mm</small></span></div>
+<p class="bodycopy">右手第一次挪过了头，又往回调。三次调整只隔了约 4 秒，左手仍在夹持魔方。下一版针对反复修正，调整了每次挪动的幅度。</p><a class="jump" href="#moves" data-step="12">查看第 12 步 U2 ↗</a></article>
+<article class="plot"><div class="smallhead"><h3>最后复核了三次</h3><span class="tag warn">读色不确定</span></div>
+<div class="offsets"><span>3 <small>种候选</small></span><span>9 <small>格未知</small></span></div>
+<p class="bodycopy">第一次有 3 种合理状态。接下来两次仍有 9 格看不清，要改动另外 8 格才能得到候选，程序拒绝采信并停止。该轮保留原始失败结果。</p><a class="jump" href="#moves" data-step="22">查看最后一步 F′ ↗</a></article>
+</div>
+<p class="hint">交接调整取自 handover_regrab 记录，正负号表示手爪局部坐标的两个方向。复核取自最后三条 classified 记录，整轮结果为 cannot_read_cube。</p>
+</section>
+<section id="speed" data-name="三档速度" class="wrap part">
+<div class="chapter"><div class="over"><b>06</b> 三档速度　/　离线仿真</div><h2>同一场景，高速档少用 4 分 25 秒</h2>
+<p>三档主要改变手臂移动和拧转速度。靠近桌面、贴近魔方时仍然慢行，力上限和防滑检查保持一致。</p></div>
+<div class="plot">
+<div class="smallhead">仿真用时 <span>以低速为基准</span></div>
+<div id="speeds"></div><div class="caption">选一个档位查看对比。数据来自同一场景的三次仿真，各档仅一条记录，不能预测 5 号机的实机用时。</div>
+<div class="notice" id="speedNote" aria-live="polite"></div></div>
+<div class="hint">节省比例以低速档的 825 秒为分母。速度版与页首实机记录的程序版本和初始条件不同，不能把两组时间直接相减。</div>
+</section>
+<section id="limits" data-name="验证范围" class="wrap part extended">
+<div class="chapter"><div class="over"><b>07</b> 验证范围</div><h2>动作已完成，实物还缺哪些证据？</h2></div>
+<div class="two">
+<div class="limits"><h3>本轮可确认</h3>
+<article><b>从桌面抓起，连续完成动作</b><p>右手一次抓起，随后全程悬空操作。日志中没有掉落检测，也没有重新从桌面抓取的记录。</p></article>
+<article><b>解法能还原读到的状态</b><p>从程序读出的起始状态出发，顺次应用 22 个转动，展开图最终每面同色。转动过程记录到的最大力为 11.4 N，最大力矩为 1.63 N·m。</p></article></div>
+<div class="limits"><h3>还需独立验证</h3>
+<article><b>实物的六面和各层位置</b><p>缺少能独立确认终态的完整六面照片。仅凭一次动作记录，也无法排除局部打滑、转角不足或颜色误判。</p></article>
+<article><b>重复成功率和新版本表现</b><p>这一轮无法估计首次成功率、连续运行能力或跨机成功率。中速、高速和递出功能的实机验收还要单独记录。</p></article></div>
+</div></section>
+<section id="deploy" data-name="跨机部署" class="wrap part">
+<div class="chapter"><div class="over"><b>08</b> 跨机部署</div><h2>在 talk2dag 里选择「解魔方」</h2>
+<p>节点为 <code>cap_rubik_solve</code>。5 号机后续版本加入三档速度，默认低速。拧完后按配置直接递出，省去末轮六面扫描。是否复原仍需检查实物。</p></div>
+<div class="table" tabindex="0"><table><thead><tr><th>机器</th><th>技能版本</th><th>部署状态</th><th>核对事项</th></tr></thead><tbody id="fleet"></tbody></table></div>
+<p class="caption">部署记录截至 2026 年 12 月 29 日（太平洋时间）。已逐台核对节点、三档速度和七个阶段的参数校验。</p>
+<p class="bodycopy"><strong>同图回放</strong>　把同一张桌面图送到四台机器，识别模型都圈出了同一个魔方，分数均为 0.949。再给一张腕部近景，四台都给出 19 个候选，其中有单个色块。后续还要用几何约束筛选，并在各自工位验证定位和抓取。</p>
+<div class="deploygrid">
+<article><span>01 / 参数</span><h3>逐台量取参数</h3><p>按实物填写魔方边长，核对本机桌高、腕相机偏差和夹爪反馈。5 号机的补偿数值只适用于原工位。</p></article>
+<article><span>02 / 验证</span><h3>先只看，再分段</h3><p>先用 <code>look</code> 只读检查。完成本机标定和安全检查后，再依次验证空手测量、探边、抓取与读色，最后才测完整流程。</p></article>
+<article><span>03 / 停止</span><h3>停止时保留夹持</h3><p>使用「原地停下」，手中有物时不复位。断联或无法确认停稳时，现场按实体急停，人员远离机械臂。</p></article>
+</div>
+<div class="hint">新版省去末轮六面复核。验收时另记转动是否完成、六面是否同色、层是否对齐、物品是否交到人手中。不要将页面状态直接计为实物复原。</div>
+<div class="downloads" id="downloads"></div>
+</section></main>
+<footer><div class="wrap"><span>RUA　/　CAP 解魔方　·　5 号机实机记录</span><a href="#photos">实拍演示 ↑</a><a href="https://guiliangz.github.io/cap-cloth-wrap-report/#demo-cloth" rel="noreferrer">双臂叠布报告 ↗</a><a href="https://guiliangz.github.io/cap-cell-insert-report/" rel="noreferrer">插电芯报告 ↗</a><a href="#demo-rubik">返回顶部 ↑</a></div></footer>
+<dialog id="lightbox" aria-label="放大查看实拍"><div class="smallhead"><b id="largeTime"></b><button id="close" class="small">关闭 ×</button></div><img id="largePhoto" alt=""></dialog>
+<noscript>启用 JavaScript 可浏览相机关键帧、展开图及数据表。</noscript>
+<script src="data.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const make = (tag, text, cls='') => {
+  const el = document.createElement(tag);
+  if(text!=null) el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+};
+const two = n => String(n).padStart(2,'0');
+function clock(t){
+  const d=Math.round(t*10);
+  return two(Math.floor(d/600))+':'+two(Math.floor(d/10)%60)+'.'+d%10;
+}
+const sections=all('main > section');
+const nav=document.querySelector('#links .wrap');
+const contents=$('contents');
+const compact=()=>document.body.classList.contains('compact');
+const sectionLinks=[];
+sections.forEach((el,i)=>{
+  const item=make('a');
+  item.href='#'+el.id;
+  item.append(make('span',two(i+1)),el.dataset.name);
+  nav.append(item);sectionLinks.push(item);
+});
+function updateNav(){
+  const threshold=document.querySelector('header').offsetHeight+50;
+  let current=0;
+  sections.forEach((el,i)=>{if(el.offsetHeight && el.getBoundingClientRect().top<=threshold) current=i});
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)current=sections.length-1;
+  if(!sectionLinks[current].hasAttribute('aria-current')){
+    sectionLinks.forEach(a=>a.removeAttribute('aria-current'));
+    const link=sectionLinks[current]; link.setAttribute('aria-current','location');
+    const box=link.getBoundingClientRect(), view=nav.getBoundingClientRect();
+    if(box.left<view.left || box.right>view.right)nav.scrollLeft+=box.left-view.left-view.width/2+box.width/2;
+  }
+}
+function switchView(simple){
+  document.body.classList.toggle('compact',simple);
+  $('simpleLink').toggleAttribute('aria-current',simple);
+  $('fullLink').toggleAttribute('aria-current',!simple);
+  $(simple?'simpleLink':'fullLink').setAttribute('aria-current','page');
+  contents.length=1;
+  sections.forEach((el,i)=>{
+    const hidden=simple && el.classList.contains('extended');
+    sectionLinks[i].hidden=hidden;
+    if(!hidden) contents.add(new Option(two(i+1)+' '+el.dataset.name,el.id));
+  });
+  updateNav();
+}
+function chooseView(simple){
+  switchView(simple);
+  history.replaceState(null,'',simple?'#simple':'#demo-rubik');
+  window.scrollTo(0,0);
+}
+$('simpleLink').onclick=e=>{e.preventDefault();chooseView(true)};
+$('fullLink').onclick=e=>{e.preventDefault();chooseView(false)};
+contents.onchange=()=>{if(contents.value) location.hash=contents.value;contents.selectedIndex=0};
+$('guides').onchange=e=>document.body.classList.toggle('with-hints',e.target.checked);
+$('pdf').onclick=()=>window.print();
+switchView(location.hash==='#simple');
+window.addEventListener('hashchange',()=>{
+  if(sections.some(el=>'#'+el.id===location.hash && el.classList.contains('extended')))switchView(false);
+});
+window.addEventListener('scroll',updateNav,{passive:true});
+window.addEventListener('resize',updateNav);
+const R=window.REPORT, steps=R.steps, frames=R.frames, last=steps.length;
+const phases=[['定位与抓取',48.9],['读色',158.3],['规划',3.6],['执行解法',1216.8],['末轮复核',336.4]];
+phases.forEach(([name,t],i)=>{
+  const stripe=make('div'); stripe.style.flexGrow=t;
+  const text=make('div'); text.append(make('span',name),make('b',clock(t)));
+  $('timeline').append(stripe);$('segments').append(text);
+});
+function select(buttons,i){
+  Array.from(buttons.children).forEach((button,j)=>button.setAttribute('aria-pressed',String(j===i)));
+}
+let ticker=null;
+function pause(){
+  clearInterval(ticker);ticker=null;
+  $('playMoves').textContent='播放';$('playFrames').textContent='连播';
+}
+function play(target,input,show,delay){
+  const toggle=$(target), running=toggle.textContent==='暂停';
+  pause();
+  if(running)return;
+  if(+input.value>=+input.max)show(0);
+  toggle.textContent='暂停';
+  ticker=setInterval(()=>{const i=+input.value+1;show(i);if(i>=+input.max)pause()},delay);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+let ledgerOpen=false;
+window.addEventListener('beforeprint',()=>{pause();ledgerOpen=$('ledger').open;if(!compact())$('ledger').open=true});
+window.addEventListener('afterprint',()=>{$('ledger').open=ledgerOpen});
+const film=R.movie.startsWith('data:')?URL.createObjectURL(new Blob([Uint8Array.from(atob(R.movie.split(',')[1]),c=>c.charCodeAt(0))],{type:'video/mp4'})):R.movie;
+function image(el,frame){
+  if(el.tagName==='IMG'){
+    const v=document.createElement('video');
+    v.muted=true; v.playsInline=true; v.preload='auto'; v.id=el.id;
+    el.replaceWith(v);el=v;
+  }
+  el.setAttribute('aria-label',frame.label+' · '+clock(frame.t));
+  if(!el.getAttribute('src'))el.src=film;
+  const seek=()=>{el.currentTime=frame.src/2+0.05};
+  el.onloadedmetadata=seek;
+  if(el.readyState>=1)seek();
+}
+const photoChapters=[
+  ['桌面','胸前定位',0],['近看','右腕近看',27],['读色','抓起后读色',68],['换手','首次换手后',152],['拧转','拧转期间',1150]
+].map(([short,name,t])=>({short,name,index:frames.reduce((best,f,i)=>Math.abs(f.t-t)<Math.abs(frames[best].t-t)?i:best,0)}));
+function showHero(j){
+  const frame=frames[photoChapters[j].index];
+  image($('heroImage'),frame);$('heroLabel').textContent='实拍 · '+frame.label;
+  $('photoTime').textContent=clock(frame.t);select($('heroTabs'),j);
+}
+function showPhoto(i){
+  $('frame').value=i;
+  const frame=frames[i];
+  image($('still'),frame);$('viewLabel').textContent=frame.label;
+  $('viewTime').textContent=clock(frame.t);
+  $('count').textContent=(i+1)+' / '+frames.length;
+  select($('library'),photoChapters.findIndex(x=>x.index===i));
+}
+function enlarge(f){
+  pause();image($('largePhoto'),f);
+  $('largeTime').textContent=f.label+' · '+clock(f.t);
+  $('lightbox').showModal();
+}
+$('close').onclick=()=>$('lightbox').close();
+$('lightbox').onclick=e=>{if(e.target===$('lightbox'))$('lightbox').close()};
+$('enlarge').onclick=()=>enlarge(frames[+$('frame').value]);
+$('frame').max=frames.length-1;
+$('frame').oninput=e=>{pause();showPhoto(+e.target.value)};
+$('playFrames').onclick=()=>play('playFrames',$('frame'),showPhoto,900);
+photoChapters.forEach(({name,short,index},j)=>{
+  const tab=make('button',short),item=make('button');
+  const thumb=make('video'),label=make('span');
+  thumb.muted=true;thumb.playsInline=true;image(thumb,frames[index]);
+  label.append(make('strong',name),clock(frames[index].t));
+  item.append(thumb,label);
+  tab.onclick=()=>showHero(j);item.onclick=()=>{pause();showPhoto(index)};
+  $('heroTabs').append(tab);$('library').append(item);
+});
+$('photoLead').textContent='本页选取 '+frames.length+' 张实拍帧，覆盖起点到 '+clock(frames[frames.length-1].t)+'。相机在定位和对准时拍照，记录中没有连续录像。';
+showHero(2);showPhoto(0);
+
+const faceNames={U:'上',R:'右',F:'前',D:'下',L:'左',B:'后'};
+const palette={U:'#fff',R:'#e04547',F:'#149976',D:'#ffd04b',L:'#ff913f',B:'#3c70df'};
+const faces=Object.keys(faceNames);
+const axis={U:[2,1],R:[3,2],F:[2,2],D:[2,3],L:[1,2],B:[4,2]};
+const moveName=m=>m.replace("'",'′');
+const fullMove=m=>faceNames[m[0]]+'面'+(m.endsWith('2')?'转 180°':(m.endsWith("'")?'逆':'顺')+'时针转 90°');
+function arm(value){return ({'left':'左手','right':'右手','左':'左手','右':'右手'})[value] || value || '—'}
+const cells=faces.map(face=>{
+  const grid=make('div',null,'face');
+  grid.style.gridArea=axis[face][1]+' / '+axis[face][0];
+  for(let i=0;i<9;i++)grid.append(make('span',i===4?face:''));
+  $('net').append(grid);return grid;
+});
+function setNet(state,move){
+  cells.forEach((grid,f)=>{
+    grid.classList.toggle('turning',faces[f]===move[0]);
+    Array.from(grid.children).forEach((cell,j)=>{
+      cell.style.backgroundColor=palette[state[f*9+j]];
+      cell.dataset.face=state[f*9+j];
+    });
+  });
+  $('net').setAttribute('aria-label', '按步序推算的六面状态。'+faces.map((f,i)=>faceNames[f]+'面 '+state.slice(9*i,9*i+9)).join('，'));
+}
+function kv(name,value){const row=make('div',null,'kv');row.append(make('span',name),make('b',value));return row}
+function setMove(i){
+  $('move').value=i;$('progress').textContent=two(i)+' / '+last;
+  $('prev').disabled=i===0;$('next').disabled=i===last;
+  const s=steps[i-1], move=s?s.move:'', t=s?s.t:210.8, previous=i>1?steps[i-2].t:s?210.8:48.9;
+  setNet(s?s.state:R.initial,move);
+  $('moveTitle').textContent=s?'第 '+i+' 步　'+moveName(move)+' · '+fullMove(move):'初始状态 · 读色后';
+  $('stepStamp').textContent='实机 '+clock(t);
+  const info=$('stepDetail'); info.replaceChildren();
+  if(s){
+    const ok=s.clear===s.checks && s.checks>=s.parts;
+    info.append(make('span',ok?'颜色比对清楚':!s.checks?'无比对记录':s.checks<s.parts?'比对少于转动段数':'有比对未判定','tag '+(ok?'pass':'warn')),
+      kv('转动',arm(s.arm)+' · '+s.parts+' 段'),kv('清楚 / 比对',s.checks?s.clear+' / '+s.checks:'—'),
+      kv('力 · 力矩',s.force.toFixed(1)+' N · '+s.torque.toFixed(2)+' N·m'));
+  }else info.append(make('span','逻辑初态','tag'),kv('起始读色','5 格未知'),kv('合法候选','1 种'));
+  const photo=i>=20 ? null : frames.filter(f=>previous<f.t && f.t<=t).pop();
+  $('ref').hidden=!photo;
+  if(photo){
+    image($('ref'),photo);
+    $('refNote').textContent=photo.label+' · '+clock(photo.t)+'，早于'+(s?'步骤完成':'规划完成')+' '+(t-photo.t).toFixed(1)+' 秒。';
+  }else{
+    $('ref').hidden=true;
+    $('refNote').textContent='没有可核对本步结果的照片。展开图只表示按解法推算的状态。';
+  }
+  select($('sequence'),i);
+}
+const chooseMove=i=>{pause();setMove(i)};
+for(let i=0;i<=last;i++){
+  const s=steps[i-1],button=make('button');
+  button.append(make('small',two(i)),make('b',s?moveName(s.move):'初态'));
+  if(s && (s.clear<s.checks || s.checks<s.parts))button.className='unclear';
+  button.setAttribute('aria-label',s?'第 '+i+' 步，'+fullMove(s.move)+((s.clear<s.checks || s.checks<s.parts)?'，未完全看清':''):'查看初态');
+  button.onclick=()=>chooseMove(i);
+  $('sequence').append(button);
+  if(!s)continue;
+  const tr=make('tr');
+  const td=make('th');td.scope='row';
+  const link=make('a',two(i));link.href='#moves';link.onclick=()=>chooseMove(i);td.append(link);tr.append(td);
+  [moveName(s.move),clock(s.t),arm(s.arm),s.force.toFixed(1),s.torque.toFixed(2),s.parts,s.checks?s.clear+' / '+s.checks:'—'].forEach(v=>tr.append(make('td',v)));
+  if((s.clear<s.checks || s.checks<s.parts))tr.lastChild.className='unclearCell';
+  $('moveRows').append(tr);
+}
+$('move').max=last;
+$('move').oninput=e=>chooseMove(+e.target.value);
+$('playMoves').onclick=()=>play('playMoves',$('move'),setMove,1500);
+$('prev').onclick=()=>chooseMove(+$('move').value-1);
+$('next').onclick=()=>chooseMove(+$('move').value+1);
+all('[data-step]').forEach(el=>el.onclick=()=>chooseMove(+el.dataset.step));
+setMove(1);
+const speeds=[['低速',825],['中速',648],['高速',560]];
+const duration=s=>Math.floor(s/60)+' 分 '+s%60+' 秒';
+function changeSpeed(i){
+  const [label,t]=speeds[i], saved=speeds[0][1]-t;
+  select($('speeds'),i);
+  $('speedNote').textContent=label+'档 · '+duration(t)+(i?'，比低速少 '+duration(saved)+'，用时减少 '+(100*saved/speeds[0][1]).toFixed(1)+'%。':'。这是默认档，作为用时比较的起点。');
+}
+speeds.forEach(([label,t],i)=>{
+  const button=make('button',null,'speed');
+  const track=make('span',null,'track');const bar=make('i');bar.style.width=t/speeds[0][1]*100+'%';track.append(bar);
+  button.append(make('b',label),track,make('span',t+' 秒'));
+  button.onclick=()=>changeSpeed(i);$('speeds').append(button);
+});
+changeSpeed(2);
+R.fleet.forEach(row=>{
+  const tr=make('tr');
+  const name=make('th',row.id);name.scope='row';tr.append(name);
+  const status=make('td');status.append(make('span',row.status,'tag'));
+  tr.append(make('td',row.version||'—'),status,make('td',row.note));$('fleet').append(tr);
+});
+function download(label,filename,payload,mime){
+  const link=make('a',label+' ↓');link.download=filename;
+  link.href=URL.createObjectURL(new Blob([payload],{type:mime+';charset=utf-8'}));
+  $('downloads').append(link);
+}
+function csv(label,name,rows){
+  const escape=value=>'"'+String(value??'').replaceAll('"','""')+'"';
+  const output='\ufeff'+rows.map(row=>row.map(escape).join(',')).join('\r\n')+'\r\n';
+  download(label,name,output,'text/csv');
+}
+csv('22 步明细','rubik-steps.csv',[['步序','转动','完成时间_s','转动手','最大力_N','最大力矩_Nm','分段数','比对数','清楚数','推算状态_URFDLB'],
+  ...steps.map(s=>[s.i,s.move,s.t,s.arm,s.force,s.torque,s.parts,s.checks,s.clear,s.state])]);
+csv('三档仿真','rubik-speeds.csv',[['档位','同场景仿真用时_s'],...speeds]);
+csv('跨机部署','rubik-fleet.csv',[['机器','版本','部署状态','核对事项'],...R.fleet.map(r=>[r.id,r.version,r.status,r.note])]);
+download('报告数据','rubik-report.json',JSON.stringify({initial:R.initial,steps,frames:frames.map(({t,label})=>({t,label})),fleet:R.fleet,speeds,verified_solved:false,result:'cannot_read_cube'},null,2),'application/json');
+updateNav();
+</script>
+</body></html>
