@@ -151,6 +151,14 @@ h2{font-size:20pt}
 #deploy .deploygrid{gap:9pt}
 #deploy .deploygrid p{font-size:9pt}
 }
+#simrows{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;gap:8px}
+#simrows div{display:flex;gap:10px;align-items:center;font-size:14px;border-radius:7px;padding:9px 12px;background:#f4f7fa}
+#simrows b{color:var(--pine);font-size:12px;white-space:nowrap}
+#simrows .casefailed{background:#fff1e6}
+#simrows .casefailed b{color:#964312}
+.validation{margin:22px 0}
+@media(max-width:830px){#simrows{grid-template-columns:repeat(2,1fr)}#simrows div{padding:8px;gap:6px;font-size:13px}}
+@media print{body:not(.compact) #deploy{break-before:page}.validation{margin:8pt 0}#simrows{grid-template-columns:repeat(3,1fr)}#simrows div{font-size:9pt;padding:4px}}
 </style></head>
 <body>
 <a class="skip" href="#demo-rubik">跳至报告</a>
@@ -186,7 +194,7 @@ h2{font-size:20pt}
 <article><strong>换手次数</strong><b>24 <small>次</small></b><p>含末轮复核，交接时另有 4 次重夹</p></article>
 <article><strong>清楚的颜色比对</strong><b>24 / 26</b><p>另有 2 次未判定，均在第 12 步</p></article>
 </div>
-<p class="caption">本页复盘一轮实机调试。步数完成比例和视觉检查次数均不能作为整机成功率。</p>
+<p class="caption">这是一轮实机调试记录。新版另测 11 个仿真场景，7 个通过。<a href="#limits">查看未通过的 4 项及使用限制 ↘</a></p>
 </section>
 <section id="task" data-name="任务与计时" class="wrap part extended">
 <div class="chapter"><div class="over"><b>02</b> 任务与计时</div>
@@ -257,7 +265,13 @@ h2{font-size:20pt}
 <div class="hint">节省比例以低速档的 825 秒为分母。速度版与页首实机记录的程序版本和初始条件不同，不能把两组时间直接相减。</div>
 </section>
 <section id="limits" data-name="验证范围" class="wrap part extended">
-<div class="chapter"><div class="over"><b>07</b> 验证范围</div><h2>动作已完成，实物还缺哪些证据？</h2></div>
+<div class="chapter"><div class="over"><b>07</b> 验证范围</div><h2>11 个仿真场景，7 个通过</h2><p>用 5 号机配置测试新版本，每个场景跑一次，固定随机种子为 0。验收要求 11 项全部通过。两项只检查定位或探边，另外九项包含完整解法。</p></div>
+<div class="plot validation">
+<div class="smallhead"><h3>分场景结果</h3><span class="tag warn">仿真验收未通过</span></div>
+<div id="simrows"></div>
+<p class="bodycopy" id="simreason"></p>
+<p class="caption">故障注入只在仿真中进行。场景通过比例不能推算出实机成功率。</p>
+</div>
 <div class="two">
 <div class="limits"><h3>本轮可确认</h3>
 <article><b>从桌面抓起，连续完成动作</b><p>右手一次抓起，随后全程悬空操作。日志中没有掉落检测，也没有重新从桌面抓取的记录。</p></article>
@@ -268,13 +282,13 @@ h2{font-size:20pt}
 </div></section>
 <section id="deploy" data-name="跨机部署" class="wrap part">
 <div class="chapter"><div class="over"><b>08</b> 跨机部署</div><h2>在 talk2dag 里选择「解魔方」</h2>
-<p>节点为 <code>cap_rubik_solve</code>。5 号机后续版本加入三档速度，默认低速。拧完后按配置直接递出，省去末轮六面扫描。是否复原仍需检查实物。</p></div>
+<p>四台均已安装 <code>cap_rubik_solve</code>。新版默认低速，按配置拧完直接递出。近身换手的仿真出现指尖相碰，当前建议仅运行 <code>look</code>，暂停动臂测试。</p></div>
 <div class="table" tabindex="0"><table><thead><tr><th>机器</th><th>技能版本</th><th>部署状态</th><th>核对事项</th></tr></thead><tbody id="fleet"></tbody></table></div>
 <p class="caption">部署记录截至 2026 年 12 月 29 日（太平洋时间）。已逐台核对节点、三档速度和七个阶段的参数校验。</p>
 <p class="bodycopy"><strong>同图回放</strong>　把同一张桌面图送到四台机器，识别模型都圈出了同一个魔方，分数均为 0.949。再给一张腕部近景，四台都给出 19 个候选，其中有单个色块。后续还要用几何约束筛选，并在各自工位验证定位和抓取。</p>
 <div class="deploygrid">
 <article><span>01 / 参数</span><h3>逐台量取参数</h3><p>按实物填写魔方边长，核对本机桌高、腕相机偏差和夹爪反馈。5 号机的补偿数值只适用于原工位。</p></article>
-<article><span>02 / 验证</span><h3>先只看，再分段</h3><p>先用 <code>look</code> 只读检查。完成本机标定和安全检查后，再依次验证空手测量、探边、抓取与读色，最后才测完整流程。</p></article>
+<article><span>02 / 验证</span><h3>先只看，再分段</h3><p>先用 <code>look</code> 只读检查。待碰撞风险排除、仿真通过并完成本机标定后，再分阶段验证抓取、换手和读色。</p></article>
 <article><span>03 / 停止</span><h3>停止时保留夹持</h3><p>使用「原地停下」，手中有物时不复位。断联或无法确认停稳时，现场按实体急停，人员远离机械臂。</p></article>
 </div>
 <div class="hint">新版省去末轮六面复核。验收时另记转动是否完成、六面是否同色、层是否对齐、物品是否交到人手中。不要将页面状态直接计为实物复原。</div>
@@ -516,6 +530,12 @@ speeds.forEach(([label,t],i)=>{
   button.onclick=()=>changeSpeed(i);$('speeds').append(button);
 });
 changeSpeed(2);
+R.regression.cases.forEach(item=>{
+  const cell=make('div',null,item.ok?'caseok':'casefailed');
+  cell.append(make('b',item.ok?'通过':'未过'),make('span',item.name));
+  $('simrows').append(cell);
+});
+$('simreason').textContent=R.regression.note;
 R.fleet.forEach(row=>{
   const tr=make('tr');
   const name=make('th',row.id);name.scope='row';tr.append(name);
@@ -536,7 +556,7 @@ csv('22 步明细','rubik-steps.csv',[['步序','转动','完成时间_s','转�
   ...steps.map(s=>[s.i,s.move,s.t,s.arm,s.force,s.torque,s.parts,s.checks,s.clear,s.state])]);
 csv('三档仿真','rubik-speeds.csv',[['档位','同场景仿真用时_s'],...speeds]);
 csv('跨机部署','rubik-fleet.csv',[['机器','版本','部署状态','核对事项'],...R.fleet.map(r=>[r.id,r.version,r.status,r.note])]);
-download('报告数据','rubik-report.json',JSON.stringify({initial:R.initial,steps,frames:frames.map(({t,label})=>({t,label})),fleet:R.fleet,speeds,verified_solved:false,result:'cannot_read_cube'},null,2),'application/json');
+download('报告数据','rubik-report.json',JSON.stringify({initial:R.initial,steps,frames:frames.map(({t,label})=>({t,label})),fleet:R.fleet,regression:R.regression,speeds,verified_solved:false,result:'cannot_read_cube'},null,2),'application/json');
 updateNav();
 </script>
 </body></html>
