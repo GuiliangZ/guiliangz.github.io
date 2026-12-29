@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f8fb">
+<meta name="description" content="CAP - cornhole投掷沙包。29 号机 36 投记录，附摆放射程图、28 号机和 29 号机的安装命令、开跑检查、停机与回退方法。">
+<title>CAP - cornhole投掷沙包 · 使用范围与部署 | RUA 技能实验报告</title>
+<style>:root{--navy:#162339;--ink:#132139;--dim:#53647b;--line:#dae1e9;--blue:#194fd3;--tint:#edf3ff;--paper:#f6f8fb;--pine:#0a7164;--orange:#a04b0b;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:var(--paper);scroll-padding-top:140px}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,ul,ol,dl{margin:0}body{overflow-wrap:break-word;font-variant-numeric:tabular-nums}button,input,select{font:inherit;accent-color:var(--blue)}a{color:var(--blue);text-decoration:none}button,select{border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;border-radius:8px}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #6da3ff;outline-offset:3px}a:hover{text-decoration:underline}button:hover,select:hover{border-color:#91abd3}button[aria-pressed=true],button.is-on{background:var(--tint);border-color:#93b0f7;color:#1544bc}.wrap{width:min(1220px,calc(100% - 11vw));margin:auto}.skip{position:fixed;top:-90px;padding:.7em;background:#fff;z-index:30}.skip:focus{top:5px}header{position:sticky;z-index:8;top:0;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}.top,.brand,.tools,.actions,.chips,.downloads,footer>div,.filter-head,.filters,.smallhead,.simtitle{display:flex;align-items:center;gap:12px}.top{justify-content:space-between;min-height:66px}.brand{color:var(--ink);gap:9px}.brand:hover{text-decoration:none}.brand strong{font:800 24px/1 Arial;letter-spacing:-1.3px}.brand span{color:var(--dim);font-size:.9rem;padding-left:14px;margin-left:6px;border-left:1px solid var(--line)}.tools{gap:10px;font-size:.85rem}.tools select,.tools button,.tools a,.filters select,button.small{padding:7px 12px;font-size:14px;border-radius:7px}.switch{display:flex;align-items:center;gap:7px;margin-right:10px;cursor:pointer;color:var(--dim)}.switch input{position:absolute;opacity:0}.switch i{display:block;height:18px;width:30px;background:#c0cad9;border-radius:15px;position:relative}.switch i:before{content:"";position:absolute;left:3px;top:3px;background:white;width:12px;height:12px;border-radius:100%}.switch input:checked+i{background:var(--blue)}.switch input:checked+i:before{left:15px}.switch input:focus-visible+i{outline:2px solid var(--blue);outline-offset:2px}
+#links{border-top:1px solid #eef1f6}#links .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;overflow-x:auto;scrollbar-width:thin}#links a{font-size:13px;white-space:nowrap;color:var(--dim);padding:10px 0 11px;border-bottom:2px solid transparent}#links a:hover,#links a[aria-current]{color:var(--blue);border-color:var(--blue);text-decoration:none}#links a span{font:500 11px var(--mono);opacity:.85;margin-right:5px}.hero{padding:52px 0 64px}.hero-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:4.6%;align-items:center}.over,.micro{display:flex;align-items:center;font-weight:700;letter-spacing:.05em;font-size:.84rem;color:var(--blue);gap:9px}.over b{font:600 14px var(--mono);border-right:1px solid #9fb6f5;padding-right:.8em}.over em{height:1px;width:27px;background:currentColor;opacity:.65}h1,h2,h3{font-weight:700;line-height:1.24;letter-spacing:-.025em}h1{font-size:clamp(42px,4.8vw,69px);margin:16px 0 20px;white-space:nowrap;letter-spacing:-.055em}h1 span{color:var(--blue);margin-left:5px}h2{font-size:clamp(29px,3vw,42px);margin:10px 0 15px}h3{font-size:20px}.dek{font-size:clamp(18px,1.55vw,22px);line-height:1.68;max-width:29em}.dek strong{white-space:nowrap;color:var(--blue)}.summary,.chapter>p,.bodycopy{font-size:16px;color:var(--dim);max-width:55em}.summary{margin:13px 0 22px;max-width:33em}.actions{flex-wrap:wrap}.primary,.outline,.downloads a{display:inline-flex;justify-content:center;align-items:center;gap:9px;border-radius:8px;padding:11px 18px;font-size:.94rem;font-weight:600}.primary{background:var(--blue);color:#fff}.outline,.downloads a{color:var(--ink);background:#fff;border:1px solid #ccd6e2}.primary:hover{background:#153ea9;text-decoration:none}.outline:hover,.downloads a:hover{color:var(--blue);border-color:#8eaafa;text-decoration:none}
+.hero-view{border-radius:16px;overflow:hidden;background:white;border:1px solid var(--line);box-shadow:0 16px 38px rgba(30,54,103,.08)}.photo{position:relative}.photo img,figure img,video{display:block;width:100%;height:auto;max-width:100%}.photo-tag,#photoTime{position:absolute;background:rgba(10,22,43,.86);border:1px solid #ffffff30;color:white;font-size:12px;line-height:18px;padding:5px 10px;border-radius:5px;display:flex;align-items:center;gap:7px;top:16px;left:16px}.photo-tag i{width:7px;height:7px;border-radius:10px;background:#b0d4ff}#photoTime{inset:auto 14px 12px auto;font-family:var(--mono)}.hero-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0 12px}.hero-tabs button{border:0;border-bottom:3px solid transparent;font-size:14px;color:var(--dim);background:white;border-radius:0;padding:13px 0 10px}.hero-tabs button[aria-pressed=true]{color:var(--blue);border-color:currentColor;font-weight:700}.hero-tabs button+button:before{content:"";width:1px;height:1em;background:var(--line);float:left;margin-top:4px}.hero-tabs button:focus-visible{outline-offset:-3px}.headnote{display:flex;align-items:baseline;gap:17px;margin:42px 0 18px;padding-top:25px;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}.micro{white-space:nowrap}.metrics,.facts,.steps,.two,.deploygrid{display:grid;gap:16px}.metrics,.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.metrics article,.plot,.note,.deploygrid article,.player,.limits,.tile{background:white;border:1px solid var(--line);border-radius:13px;padding:21px}.metrics article:first-child{background:var(--navy);border-color:var(--navy);color:#fff}.metrics article b{display:block;font:650 clamp(27px,2.3vw,37px)/1.26 Arial,sans-serif;letter-spacing:-.04em;margin:8px 0}.metrics article strong{font-size:14px;font-weight:600}.metrics article p,.caption{font-size:13px;line-height:1.65;color:var(--dim)}.metrics article:first-child p{color:#c1cfe4}.caption{margin-top:12px}.caption a{text-decoration:underline}.hint{display:none;background:#fff9e9;border-left:3px solid #deab48;color:#704911;padding:12px 16px;margin:20px 0;font-size:14px}.with-hints .hint{display:block}.part{padding:60px 0;border-top:1px solid var(--line)}.chapter{margin-bottom:27px}.chapter>p{font-size:17px}.steps{gap:10px;margin:23px 0 35px}.steps img,.wrist img,.frame,video{border-radius:11px;overflow:hidden}.steps figcaption{margin-top:9px;font-weight:600;font-size:15px}.steps b{display:inline-block;margin-right:7px;color:var(--blue);font:600 14px var(--mono)}.facts,.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.facts article{border-top:1px solid var(--line);padding:20px 15px 4px 0}.facts p,.callout p,.deploygrid p,.limits p,.note p,.wrist p,.player p{margin-top:9px;color:var(--dim);font-size:15px}.facts h3,.deploygrid h3,.limits h3{font-size:19px}.sub{margin:33px 0 13px}.video-layout{display:grid;grid-template-columns:1.9fr 1fr;gap:26px;align-items:start}.frame{background:#0e1a30}.frame video,.film video{aspect-ratio:896/560;background:#101b30;object-fit:contain}.film video{aspect-ratio:16/9}.chips,.filters,.downloads{flex-wrap:wrap;gap:7px}.chips{margin-top:13px}.chips button{padding:6px 10px;font-size:.85rem}.chips button span{font-family:var(--mono);font-size:12px;color:var(--dim);margin-right:6px}.library{display:grid;gap:9px}.library button{display:flex;align-items:center;text-align:left;gap:13px;padding:9px 12px}.library img{width:86px;aspect-ratio:16/9;object-fit:cover;border-radius:5px}.library button span,.library button strong{display:block}.library strong{font-size:.96rem}.library button span{font-size:13px;color:var(--dim)}.note{font-size:14px;margin-top:14px;padding:15px 18px}.note p{font-size:14px}.table{width:100%;max-width:100%;overflow:auto;border-radius:11px;border:1px solid var(--line);background:#fff;margin:13px 0}.table table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;color:#263851;text-align:left}th,td{padding:13px 15px;vertical-align:top}th{white-space:nowrap;font-weight:600;color:var(--ink)}thead th{color:#475d79;background:#eef2f8}tr+tr,tr:first-child{border-top:1px solid #e7ebf1}thead tr:first-child{border-top:none}tbody tr:hover{background:#fafcff}td.num,th.num{text-align:right;white-space:nowrap}.tag{display:inline-block;padding:2px 9px;color:#254985;background:#e9eff9;border-radius:5px;font-size:12px;line-height:1.7;font-weight:600;white-space:nowrap}.pass{background:#deefe9;color:#12624e}.warn{background:#ffefdc;color:#893e08}.blue{color:var(--blue)}.muted{color:var(--dim)}.notice,.callout{background:var(--tint);padding:18px 21px;border-radius:11px;font-size:15px;color:#24427a;margin-top:18px}.callout h3{font-size:18px}.callout p{color:#304974}.special{margin:12px 0 18px}.mat table{table-layout:fixed}.mat button{border:1px solid #b7d2cb;padding:11px 3px;font:600 18px/1.45 var(--mono);border-radius:7px;width:100%;background:#dcf2ec;color:#12624e}.mat .mid{background:#e5ebfa;border-color:#c6d2e8;color:#254985}.mat .low{background:#ffe8d3;border-color:#efc396;color:#90460b}.mat button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #194fd3}.mat td{padding:9px}.mat th{vertical-align:middle;white-space:normal}.mat td,.mat th{text-align:center}.mat th:first-child{width:145px;text-align:left}.player{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:28px;padding:19px;margin:18px 0}.player aside{padding-right:12px}.player h3{margin-top:11px;font-size:22px}.player aside p{font-size:15px;line-height:1.75}.simtitle,.smallhead,.filter-head{justify-content:space-between}.simtitle{padding:1px 2px 12px;font-size:14px}.simtitle b{font-family:var(--mono);color:var(--dim)}canvas{display:block;width:100%;border-radius:10px;background:#f4f7fc}.controls{display:flex;gap:14px;align-items:center;margin-top:14px}.controls input{flex:1;min-width:45px}.controls output{min-width:70px;text-align:right;white-space:nowrap;font-size:13px;font-family:var(--mono)}.small{color:var(--blue);border:1px solid #bbcaf0;white-space:nowrap}.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.kv:first-child{margin-top:12px}.kv span{color:var(--dim)}.kv b{font-weight:600}.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.choices button{font-size:13px;padding:6px 10px}details{margin:16px 0}summary{cursor:pointer;color:#204ab3;font-weight:600;font-size:15px}.metrics+.two{margin-top:19px}.smallhead{font-weight:600;letter-spacing:0}.smallhead span{font-size:13px;color:var(--dim);font-weight:400}.plot svg{width:100%;display:block;margin:12px 0 0}.bars{margin-top:15px}.barrow{display:grid;grid-template-columns:minmax(95px,1.3fr) 2fr 45px;align-items:center;padding:6px 0;gap:9px;font-size:14px}.track{height:8px;border-radius:3px;background:#eaf0f7;overflow:hidden}.track i{display:block;height:100%;background:#3c68ce;border-radius:3px}.barrow b{text-align:right;font-family:var(--mono);font-size:14px}.filter-head{margin:28px 0 0;flex-wrap:wrap}#logs .table{max-height:455px}#logs thead th{position:sticky;top:0;z-index:1}#logs th,#logs td{white-space:nowrap;padding:11px 12px}.wrist img{width:100%;height:auto;aspect-ratio:1.6;object-fit:cover}.wrist figcaption{display:flex;align-items:center;justify-content:space-between;font-weight:500;margin-top:12px}.wrist figcaption span{font-family:var(--mono);font-size:13px;color:var(--dim)}.wrist p{margin-top:3px}.limits article{padding:16px 0}.limits article+article{border-top:1px solid var(--line)}.limits article:last-child{padding-bottom:0}.limits h3{color:var(--pine)}.limits+.limits h3{color:var(--orange)}.limits b{font-size:16px}.limits p{margin-top:4px}.deploygrid{grid-template-columns:repeat(3,minmax(0,1fr))}.deploygrid article>span{font:600 13px var(--mono);color:var(--blue)}.deploygrid h3{margin-top:14px}.downloads{margin-top:21px}.downloads a{font-size:14px;padding:9px 13px}code{font: .92em var(--mono);background:#e9eef7;color:#264873;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);padding:26px 0;background:#fff}footer>div{flex-wrap:wrap;font-size:14px;color:var(--dim)}footer span{margin-right:auto}footer a{font-weight:500;color:var(--dim);padding:5px}
+@media(max-width:1050px){.wrap{width:calc(100% - 64px)}.hero-grid{gap:26px;grid-template-columns:1fr 1fr}.video-layout{grid-template-columns:1.5fr 1fr;gap:18px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.library img{width:71px}.hero{padding:39px 0 50px}#links .wrap{gap:23px}.part{padding:48px 0}.player{grid-template-columns:1.32fr 1fr}.metrics article{padding:17px}}
+@media(max-width:800px){.wrap{width:calc(100% - 40px)}.hero-grid,.video-layout,.player,.deploygrid,.two{grid-template-columns:minmax(0,1fr)}.intro{max-width:610px}.intro h1{font-size:clamp(40px,7.5vw,56px)}.hero-grid{gap:24px}.hero-view{max-width:680px}.hero{padding-top:30px}.headnote{margin-top:25px}.library{grid-template-columns:repeat(2,minmax(0,1fr))}.library button{padding:9px}.player aside{padding:3px}.steps{grid-template-columns:repeat(2,1fr);gap:17px 12px}.table:not(.mat) table{min-width:600px}.mat th:first-child{width:110px}.mat th,.mat td{padding:7px 4px}.mat button{font-size:14px}.tools{gap:7px}.tools button,.tools a{font-size:12px}.brand span{display:none}#logs .table{max-height:430px}}
+@media(max-width:560px){:root{scroll-padding-top:120px}.wrap{width:calc(100% - 32px)}.brand svg{width:28px;height:28px}.brand strong{font-size:20px}.brand{gap:6px}.tools{font-size:12px}.tools select{max-width:94px;padding:6px;font-size:12px}.tools button,.tools a{padding:6px 8px}.switch{margin:0 3px 0 0;gap:5px}.switch i{width:25px;height:15px}.switch i:before{width:9px;height:9px}.switch input:checked+i:before{left:13px}.top{min-height:58px}.part{padding:36px 0}h2{font-size:28px}.intro h1{font-size:clamp(34px,10vw,49px);margin:15px 0}.dek{font-size:18px}.summary,.bodycopy,.chapter>p{font-size:15px}.actions{gap:9px}.actions a{padding:10px 11px;font-size:14px}.over{font-size:12px}.headnote{display:block;margin:26px 0 15px;padding-top:18px}.headnote p{margin-top:5px;font-size:14px}.metrics{gap:10px}.metrics article{padding:13px}.metrics article strong{font-size:13px}.metrics article b{font-size:26px}.metrics article p{font-size:12px}.hero-tabs button{font-size:13px;padding:9px 1px 8px}.photo-tag{top:8px;left:8px;font-size:11px;padding:3px 6px}#photoTime{bottom:7px;right:7px;top:auto;font-size:11px;padding:3px 7px}.facts{grid-template-columns:1fr;gap:15px}.facts article{padding:14px 0 0}.facts h3,.deploygrid h3,.limits h3{font-size:18px}.chapter{margin-bottom:19px}.mat th:first-child{width:74px}.mat button{font-size:12px;border-radius:5px;white-space:nowrap;padding:9px 0}.mat td{padding:5px 2px}.mat th{font-size:12px;padding:6px}.plot,.player,.note,.deploygrid article,.limits{padding:14px}.library button{display:block;line-height:1.3}.library img{display:none}.library strong{font-size:14px}.library button span{font-size:12px;margin-top:4px}.chips button{padding:6px 9px}.controls{gap:9px}.filter-head h3{font-size:18px}.filters select{font-size:13px;max-width:155px}.wrist figcaption{font-size:14px}.sub{font-size:18px;margin-top:26px}.downloads a{padding:8px 10px;font-size:13px}footer>div{gap:4px 10px;font-size:13px}footer span{width:100%}}
+@media(max-width:420px){#pdf{display:none}.tools select{width:88px}}
+.view-nav{display:inline-flex;align-items:center;flex:none;border-radius:10px;padding:3px;background:#edf1f7;border:1px solid #e3e9f2;gap:3px;line-height:1.35}
+.view-nav a{display:inline-flex;gap:6px;align-items:center;justify-content:center;border-radius:7px;font-size:14px;font-weight:600;padding:7px 16px;white-space:nowrap;text-decoration:none;color:#3b506f}
+.view-nav a:hover{color:#174bd2;background:#f8faff;text-decoration:none}
+.view-nav a[aria-current="page"]{background:#fff;color:#164cd2;box-shadow:0 1px 5px #1935681c,0 1px 1px #14294e12}
+.view-nav svg{width:16px;height:16px;flex:none}
+@media(min-width:1151px){header .top{position:relative}header .top>.view-nav{position:absolute;left:50%;transform:translateX(-50%)}}
+@media(max-width:1150px){header .top{gap:10px}.view-nav a{padding:7px 10px}.brand span{display:none}}
+@media(max-width:740px){.view-nav a{font-size:13px;padding:7px 11px}.view-nav svg{display:none}
+  .report-top{flex-wrap:wrap;min-height:0;padding:9px 0 7px;row-gap:6px!important}.report-top .tools{width:100%;justify-content:flex-end}.report-top .tools .switch{margin-right:auto}
+  html:has(.report-top){scroll-padding-top:160px}.report-top #pdf{display:inline-flex}
+}
+@media(max-width:380px){.view-nav{padding:2px}.view-nav a{padding:7px 8px;font-size:12px}.report-top .tools{justify-content:space-between;gap:4px}}
+
+
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;scroll-padding-top:135px}
+body{line-break:strict}h4,pre{margin:0}p{text-wrap:pretty}img{max-width:100%;height:auto}
+h2{text-wrap:balance}b,strong,h1,h2,h3,h4{font-weight:700}
+header,footer,main{min-width:0}.top,main>*,.two>*,.hero-grid>*,.summary-grid>*{min-width:0}
+footer .wrap{display:flex}.brand svg{flex-shrink:0}.view-nav a{cursor:pointer}
+#links .wrap{position:relative;justify-content:flex-start;gap:clamp(34px,6.3vw,92px)}
+#links a{font-size:14px}.hero-view{min-width:0}.photo{aspect-ratio:864 / 513;background:var(--navy)}
+.photo img{height:100%;object-fit:cover}.photo-tag{top:14px}.hero-tabs button{min-width:0}
+.dek strong{white-space:normal}.headnote{margin:32px 0 18px}.headnote p{max-width:66em}
+.metrics b small{font-size:.8em;opacity:.6}.metrics article b{font-family:Arial,"Noto Sans CJK SC",sans-serif;font-size:34px}
+.quick .extra,.quick #links a:nth-child(n+4),.print-only,.mobile-help{display:none}
+.hint{line-height:1.7}#scope,#deploy,#method,#results,#failure,#open{padding-bottom:0}
+#links a:focus-visible{outline-offset:-3px}.caption{font-size:14px;line-height:1.7}
+.scope-grid,.reverts,.summary-grid,.range-panel,.speeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.limits{padding:24px}.limits h3{font-size:21px;margin-bottom:4px}.limits:nth-child(2) h3{color:var(--blue)}.limits:nth-child(3) h3{color:var(--orange)}
+.limits h3:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 10px 3px 0;background:currentColor}
+.limits b{font-size:16px}.limits p{font-size:15px}.minor{margin:48px 0 62px}.minor .bodycopy{font-size:17px}.minor h2{font-size:clamp(27px,2.55vw,36px)}
+.range-panel{margin-top:24px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);padding:26px;gap:32px;align-items:center}
+.map-fig .smallhead,.chart-note h3{font-size:19px}.plot svg{width:100%;display:block;margin:12px 0 0}
+.range-table table{font-size:16px}.range-table th,.range-table td{padding:9px 16px}
+.range-table tbody tr:nth-child(2){background:#f1f5ff;color:var(--blue);font-weight:600}
+.legend,.legend span{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.legend{margin-top:15px;color:#314461;font-size:14px}.legend span{gap:6px}
+.sw{display:inline-block;width:16px;height:12px;border-radius:3px;background:#285edf}
+.shade-bg{background:#d3e1fc;border:1px solid #94b1e8}.green-bg{background:#a4d9cb;border:1px solid #0a7164}
+.chart-note p,.side-by p,.unit p,.time-box p,.recent p{font-size:15px;color:var(--dim);line-height:1.75}
+.turn-ctrl{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.turn-ctrl label{display:flex;align-items:center;justify-content:space-between;font-weight:600}.turn-ctrl output{color:var(--blue)}
+.turn-ctrl input{direction:rtl;margin:10px 0 7px;width:100%;display:block}.presets{display:flex;justify-content:space-between;gap:6px;margin-top:11px}
+.presets button{flex:1;font-size:14px;padding:5px}.turn-ctrl .caption{font-size:13px}.placement{margin-top:24px}
+.side-by{display:grid;grid-template-columns:34% 1fr;gap:17px;align-items:center}.side-by img{border-radius:9px;display:block;width:100%}
+.side-by h3,.time-box b{font-size:17px;margin-bottom:6px}.callout,.notice{margin-top:22px}.callout p{line-height:1.8}
+.setup article{margin:0;padding:20px}.setup .smallhead{font-size:19px;flex-wrap:wrap;gap:5px 10px}
+.setup .tag{font-weight:600;font-size:13px}.setup .tag.pass{color:#12624e}.setup .tag.warn{color:#893e08}
+.unit{margin-top:32px;border-top:1px solid var(--line);padding-top:28px}
+.unit h3{margin:0 0 12px;font-size:22px;line-height:1.45}.unit h3 small{font-size:14px;color:var(--dim);font-weight:400;margin-left:10px;display:inline-block}
+.unit p{font-size:16px;margin:10px 0;color:#344661;max-width:67em}.unit .caption{font-size:14px;color:var(--dim)}
+.ix{display:inline-block;color:var(--blue);font:600 16px var(--mono);margin-right:8px}
+.cmd{background:#17273f;color:#f2f6ff;padding:15px 78px 15px 18px;border:1px solid #192c4b;line-height:1.6;border-radius:10px;position:relative;margin:12px 0}
+.cmd pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;font:14px/1.65 var(--mono)}
+.cmd code{font:inherit;color:inherit;padding:0;background:transparent;word-break:normal}
+.cmd button{position:absolute;right:10px;top:9px;padding:4px 9px;background:#233958;border-color:#425676;color:#e8f0ff;font-size:12px}
+.cmd button:hover{background:#31547d}.commands,.reverts{font-size:15px;margin-top:18px}
+.commands .cmd,.reverts .cmd{margin-top:6px;margin-bottom:4px}.reverts .cmd{padding-left:12px;padding-right:65px}
+.reverts .cmd pre{font-size:13px}.reverts>div{min-width:0}
+.checklist{margin:22px 0;background:white;border:1px solid var(--line);border-radius:12px;padding:6px 22px}
+.checklist label,.checklist .smallhead{display:flex;align-items:baseline;gap:12px;font-size:15px;padding:14px 0;line-height:1.68;color:#344661}
+.checklist input{width:17px;height:17px;flex-shrink:0;position:relative;top:3px;margin:0}
+.checklist label,.checklist input{cursor:pointer}.checklist label{border-top:1px solid #e5ebf2}
+.checklist label:has(:checked) b{color:var(--pine)}.checklist .smallhead{align-items:center}.checklist .smallhead b{margin-right:auto;color:var(--blue);font-size:17px}
+.checklist button,.filters button{font-size:13px;padding:5px 9px}.speeds{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}
+.speeds>div{padding:12px 16px 16px;background:white;border:1px solid var(--line);border-radius:9px}.speeds span{font-size:14px;color:var(--dim)}.speeds strong{display:block;font-size:24px;margin:3px 0 6px}
+.speeds>div:nth-child(3) i{background:var(--pine)}.speeds>div:nth-child(3) strong{color:var(--pine)}
+.stopsteps{margin-top:15px}.stopsteps article:first-child h4{color:var(--orange)}.unit .stopsteps p{margin-top:4px;font-size:15px}.transfer th{width:17%}
+.grips,.moments{gap:16px}.grips svg{display:block;width:100%;background:#eaf1fb;border-radius:10px}
+.grips p,.moments figcaption{color:var(--dim);font-size:14px;font-weight:400;line-height:1.64}
+.grips p{margin-top:4px}.moments{margin-bottom:12px}.moments b{font-family:inherit}
+.moments img{aspect-ratio:1.69;object-fit:cover}.summary-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.summary-grid h3{font-size:18px}
+.totals td,.totals th{padding:10px 7px;text-align:center}.totals td{font-variant-numeric:tabular-nums}
+.totals tfoot{background:#edf3ff;color:#1945a2;font-weight:700}.time-box{padding:18px;border-radius:11px;background:#eaf1fc;margin-top:16px}
+.time-box p{margin-top:9px;color:#344661}.filter-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:25px 0 10px}
+.filters{display:flex;flex-wrap:wrap;gap:10px}.filters select,.filters button{font-size:14px;height:40px}.filter-head #shown{font-size:14px;color:var(--dim);margin-left:auto}
+#logs.table{max-height:650px;overflow:auto}#logs table th,#logs table td{padding:9px 15px;vertical-align:middle;white-space:nowrap}
+#logs thead th{position:sticky;top:0;z-index:1}#logs thead small{margin-left:6px;font-size:12px;font-weight:400}
+#logs tbody th,#logs td{font-weight:400}#logs tbody tr:nth-child(even){background:#f8fafd}#logs tbody tr:hover{background:#edf3ff}
+#logs .tag{font-size:13px}#logs .hole{color:#fff;background:#2359cd}#logs .na{background:#edeff5;color:#4d5d71}
+.recent{margin-top:22px}.recent h3{font-size:17px;margin-bottom:8px}.recent article{border-left:3px solid #abcded;padding-left:16px}
+.fail-table td:nth-child(2){font-weight:bold;text-align:center}.fail-table td:nth-child(3){width:24%}.fail-table td,.fail-table th{vertical-align:middle}
+.critical{color:#85450e;background:#fff3e3}.critical p{color:#6c4625}#open{margin-top:48px;padding-bottom:60px}
+#open .caption{margin-top:24px}.extra .part{padding-top:44px}
+@media(max-width:1050px){
+#links .wrap{gap:34px}.range-panel{padding:18px;gap:20px}.side-by{grid-template-columns:1fr}.side-by img{width:min(100%,300px)}.limits{padding:16px}.reverts{grid-template-columns:1fr 1fr}.reverts>div:last-child{grid-column:span 2}.summary-grid{grid-template-columns:1fr}.totals th,.totals td{padding:8px 5px}.speeds{gap:10px}}
+@media screen and (max-width:800px){
+#links .wrap{gap:24px}.scope-grid,.range-panel,.reverts{grid-template-columns:minmax(0,1fr)}.limits,.reverts>div:last-child{grid-column:auto}.scope-grid .limits article{padding:12px 0}.limits article:last-child{padding-bottom:0}.chart-note h3{margin-top:4px}.minor{margin:34px 0 42px}.range-table.table table,.transfer.table table,.totals.table table{min-width:0}.transfer.table td,.transfer.table th{padding:10px}.transfer.table th{width:24%;white-space:normal}.transfer td,.transfer th{font-size:14px}.side-by{grid-template-columns:32% 1fr}.speeds{grid-template-columns:1fr 1fr}.range-panel{margin-top:20px}.unit h3{font-size:20px}.unit h3 small{font-size:13px}.unit p,.minor .bodycopy{font-size:15px}.filters{gap:6px}.filters select,.filters button{padding:4px 7px;font-size:13px}.filters select{max-width:48%}.filter-head #shown{margin-left:0}.checklist{padding:3px 15px}.checklist label{gap:10px}.cmd pre{font-size:13px}.mobile-help{display:block}.moments,.grips{gap:18px 12px}.summary-grid{gap:18px}.moments b,.steps figcaption{font-size:14px}
+}
+@media screen and (max-width:560px){
+:root{scroll-padding-top:159px}.top .view-nav a{font-size:12px;padding:6px 10px}.hero h1{font-size:47px}.hero .dek{font-size:18px}.hero-view{width:100%}.hero-tabs{padding:0 5px}.hero-tabs button{font-size:12px}#links a{font-size:13px;padding-top:8px;padding-bottom:8px}
+.metrics article b{font-size:27px}.metrics article{padding:13px}.metrics article strong{font-size:13px}.caption{font-size:13px}.range-panel{padding:13px;gap:18px}.map-fig .smallhead,.chart-note h3{font-size:17px}.legend{font-size:12px;gap:6px 12px}.legend span{gap:4px}.sw{width:13px;height:11px}.range-table th,.range-table td{padding:8px 12px}.range-table table{font-size:15px}
+.side-by{grid-template-columns:1fr;gap:12px}.side-by img{width:100%}.setup .smallhead{font-size:17px}.setup .tag{font-size:12px}.setup article{padding:15px}
+.unit{padding-top:21px;margin-top:24px}.unit h3 small{display:block;margin:4px 0 0 31px}.cmd,.reverts .cmd{padding:12px 11px 12px}.cmd button{position:static;display:block;margin:6px 0 0 auto;padding:2px 8px}.cmd pre,.reverts .cmd pre{font-size:12px}.notice,.callout{padding:15px}.checklist .smallhead,.checklist label{font-size:14px;padding:11px 0}.checklist .smallhead b{font-size:15px}.checklist .smallhead{gap:7px}.checklist button{padding:4px 6px;font-size:12px}
+.transfer.table td,.transfer.table th{padding:10px 8px;font-size:13px}.totals.table table{font-size:13px}.totals th,.totals td{padding:8px 3px}
+.fail-table.table{background:none;border:none;overflow:visible}.fail-table.table table{display:block;min-width:0}.fail-table thead{display:none}
+.fail-table tbody{display:grid;gap:10px}.fail-table tbody tr{display:grid;grid-template-columns:1fr auto;background:white;border:1px solid var(--line);border-radius:10px;padding:12px 15px}
+.fail-table tbody th,.fail-table tbody td{padding:0}.fail-table tbody td:nth-child(2){color:var(--blue)}.fail-table tbody td:nth-child(2):after{content:" 轮"}.fail-table tbody td:nth-child(3),.fail-table tbody td:nth-child(4){grid-column:1/-1;width:auto;margin-top:5px}.fail-table td:nth-child(3){color:var(--dim);font-size:13px}.extra .part{padding-top:36px}#open{margin-top:34px;padding-bottom:38px}
+}
+@media screen and (max-width:365px){
+.top .view-nav a{padding:5px 7px}.hero-tabs button{font-size:11px}.totals.table table{font-size:12px}.totals th,.totals td{padding:8px 1px}.unit .ix{font-size:15px}.checklist .smallhead{flex-wrap:wrap}.hero h1{font-size:43px}.actions .outline,.actions .primary{font-size:13px}}
+
+@page{
+ size:A4;margin:15mm 14mm 15mm;
+ @top-left{content:"RUA     /     CAP · 投掷沙包";font:600 9pt "Noto Sans CJK SC",sans-serif;color:#25436b}
+ @top-right{content:"技能实验报告     ·     2026.12.29";font:9pt "Noto Sans CJK SC",sans-serif;color:#526680}
+ @bottom-left{content:"使用范围与部署    /    28 号机 · 29 号机";font:8.3pt "Noto Sans CJK SC",sans-serif;color:#5d6e89}
+ @bottom-right{content:counter(page) "    /    " counter(pages);font:600 9pt "DejaVu Sans",sans-serif;color:#194fd3}
+}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important}
+ :root,body{font-size:13.4px;line-height:1.57;background:white;scroll-padding:0}
+ header,footer,.screen,.copy,.actions,.downloads,.hint,.hero-tabs,.skip,.no-rows,.quick .screen{display:none!important}
+ .print-only,.quick .extra{display:block}.print-only.over{display:flex}#logs tr[hidden]{display:table-row}
+ .wrap{width:100%;max-width:none}.sheet{border-top:1.7px solid var(--navy);padding-top:16px;break-before:page}.sheet:first-child{break-before:auto}
+ .hero,.part,.extra .part,#open,.minor{margin:0;padding:0;border:0}
+ .sheet section+section,.sheet section+#open{margin-top:24px!important;padding-top:21px!important;border-top:1px solid var(--line)}
+ .chapter{margin:0 0 14px}.over,.micro{font-size:12px;line-height:1.4}.over b{font-size:13px}
+ h1,.intro h1{font-size:41px;margin:10px 0 12px}h2,.minor h2{font-size:25px;margin:7px 0 9px}h3,.unit h3{font-size:16px;line-height:1.4}
+ .hero-grid{grid-template-columns:1fr 1.02fr;gap:16px}.hero .dek{font-size:15px;line-height:1.55}.hero .summary{font-size:12.5px;line-height:1.55;margin:10px 0 0}
+ .hero-view{border-radius:10px}.photo-tag,#photoTime{font-size:10px;line-height:1.25;padding:4px 8px}.headnote{font-size:12.5px;gap:10px;padding-top:13px;margin:18px 0 14px}
+ .metrics,.steps,.speeds{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.metrics article{padding:12px 10px;border-radius:10px}.metrics article b{font-size:24px;margin:5px 0}.metrics article strong{font-size:12px}.metrics article p{font-size:11.3px;line-height:1.55}
+ .bodycopy,.minor .bodycopy,.chapter>p,.unit p,.side-by p,.callout p,.limits p,.setup p,.facts p,.chart-note p,.note p,.time-box p,.recent p{font-size:13px;line-height:1.65}
+ .caption,.unit .caption,.chart-note .caption{font-size:11.8px;margin:8px 0 0;line-height:1.55}
+ .scope-grid,.reverts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.scope-grid .limits{padding:13px}.limits h3{font-size:16.5px;margin-bottom:2px}
+ .limits article{padding:10px 0}.limits b{font-size:13.8px}.limits p{margin-top:4px}.limits article:last-child{padding-bottom:0}
+ .range-panel{display:block;padding:15px 17px 13px;margin-top:17px;position:relative}
+ .map-fig{position:relative;min-height:495px}.plot svg{width:495px;max-width:73%;margin:10px 0 0 -6px}
+ .map-fig .smallhead,.chart-note h3{font-size:15px}.map-fig .smallhead{width:70%}.legend{margin-top:12px;gap:8px 17px;font-size:12px}
+ .chart-note{position:absolute;width:26%;right:16px;top:15px}.chart-note .note{font-size:12px;line-height:1.6;padding:9px}.range-table.table table{font-size:12px}
+ .table.range-table td,.table.range-table th{padding:8px 4px;text-align:center}.range-table.table{margin:10px 0}
+ .two,.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.two.placement{gap:18px;margin-top:16px}
+ .side-by{display:block}.side-by img{width:140px;height:84px;object-fit:cover;float:left;margin:0 10px 4px 0}
+ .side-by h3,.callout h3,.summary-grid h3,.recent h3,.facts h3{font-size:14.5px}.notice,.callout{font-size:12.6px;margin-top:14px;border-radius:9px;padding:12px 14px}
+ .callout p,.recent p,.facts p{margin-top:5px}
+ .unit{margin-top:17px;padding-top:14px}.unit h3{margin-bottom:6px}.unit h3 small{font-size:12px}.unit p{margin:6px 0}.ix{font-size:13px;margin-right:6px}
+ .cmd,.reverts .cmd{margin:7px 0;padding:8px 12px;border-radius:7px}.cmd pre,.reverts .cmd pre{font-size:12px;line-height:1.46}
+ .commands,.reverts{margin:9px 0 0;font-size:12.5px}.reverts>div:last-child{grid-column:auto}.reverts .cmd{padding-left:6px;padding-right:6px}.reverts .cmd pre{font-size:10.6px}
+ .setup article{padding:10px 13px}.setup .smallhead{font-size:15px;gap:4px}.setup .smallhead span{font-size:11px}.setup p{margin:4px 0}
+ .p3 .unit{margin-top:12px;padding-top:10px}.p3 .unit p,.p3 .setup p,.p3 .notice{font-size:12.5px;line-height:1.55}
+ .p3 .cmd{padding-top:6px;padding-bottom:6px}.p3 .cmd pre{line-height:1.4}
+ .p3 .notice{padding:9px 12px;margin-top:9px}
+ .checklist{padding:0 13px;margin:15px 0}.checklist label{padding:9px 0;gap:9px;font-size:13px;line-height:1.6}
+ .checklist input{appearance:none;border:1.5px solid #768caa;border-radius:3px;width:13px;height:13px;top:2px}
+ .checklist label:first-of-type{border:0}.speeds{margin:12px 0}.speeds>div{padding:8px 12px 10px}.speeds span{font-size:12px}.speeds strong{font-size:20px;margin:0 0 5px}.track{height:6px}
+ .stopsteps{margin-top:7px}.unit .stopsteps p{font-size:13px}.table table,.table:not(.mat) table{min-width:0!important;width:100%;font-size:12.5px}
+ .table{overflow:visible;margin:10px 0}.table td,.table th{padding:8px}.table th{white-space:nowrap}
+ .transfer.table th{width:20%}.transfer.table th,.transfer.table td{font-size:13px;line-height:1.57;padding:9px 11px}
+ .grips,.moments{margin:15px 0}.steps figcaption,.steps b{font-size:12.5px;line-height:1.5;margin-top:5px}.steps b{margin:0 4px 0 0}
+ .grips p,.moments figcaption{font-size:12px;line-height:1.55}.moments{margin-bottom:9px}
+ .summary-grid{grid-template-columns:1fr 1fr;gap:13px}.totals.table{margin:7px 0}.totals.table td,.totals.table th{font-size:11.8px;padding:5px 2px;line-height:1.5}
+ .time-box{margin-top:12px;padding:12px}.time-box b{font-size:14px}.time-box p{margin-top:5px}
+ #logs.table{max-height:none;overflow:visible;min-width:0}
+ #logs table{font-size:11.8px;line-height:1.37}#logs table th,#logs table td{padding:3px 6px;line-height:1.37;text-align:center}
+ #logs table thead th{position:static;font-size:11.6px;padding:6px 4px}#logs thead small{font-size:10.5px;margin-left:3px}#logs .tag{font-size:11.5px;padding:0 6px;line-height:1.42}
+ .recent{margin-top:14px}.recent article{padding-left:10px}.recent h3{font-size:13.5px;margin:0}.recent p{font-size:12.5px;line-height:1.52}
+ .fail-table.table td,.fail-table.table th{font-size:12.7px;padding:9px 11px}.fail-table.table td:nth-child(3){width:23%}
+ .facts article{padding:11px 4px 0 0}.facts{gap:13px 22px}#open .caption{margin-top:14px}
+ .p8 .callout{margin-top:17px}.p8 .facts p{font-size:13.3px}
+ a{color:inherit}.caption a,.headnote a,.callout a{display:none}
+}
+
+.transfer.table th:last-child:not(:first-child){width:auto}
+header{background:#fff}
+@media print {
+.p3 .unit{margin-top:8px;padding-top:7px}.p3 .unit p,.p3 .setup p,.p3 .notice{font-size:12.2px;line-height:1.45}
+.p3 .chapter{margin-bottom:9px}.p3 .cmd{padding:5px 10px;margin:5px 0}.p3 .commands{margin-top:4px}
+.p4 .unit{margin-top:13px;padding-top:11px}.p4 .checklist label{padding:7px 0;font-size:12.6px;line-height:1.58}
+.p5 .unit{margin-top:13px;padding-top:11px}.p5 .transfer.table td,.p5 .transfer.table th{padding:8px 10px;font-size:12.8px}
+.p5 .reverts .cmd pre{font-size:10.9px}.p5 .reverts{grid-template-columns:1.18fr .87fr .95fr}.p5 .commands .cmd pre{font-size:11.6px}
+#logs table th,#logs table td{padding:2px 6px}.recent{margin-top:11px}
+}
+
+.unit .layer-warning{border-left:3px solid #d08a3a;background:#fff3e3;color:#71401a;padding:12px 16px;border-radius:0 8px 8px 0}
+@media print{
+ .p3,.p5{width:99.95%}
+ .p3 .chapter>p{font-size:12.4px;line-height:1.46}
+ .p3 .unit p{margin:5px 0}
+ .p3 .cmd pre{font-size:11.7px}
+ .p5 .unit .layer-warning{font-size:12.25px;line-height:1.49;padding:6px 10px}
+ .p5 .unit{margin-top:10px;padding-top:9px}
+ .p5 .unit p{margin:5px 0;line-height:1.56}
+ .p5 .transfer.table td,.p5 .transfer.table th{padding:7px 10px}
+}
+
+.latest-round{display:grid;grid-template-columns:minmax(130px,190px) minmax(0,1fr);align-items:center;gap:19px;background:var(--tint);padding:16px 20px;border-radius:12px;margin-top:19px}
+.latest-round img{display:block;width:100%;border-radius:7px}
+.latest-round h3{color:#173e85;font-size:18px;line-height:1.5}
+.latest-round p{color:#364f76;font-size:15px;line-height:1.75;margin-top:6px}
+@media screen and (max-width:650px){.latest-round{grid-template-columns:minmax(0,1fr);padding:14px;gap:12px}.latest-round img{max-width:290px;margin:auto}.latest-round h3{font-size:17px}}
+@media print{
+ .p1 .hero .dek{font-size:14.8px;line-height:1.5}
+ .p1 .headnote{margin:13px 0 12px;padding-top:11px}
+ .p6 .totals.table td,.p6 .totals.table th{padding:3.6px 2px}
+ .p6 .moments,.p6 .grips{margin:12px 0}
+ .p7 #logs table td,.p7 #logs table th{padding:1px 6px}
+ .p7 #logs table thead th{padding:5px}
+ .latest-round{grid-template-columns:120px minmax(0,1fr);padding:8px 12px;gap:12px;margin-top:10px}
+ .latest-round h3{font-size:13px;line-height:1.35}.latest-round p{font-size:12.4px;line-height:1.53;margin-top:4px}
+ .p8 .facts p{font-size:13px;line-height:1.6}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conclusion">跳至报告</a>
+<header><div class="wrap top report-top">
+<a class="brand" href="#conclusion" aria-label="回到结论"><svg viewBox="0 0 40 40" width="33" height="33" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2455d8"/><path d="m5 20 15-14 15 14-15 14z" fill="white"/><path d="m5 20 15 2 15-2-15 14z" fill="#9abaff"/><path d="m20 6 1 15 14-1z" fill="#ceddff"/><path d="m6 20 15 2 13-2M20 7l1 15" fill="none" stroke="#2455d8" stroke-width="1.1"/></svg><strong>RUA</strong><span>技能实验报告</span></a>
+<nav class="view-nav" aria-label="阅读方式"><a href="#conclusion" aria-current="page" id="full">完整报告</a><a href="#scope" id="quick">使用与部署</a></nav>
+<div class="tools"><label class="switch"><input type="checkbox" id="guides"><i></i>填写要求</label><select id="contents" aria-label="章节目录"><option value="">报告目录</option><option value="conclusion">01 实验结论</option><option value="scope">02 使用范围</option><option value="deploy">03 怎么部署</option><option value="method">04 动作方法</option><option value="results">05 真机结果</option><option value="failure">06 失败处理</option><option value="open">07 已知问题</option></select><a id="pdf" class="outline" href="report.pdf" download>下载 PDF</a></div>
+</div>
+<nav id="links" aria-label="报告章节"><div class="wrap"><a href="#conclusion"><span>01</span>实验结论</a><a href="#scope"><span>02</span>使用范围</a><a href="#deploy"><span>03</span>怎么部署</a><a href="#method"><span>04</span>动作方法</a><a href="#results"><span>05</span>真机结果</a><a href="#failure"><span>06</span>失败处理</a><a href="#open"><span>07</span>已知问题</a></div></nav></header>
+<main class="wrap">
+<div class="sheet p1">
+<section id="conclusion" class="hero">
+<div class="hero-grid">
+<div class="intro">
+<div class="over"><b>01</b> 实验结论 <em></em> CAP · cornhole　/　29 号机</div>
+<h1>投掷沙包<span>.</span></h1>
+<p class="dek">29 号机能自己抓起桌上的沙包，瞄准地上的洞板投出。<strong>36 投中，16 投落在板上，另有 2 投经照片确认在洞口。</strong></p>
+<p class="summary">在页面点一次，机器人会逐只抓、瞄准、投掷，过程不用大模型。36 投跨 9 个版本。1.8.0 只试了 1 轮 4 投，样本太少，不能估算成功率。</p>
+<div class="actions"><a class="primary" href="#scope">先看怎么摆 <span>↓</span></a><a class="outline" href="#deploy">按台号部署 <span>↘</span></a></div>
+</div>
+<figure class="hero-view">
+<div class="photo"><img src="assets/table.jpg" width="864" height="513" id="heroImage" alt="白桌上分开放着红色和深蓝色沙包，前方地面是投掷板"><div class="photo-tag"><i></i>实拍照片 · 29 号机</div><span id="photoTime">14:09:12</span></div>
+<figcaption class="hero-tabs" id="heroTabs"><button aria-pressed="true" data-src="assets/table.jpg" data-time="14:09:12" data-alt="红色和深蓝色沙包分开放在白桌上，前方是投掷板">桌面摆放</button><button aria-pressed="false" data-src="assets/edge.jpg" data-time="14:04:45" data-alt="等待侧夹的沙包有一边伸出桌沿">桌沿侧夹</button><button aria-pressed="false" data-src="assets/corner.jpg" data-time="14:04:45" data-alt="下手前近看沙包一角">腕部近看</button><button aria-pressed="false" data-src="assets/pass.jpg" data-time="12:47:48" data-alt="左手提起沙包，右爪从侧面靠近">双手交接</button><button aria-pressed="false" data-src="assets/latest.jpg" data-time="14:45:39" data-alt="1.8.0 首轮第 4 投后，照片里的红色沙包在洞口">投后洞口</button></figcaption></figure>
+</div>
+<div class="hint">一句话写清谁在什么条件下做了什么。给出样本、版本、结果分类和没看清的次数。</div>
+<div class="headnote"><div class="micro">12 月 29 日 14:45</div><p><b>29 号机首测 1.8.0，4 只都一次抓起、一次交接夹稳，约 147 秒自动结束。</b>第 4 投在洞口。28 号机已装好，尚未实投。<a href="#setup">查看两台的区别 ↘</a></p></div>
+<div class="metrics">
+<article><strong>真机调试</strong><b>36 投</b><p>13 轮投出，另 6 轮未投出</p></article>
+<article><strong>板上　/　洞口</strong><b>16 <small> / </small> 2</b><p>洞口有照片，单独计数</p></article>
+<article><strong>板外地面　/　滑脱</strong><b>7 <small> / </small> 3</b><p>滑脱发生在投掷途中</p></article>
+<article><strong>没看到落点</strong><b>8 投</b><p>去向不明，一律不算进洞</p></article>
+</div>
+<p class="caption">以上均为 29 号机。<span class="screen">图中是不同轮次的照片，不是录像。</span><a href="#details">逐投核对全部结果 ↘</a></p>
+</section>
+<section class="part" id="scope">
+<div class="chapter"><div class="over"><b>02</b> 使用范围</div><h2>沙包放在手边，洞口放进射程</h2><p>先清空双臂周围、底盘转动区和投掷路线。<b>程序不认人，右侧还有相机盲区。</b></p></div>
+<div class="hint">每条写清真机试过几次、哪些只在电脑上算过、哪些没有测过。分开讲能看见多远、能投多远。</div>
+<div class="scope-grid">
+<div class="limits"><h3>能用</h3>
+<article><b>矩形桌可斜着摆</b><p>不挑朝向，会自动测高。真机桌高约 0.75～0.78 米，各朝向没分开统计。</p></article>
+<article><b>红色或深蓝色沙包</b><p>真机用过约 15 厘米见方、约 0.44 公斤的沙包。分开平放，一轮最多 6 只。</p></article>
+<article><b>逐只抓起再投</b><p>14:04 这一轮，6 只都一次抓起，约 198 秒做完。其中 2 只在投掷途中滑脱。</p></article>
+</div>
+<div class="limits"><h3>有条件能用</h3>
+<article><b>板子摆歪或偏到一旁</b><p>相机能在 2～5 米内找板，朝向可偏约 ±71°。这是识别范围，边界没逐个实投。</p></article>
+<article><b>需要转身才能对准</b><p>真机右转约 4°～7° 后投了 5 次。左转和后退只在电脑上算过，真机没测。</p></article>
+<article><b>沙包离右手太远</b><p>左手可先拖近，仍可能失败。真机有 6 轮因剩下的沙包够不到而停下。</p></article>
+</div>
+<div class="limits"><h3>不能用</h3>
+<article><b>有人留在动作范围内</b><p>12 月 29 日有 1 次人站在右臂范围内，启动后触发受力保护。雷达和相机不能代替清场。</p></article>
+<article><b>洞口前方距离超过 3.6 米</b><p>按射程上限摆板。真机有 1 轮因板子过远没投，底盘不会往前开来追距离。</p></article>
+<article><b>叠放或要求保证进洞</b><p>叠放及其他规格没测。36 投中照片确认在洞口的有 2 投，无法承诺进洞。</p></article>
+</div>
+</div>
+</section>
+</div>
+
+<div class="sheet p2">
+<div id="range" class="minor">
+<div class="over print-only"><b>02</b> 使用范围　/　现场摆放</div>
+<h2>看洞口的位置，别量板子近端</h2>
+<p class="bodycopy">站在机器人的朝向看，前方朝图上，左为正、右为负。先量洞口到机器人的前向距离，再量左右偏移。两项都对上，才在原地射程内。</p>
+<div class="plot range-panel">
+<figure class="map-fig">
+<div class="smallhead">俯视示意图 <span>单位为米</span></div>
+<svg id="reachMap" viewBox="0 0 600 468" role="img" aria-labelledby="mapTitle mapDesc"><title id="mapTitle">洞口射程和桌边摆包俯视图</title><desc id="mapDesc">下方的机器人朝上，桌子放在身前，绿色位置靠近右手。蓝色区域按原地射程表绘制，浅色扇区是左右转身四十度以内的几何示意。</desc><defs><polygon id="envelope" points="386.4,143.4 386.4,124.2 367.2,105 357.6,85.8 348.0,66.6 328.8,47.4 280.8,47.4 280.8,66.6 280.8,85.8 280.8,105 300,124.2 300,143.4"/><path id="arrow" d="M-5 6L0 -4 5 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><pattern id="stripes" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(40)"><rect width="7" height="7" fill="#d7ebe5"/><path d="M0,0V7" stroke="#69b1a2" stroke-width="2"/></pattern></defs><rect width="600" height="468" rx="14" fill="#f7f9fd"/><g fill="#d3e1fc"><use href="#envelope" transform="rotate(-40 300 393)"/><use href="#envelope" transform="rotate(-39 300 393)"/><use href="#envelope" transform="rotate(-38 300 393)"/><use href="#envelope" transform="rotate(-37 300 393)"/><use href="#envelope" transform="rotate(-36 300 393)"/><use href="#envelope" transform="rotate(-35 300 393)"/><use href="#envelope" transform="rotate(-34 300 393)"/><use href="#envelope" transform="rotate(-33 300 393)"/><use href="#envelope" transform="rotate(-32 300 393)"/><use href="#envelope" transform="rotate(-31 300 393)"/><use href="#envelope" transform="rotate(-30 300 393)"/><use href="#envelope" transform="rotate(-29 300 393)"/><use href="#envelope" transform="rotate(-28 300 393)"/><use href="#envelope" transform="rotate(-27 300 393)"/><use href="#envelope" transform="rotate(-26 300 393)"/><use href="#envelope" transform="rotate(-25 300 393)"/><use href="#envelope" transform="rotate(-24 300 393)"/><use href="#envelope" transform="rotate(-23 300 393)"/><use href="#envelope" transform="rotate(-22 300 393)"/><use href="#envelope" transform="rotate(-21 300 393)"/><use href="#envelope" transform="rotate(-20 300 393)"/><use href="#envelope" transform="rotate(-19 300 393)"/><use href="#envelope" transform="rotate(-18 300 393)"/><use href="#envelope" transform="rotate(-17 300 393)"/><use href="#envelope" transform="rotate(-16 300 393)"/><use href="#envelope" transform="rotate(-15 300 393)"/><use href="#envelope" transform="rotate(-14 300 393)"/><use href="#envelope" transform="rotate(-13 300 393)"/><use href="#envelope" transform="rotate(-12 300 393)"/><use href="#envelope" transform="rotate(-11 300 393)"/><use href="#envelope" transform="rotate(-10 300 393)"/><use href="#envelope" transform="rotate(-9 300 393)"/><use href="#envelope" transform="rotate(-8 300 393)"/><use href="#envelope" transform="rotate(-7 300 393)"/><use href="#envelope" transform="rotate(-6 300 393)"/><use href="#envelope" transform="rotate(-5 300 393)"/><use href="#envelope" transform="rotate(-4 300 393)"/><use href="#envelope" transform="rotate(-3 300 393)"/><use href="#envelope" transform="rotate(-2 300 393)"/><use href="#envelope" transform="rotate(-1 300 393)"/><use href="#envelope" transform="rotate(0 300 393)"/><use href="#envelope" transform="rotate(1 300 393)"/><use href="#envelope" transform="rotate(2 300 393)"/><use href="#envelope" transform="rotate(3 300 393)"/><use href="#envelope" transform="rotate(4 300 393)"/><use href="#envelope" transform="rotate(5 300 393)"/><use href="#envelope" transform="rotate(6 300 393)"/><use href="#envelope" transform="rotate(7 300 393)"/><use href="#envelope" transform="rotate(8 300 393)"/><use href="#envelope" transform="rotate(9 300 393)"/><use href="#envelope" transform="rotate(10 300 393)"/><use href="#envelope" transform="rotate(11 300 393)"/><use href="#envelope" transform="rotate(12 300 393)"/><use href="#envelope" transform="rotate(13 300 393)"/><use href="#envelope" transform="rotate(14 300 393)"/><use href="#envelope" transform="rotate(15 300 393)"/><use href="#envelope" transform="rotate(16 300 393)"/><use href="#envelope" transform="rotate(17 300 393)"/><use href="#envelope" transform="rotate(18 300 393)"/><use href="#envelope" transform="rotate(19 300 393)"/><use href="#envelope" transform="rotate(20 300 393)"/><use href="#envelope" transform="rotate(21 300 393)"/><use href="#envelope" transform="rotate(22 300 393)"/><use href="#envelope" transform="rotate(23 300 393)"/><use href="#envelope" transform="rotate(24 300 393)"/><use href="#envelope" transform="rotate(25 300 393)"/><use href="#envelope" transform="rotate(26 300 393)"/><use href="#envelope" transform="rotate(27 300 393)"/><use href="#envelope" transform="rotate(28 300 393)"/><use href="#envelope" transform="rotate(29 300 393)"/><use href="#envelope" transform="rotate(30 300 393)"/><use href="#envelope" transform="rotate(31 300 393)"/><use href="#envelope" transform="rotate(32 300 393)"/><use href="#envelope" transform="rotate(33 300 393)"/><use href="#envelope" transform="rotate(34 300 393)"/><use href="#envelope" transform="rotate(35 300 393)"/><use href="#envelope" transform="rotate(36 300 393)"/><use href="#envelope" transform="rotate(37 300 393)"/><use href="#envelope" transform="rotate(38 300 393)"/><use href="#envelope" transform="rotate(39 300 393)"/><use href="#envelope" transform="rotate(40 300 393)"/></g><g stroke="#c7d5e8" stroke-width="1" fill="none"><path d="M540.0 39V393"/><path d="M492.0 39V393"/><path d="M444.0 39V393"/><path d="M396.0 39V393"/><path d="M348.0 39V393"/><path d="M300.0 39V393"/><path d="M252.0 39V393"/><path d="M204.0 39V393"/><path d="M156.0 39V393"/><path d="M108.0 39V393"/><path d="M60.0 39V393"/><path d="M50 345.0H550"/><path d="M50 297.0H550"/><path d="M50 249.0H550"/><path d="M50 201.0H550"/><path d="M50 153.0H550"/><path d="M50 105.0H550"/><path d="M50 57.0H550"/><path d="M300 23V393H551M50 393H300" stroke="#758cae" stroke-width="1.6"/><path d="M50 47.4H550M50 143.4H550" stroke-width="1.3" stroke="#94a7c8" stroke-dasharray="6 5"/></g><g fill="#405373" font-size="17" text-anchor="middle"><text x="25" y="303">1</text><text x="25" y="207">2</text><text x="25" y="149.4">2.6</text><text x="25" y="111">3</text><text x="25" y="53.4">3.6</text><text x="108" y="417">+2</text><text x="204" y="417">+1</text><text x="396" y="417">-1</text><text x="492" y="417">-2</text><text x="87" y="447">← 左（+）</text><text x="505" y="447">右（−）→</text><text x="300" y="24" font-weight="700">正前方 ↑</text></g><use href="#envelope" fill="#285edf" fill-opacity=".93" stroke="#0b46bf" stroke-width="2"/><path d="M386.4 143.4H300" stroke="#c6d9ff" stroke-width="1.5"/><path d="M386.4 124.2H300" stroke="#c6d9ff" stroke-width="1.5"/><path d="M367.2 105H280.8" stroke="#c6d9ff" stroke-width="1.5"/><path d="M357.6 85.8H280.8" stroke="#c6d9ff" stroke-width="1.5"/><path d="M348.0 66.6H280.8" stroke="#c6d9ff" stroke-width="1.5"/><path d="M328.8 47.4H280.8" stroke="#c6d9ff" stroke-width="1.5"/><g id="angleLayer" transform="rotate(7 300 393)"><use href="#envelope" fill="#0a499b" fill-opacity=".045" stroke="#172d56" stroke-width="2.7" stroke-dasharray="7 5"/><path d="M300 393V142" stroke="#597399" stroke-width="2" stroke-dasharray="5 5"/></g><g font-size="17.5" font-weight="600" fill="#1d3b68"><path d="M203 74H257L287 91" fill="none" stroke="#486fa9" stroke-width="1.8"/><text x="101" y="79">原地射程</text><text x="85" y="164">左转</text><text x="456" y="164">右转</text></g><g transform="translate(348 105) rotate(-6)"><path d="M-14 -14H14L17 30H-17Z" stroke="#122e60" fill="#fff" stroke-width="2"/><path d="M0 2L10 28H-10Z" fill="#ee8067"/><circle r="5.6" fill="#182645" stroke="white" stroke-width="1.8"/></g><path d="M354 104L413 78H437" stroke="#132c52" stroke-width="1.6" fill="none"/><text x="444" y="83" font-size="17.5" font-weight="600" fill="#143568">洞口示例</text><g stroke="#6a83ae" stroke-width="1.6" stroke-dasharray="6 5" fill="none"><path d="M300 393L157 223M300 393L443 223"/><path d="M220 298A124 124 0 0 1 380 298" stroke-width="2.3"/></g><g font-size="17.5" fill="#355175"><text x="133" y="253">40°</text><text x="438" y="253">40°</text></g><g transform="translate(276 309) rotate(-8)"><rect x="-101" y="-33" width="202" height="66" rx="6" fill="white" stroke="#7185a4" stroke-width="2"/><rect x="-13" y="1" width="108" height="32" rx="3" fill="url(#stripes)" stroke="#0a7668" stroke-width="1.6"/><g stroke="white" stroke-width="1.6"><rect x="0" y="14" width="23" height="23" rx="4" fill="#d95b4f"/><rect x="31" y="10" width="23" height="23" rx="4" fill="#234789"/><rect x="66" y="13" width="23" height="23" rx="4" fill="#d95b4f"/></g></g><g fill="#1d3b68" font-weight="600" font-size="17"><text x="65" y="317">矩形桌</text><path d="M127 311H170" stroke="#5f789b" stroke-width="1.5"/><text x="434" y="332" fill="#096456">沙包靠右手</text><path d="M375 319L421 326" stroke="#096456" stroke-width="1.7"/></g><g fill="#14284a" stroke="#f7f9fd" stroke-width="2"><rect x="271" y="371" width="58" height="45" rx="14"/><rect x="255" y="375" width="17" height="36" rx="8"/><rect x="328" y="375" width="17" height="36" rx="8"/><rect x="282" y="364" width="36" height="24" rx="9" fill="#285edf"/><path d="M293 379L300 371L307 379" fill="none"/></g><text x="300" y="444" text-anchor="middle" font-size="18" font-weight="700" fill="#14284a">机器人 · 原点</text></svg>
+<div class="legend"><span><i class="sw blue-bg"></i>原地射程</span><span><i class="sw shade-bg"></i>转身可补的范围</span><span><i class="sw green-bg"></i>放沙包的位置</span></div>
+<figcaption class="caption">蓝区按表中各点连线。浅色区把蓝区原地左右转至 40° 画出，只表示几何范围，不含后退。桌子、沙包、机器人只示意摆法，尺寸不按比例。</figcaption>
+</figure>
+<div class="chart-note">
+<h3>洞口原地射程表</h3>
+<div class="table range-table"><table aria-label="原地可投的洞口坐标，单位米"><thead><tr><th>前方（米）</th><th>左右（米）</th></tr></thead>
+<tbody><tr><td>2.6～2.8</td><td>−0.9 ～ 0</td></tr><tr><td>3.0</td><td>−0.7 ～ 0.2</td></tr><tr><td>3.2</td><td>−0.6 ～ 0.2</td></tr><tr><td>3.4</td><td>−0.5 ～ 0.2</td></tr><tr><td>3.6</td><td>−0.3 ～ 0.2</td></tr></tbody></table></div>
+<p>例如洞口在前方 <b>3.0 米</b>，向右最多 0.7 米，向左最多 0.2 米。超过左右范围时，底盘会尝试转身。</p>
+<div class="turn-ctrl screen"><label for="yaw">试着改变朝向 <output id="turnText" for="yaw">右转 7°</output></label>
+<input id="yaw" type="range" min="-40" max="40" value="-7" step="1" aria-label="预览底盘转身角度">
+<div class="presets"><button data-yaw="40">左 40°</button><button data-yaw="0">原地</button><button data-yaw="-7" aria-pressed="true">右 7°</button><button data-yaw="-40">右 40°</button></div>
+<p class="caption" id="turnNote">虚线框预览右转后的射程，只演示角度，不控制机器人。</p></div>
+<div class="print-only note">蓝色虚线框示意右转 7° 后的射程。真机只试过小角度右转。</div>
+</div>
+</div>
+<div class="two placement">
+<article class="side-by"><img src="assets/edge.jpg" width="736" height="437" alt="一只红色沙包平铺在靠近桌角的边缘，一段伸出桌沿"><div><h3>沙包往右手这边放</h3><p>挨着机器人一侧的桌沿放，留出下指的位置。12:27 这一轮抓不到时，程序提示让沙包伸出桌沿 3～6 厘米。桌面能抓到的精确边界没测。</p></div></article>
+<article class="side-by"><img src="assets/board.jpg" width="256" height="152" alt="14 时 09 分第 3 投后，红色和深蓝色沙包留在板上"><div><h3>右转后重新看洞口</h3><p>14:09 第 1 投，洞口原来在前方 3.34 米、右侧 0.74 米。右转约 7° 后，相机测到前方 3.39 米、右侧 0.26 米。图为这一轮第 3 投后。</p></div></article>
+</div>
+<div class="callout"><h3>转身有上限，太近才后退</h3><p>底盘最多左右各转 40°，太近时最多后退 0.3 米。转身前会用两台雷达和胸前相机看周围，仍需人工清场。真机投过的洞口，转身前在前方 2.98～3.64 米、右侧约 0.2～0.74 米。少数记录到 3.64 米是当时测到的位置，摆场仍以 <b>3.6 米</b> 为上限。</p></div>
+</div>
+</div>
+
+<div class="sheet p3">
+<section id="deploy" class="part">
+<div class="chapter"><div class="over"><b>03</b> 怎么部署</div><h2>先对台号，再分开装程序和页面</h2>
+<p>先在开发机上解压随附的源码包 <code>cap-cornhole-v1.8.0.zip</code>。<b>talk2dag</b> 是安排任务的页面，里面可运行的步骤叫“节点”。两台机器的页面入口不同。</p></div>
+<div class="hint">说明每台机器已装什么，命令在哪台机器、哪个目录执行，怎样验收、停机和退回旧版。</div>
+<div id="setup" class="two setup">
+<article class="note"><div class="smallhead">29 号机 · 1.8.0 <span class="tag pass">实投 1 轮 4 只</span></div><p>切换前后其他节点和固定模板一致。左臂保护已解除。首轮动作速度 100，正常结束。</p><p>「29号机投沙包」 · <code>cornhole29_throw</code></p></article>
+<article class="note"><div class="smallhead">28 号机 · 1.8.0 <span class="tag pass">已装，未实投</span></div><p>有“动作速度”。只读检查中相机、雷达、动作规划正常，当时没有洞板，未检出板子。</p><p>「28号机投沙包」 · <code>cornhole28_throw</code></p></article>
+</div>
+<div class="unit">
+<h3><span class="ix">01</span> 两台机器都要具备什么</h3>
+<p>两腕六维力（各方向的力和扭转）、两爪压力、腕部中间相机、胸前和头部双目相机（成对的镜头）、底盘和两台雷达都要有数据。确认机器空闲。</p>
+<p><b>开发机 · 在包含解压后文件夹的目录运行。</b>这台电脑的 <code>python3</code> 要装有 PyYAML，并已配好能连上机器人的档案。下方命令只在本机拼好文件，看到<span style="white-space:nowrap">「<code>1.8.0-37c54c7b：42 个文件</code>」</span>就是对的。</p>
+<div class="cmd"><pre><code>cd cap-cornhole-v1.8.0/skills/cornhole_throw_sp29/talk2dag &amp;&amp; python3 install.py</code></pre><button type="button" class="copy" aria-label="复制命令">复制</button></div>
+</div>
+<div class="unit">
+<h3><span class="ix">02</span> 装到 29 号机 <small>已完成，供复装时参考</small></h3>
+<p><b>开发机 · 仍在上一步的目录。</b>记下旧版目录名以便退回。不写 <code>--machine</code> 默认装到 29 号机。</p>
+<div class="cmd"><pre><code>python3 install.py --push</code></pre><button type="button" class="copy" aria-label="复制命令">复制</button></div>
+<p>有投掷任务在跑会拒绝。传完逐个核对文件，不动机器人、不重启服务。<br><code>current</code> 将指向 <code>~/.local/share/robot-harness/cornhole/&lt;版本&gt;-&lt;校验&gt;/</code>。</p>
+<p><b>29 号机。</b>将 <code>talk2dag/</code> 的 <code>speed_release.py</code>、<code>manage.py</code>、<code>release.py</code>、<code>template.json</code> 放到下方目录，再进入该目录。两组命令各认自己的底版（安装前的页面版本），按需选一组。</p><div class="cmd"><pre><code>cd ~/.local/share/robot-harness/cornhole/talk2dag29/</code></pre><button type="button" class="copy" aria-label="复制命令">复制</button></div>
+<div class="two commands"><div><b>首次加节点</b><div class="cmd"><pre><code>python3 manage.py stage &amp;&amp;
+python3 manage.py activate &amp;&amp;
+python3 manage.py verify</code></pre><button type="button" class="copy" aria-label="复制命令">复制</button></div></div><div><b>只加动作速度</b><div class="cmd"><pre><code>python3 speed_release.py stage &amp;&amp;
+python3 speed_release.py activate &amp;&amp;
+python3 speed_release.py verify</code></pre><button type="button" class="copy" aria-label="复制命令">复制</button></div></div></div>
+</div>
+<!--SP28--><div class="unit" id="m28">
+<h3><span class="ix">03</span> 装到 28 号机 <small>已完成，供复装时参考</small></h3>
+<p><b>开发机 · 同一目录。</b>传程序前也先记下原版本。将 <code>talk2dag/sp28/</code> 内的 <code>release28.py</code>、<code>cornhole_entry.py</code>、<code>template.json</code> 一起放到下一段的机端目录。</p>
+<div class="cmd"><pre><code>python3 install.py --push --machine sp28</code></pre><button type="button" class="copy" aria-label="复制命令">复制</button></div>
+<p><b>28 号机 · 三个文件放好后。</b>切换前会检查页面任务、技能服务和其他控制程序是否空闲。</p>
+<div class="cmd"><pre><code>cd ~/.local/share/robot-harness/cornhole/talk2dag28/ &amp;&amp;
+python3 release28.py stage &amp;&amp;
+python3 release28.py activate &amp;&amp;
+python3 release28.py verify</code></pre><button type="button" class="copy" aria-label="复制命令">复制</button></div>
+<p>12 月 29 日 14:25 切换后，原有 40 个节点和全部模板逐项比对一致。页面安装核对通过，真机投掷还没测。</p>
+</div><!--/SP28-->
+<div class="notice"><b>页面脚本的顺序</b>　<code>stage</code> 另做一份，<code>activate</code> 在空闲时切换并重启页面，<code>verify</code> 核对版本。页面断十几秒。切换时检查失败会自动退回。底版不符就停下重新比对。</div>
+</section>
+</div>
+
+<div class="sheet p4">
+<div class="minor" id="first">
+<div class="over"><b>03</b> 怎么部署 <em></em> 开跑与停机</div>
+<h2>第一次开跑，逐项确认</h2>
+<p class="bodycopy">每次换台、换任务或停机后，都先看现场。<span class="screen">勾选只帮你核对步骤，不控制机器人。</span></p>
+<div class="checklist">
+<div class="smallhead screen"><b>开跑检查单</b><span id="score" aria-live="polite">已核对 0 / 6</span><button id="resetCheck">清空勾选</button></div>
+<label><input type="checkbox"><span><b>台号、任务和电量</b>　台号与现场一致，任务空闲，电量至少 25%，急停未按下，力保护未锁。</span></label><label><input type="checkbox"><span><b>人已退出，急停有人守</b>　检查两臂、底盘周围和到板子之间，尤其是右侧盲区。</span></label><label><input type="checkbox"><span><b>双臂已收好，爪内没有东西</b>　双臂收回待命。1.8.0 遇到合着且无压力的夹爪会当作空爪张开。</span></label><label><input type="checkbox"><span><b>导轨与腰已核对</b>　1.8.0 会慢慢调到导轨 0.15 米、腰 0.30 弧度的投掷姿势。</span></label><label><input type="checkbox"><span><b>确认手臂离桌面够远</b>　调整前会计算间距，不到 4 厘米就拒绝启动。导轨最快每秒 5 厘米，腰最快每秒 0.1 弧度，腕部受力变大会停。</span></label><label><input type="checkbox"><span><b>沙包、桌沿和洞口都看得清</b>　分开平放，照表量洞口，给底盘留出转身、后退的空间。</span></label>
+</div>
+<div class="unit">
+<h3><span class="ix">04</span> 日常使用时，认准这个名字</h3>
+<p>进「28号机投沙包」或「29号机投沙包」，选 <b>「CAP - cornhole投掷沙包」</b>，再核对节点类型。29 号机旁边还有「沙包投掷」<code>cap_cornhole_sp29</code>，它运行另一个程序。</p>
+<p>在页面启动一次，让机器人逐只抓投。人在动作范围外观察，不要中途伸手补包。桌面没沙包会自行结束，一次最多投 6 只。结束后分开看任务是否正常结束、沙包实际落在哪儿。</p>
+</div>
+<div class="unit">
+<h3><span class="ix">05</span> 调动作速度 <small>1.8.0 · 离线空跑 3 只</small></h3>
+<p>28 号机第一次建议填 <b>60 左右</b>，有人守急停。这个数是正常速度的百分比，可填 40～120，默认 100。它影响抓取、搬运和交接，投掷那一下不变。两台机器都有这一项。</p>
+<div class="speeds"><div><span>速度 40</span><strong>177 秒</strong><div class="track"><i style="width:100.00%"></i></div></div><div><span>速度 70</span><strong>116 秒</strong><div class="track"><i style="width:65.54%"></i></div></div><div><span>速度 100</span><strong>91 秒</strong><div class="track"><i style="width:51.41%"></i></div></div><div><span>速度 120</span><strong>89 秒</strong><div class="track"><i style="width:50.28%"></i></div></div></div>
+<p class="caption">电脑空跑 3 只，60 没单独测。100 到 120 只快 2 秒，手臂已接近关节限速。29 号机用 100 实投 4 只，用时 147.4 秒。</p>
+</div>
+<div class="unit" id="stop">
+<h3><span class="ix">06</span> 取消、失联或受力保护时怎么做</h3>
+<div class="two stopsteps"><article><h4>先停，再确认现场</h4>
+<p>异常就取消。底盘和手臂原地停，不松爪、不自动复位。心跳（程序定期发来的联络信号）中断 1 秒也会停。停稳无法确认或断联时，不要靠近，请现场人员按实体急停确认。</p></article>
+<article><h4>保护锁住就不要再启动</h4>
+<p>手腕受力过大时，力保护会叫停动作并锁住。此时任何任务都起不来。先看清手臂和夹爪有没有压着、夹着东西，再由熟悉设备的人现场解锁。</p></article></div>
+<p><b>在出错的机器人上查记录。</b>在下面目录按时间找这一轮，先读 <code>result.json</code> 里的停止原因，再看 <code>photos/</code> 中相应的照片。只留最近 30 次。</p>
+<div class="cmd"><pre><code>cd ~/.local/share/robot-harness/cornhole-runs/ &amp;&amp; ls -1dt */</code></pre><button type="button" class="copy" aria-label="复制命令">复制</button></div>
+</div>
+</div>
+</div>
+
+<div class="sheet p5">
+<div class="minor" id="rollback">
+<div class="over"><b>03</b> 怎么部署 <em></em> 回退与换机</div>
+<h2>退回时，先分清改了哪一层</h2>
+<p class="bodycopy">页面和动作程序可以分别退回。退回版本不会解除力保护。</p>
+<div class="unit">
+<h3><span class="ix">07</span> 退回页面或动作程序</h3>
+<p class="layer-warning"><b>先退后装的节点。</b>2026 年 12 月 29 日，28 号机（14:29）和 29 号机（14:33）都在投沙包之上加装了「解魔方」节点。两台的投沙包节点和「动作速度」都还在，校验正常。现在直接运行投沙包的 <code>rollback</code> 或 <code>verify</code> 会提示「现装版本变了」并拒绝执行，这是正常的。要先退解魔方，再退投沙包。以后装别的技能也按安装的相反顺序退。</p>
+<p><b>退页面 · 在目标机器人上操作。</b>等所有任务结束，进入当时放安装脚本的目录。只选与当前装法对应的那一条，<code>rollback</code> 会切回相应底版并重启页面服务。</p>
+<div class="reverts">
+<div><b>29 号机 · 退速度选项</b><div class="cmd"><pre><code>python3 speed_release.py rollback</code></pre><button type="button" class="copy" aria-label="复制命令">复制</button></div></div>
+<div><b>29 号机 · 退首次加的节点</b><div class="cmd"><pre><code>python3 manage.py rollback</code></pre><button type="button" class="copy" aria-label="复制命令">复制</button></div></div>
+<div><b>28 号机 · 退页面节点</b><div class="cmd"><pre><code>python3 release28.py rollback</code></pre><button type="button" class="copy" aria-label="复制命令">复制</button></div></div>
+</div>
+<p><b>退动作程序 · 在开发机上操作。</b>回到技能的 <code>talk2dag/</code> 目录。只复制目标台号这一组，按提示输入机端已有旧版的完整目录名，包含版本号、连字符和校验值。没有旧版就不能这样退。</p>
+<div class="two commands"><div><b>29 号机</b><div class="cmd"><pre><code>printf &quot;旧版目录名 &quot; &amp;&amp; read -r old &amp;&amp;
+  test -n &quot;$old&quot; &amp;&amp;
+  python3 install.py --back &quot;$old&quot;</code></pre><button type="button" class="copy" aria-label="复制命令">复制</button></div></div><div><b>28 号机</b><div class="cmd"><pre><code>printf &quot;旧版目录名 &quot; &amp;&amp; read -r old &amp;&amp;
+  test -n &quot;$old&quot; &amp;&amp;
+  python3 install.py --machine sp28 \
+    --back &quot;$old&quot;</code></pre><button type="button" class="copy" aria-label="复制命令">复制</button></div></div></div>
+<p>核对 <code>current</code> 指向旧版，刷新页面检查分组、节点和参数。对不上就先别运行。</p>
+</div>
+<div class="unit" id="move">
+<h3><span class="ix">08</span> 换机器，哪些要重新核对</h3>
+<p>28 号机和 29 号机的机型、手臂模型、相机安装位置相同，页面却不同。28 号机用旧版 v16，29 号机用新版。1.8.0 会按机器身份选择档案，不认识的机器会拒绝启动。</p>
+<div class="table transfer"><table><thead><tr><th>核对项</th><th>换机时要做的事</th></tr></thead><tbody>
+<tr><th>机器身份和入口</th><td>换第三台要把目标主机名加进 <code>ch_t2d.py</code> 的机器表，在 <code>profiles/</code> 加档案。比对目标台的页面底版，单独做入口，不能照搬现有两台的命令。</td></tr>
+<tr><th>手臂和视野</th><td>核对手臂模型文件。确认相机和雷达的标定正确，也就是传感器测到的位置能对上实际位置。程序从机上读取，不用手抄。</td></tr>
+<tr><th>收手和看桌</th><td>查 <code>poses.json</code> 中收手和看桌的关节角、导轨和腰的位置、两爪压力零点。</td></tr>
+<tr><th>挥臂和松爪</th><td><code>throw.json</code> 是照 29 号机右臂测出来的。重新核对手臂跟上指令要多久、发出开爪指令到沙包离手要多久。</td></tr>
+<tr><th>落点修正</th><td>从出厂值重新学，不带走原机器的瞄准修正。换机后头几投可能偏，逐投核对照片。</td></tr>
+</tbody></table></div>
+</div>
+<div class="callout"><h3>再换回其他技能前，看一眼姿势</h3><p>1.8.0 投完不会把导轨、腰调回原位。换做双手装盘等任务前，先核对两处读数。</p></div>
+</div>
+</div>
+
+<div class="sheet p6 extra">
+<section class="part" id="method">
+<div class="chapter"><div class="over"><b>04</b> 它是怎么做的</div><h2>先看桌面，再选四种抓法之一</h2><p>胸前双目测桌高，右腕相机最多从三个角度看桌面。下手前，腕部相机再近看一次。以下是动作示意图。</p></div>
+<div class="hint">按执行顺序解释观察、抓取和出手。明确哪些是示意，哪些有实拍证据。</div>
+<div class="steps grips"><figure><svg viewBox="0 0 240 148" aria-label="右手桌沿侧夹示意图" role="img"><path d="M0 106H158V120H0" fill="#cedbec" stroke="#98adc9" stroke-width="2"/><path d="M122 121V152" stroke="#9db3cf" stroke-width="11"/><g transform="translate(146 106)"><path d="M-36 -16Q-33 -21 -22 -19Q-2 -16 27 -19Q36 -21 37 -15L34 -3Q31 0 24 -1H-24Q-34 1 -36 -4Z" fill="#db584f" stroke="#9f3833" stroke-width="1.7"/><path d="M-28 -12Q0 -9 28 -13" stroke="#f69986" stroke-width="2" fill="none" stroke-dasharray="3 3"/></g><g transform="translate(206 96) rotate(90)"><path d="M-13 -3V24H-6M13 -3V24H6" fill="none" stroke="#324763" stroke-width="6" stroke-linejoin="round"/><rect x="-11" y="-50" width="22" height="39" fill="#98adcf"/><rect x="-20" y="-22" width="40" height="24" rx="6" fill="#224fc4"/><path d="M-10 -11H9" stroke="white" stroke-width="3"/></g><path d="M199 59H160L170 50M160 59L170 68" stroke="#0a7164" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption><b>01</b>右手桌沿侧夹</figcaption><p>沙包有一边伸出来，右手从桌沿外侧夹住。</p></figure><figure><svg viewBox="0 0 240 148" aria-label="左手沿边拖近示意图" role="img"><path d="M0 106H158V120H0" fill="#cedbec" stroke="#98adc9" stroke-width="2"/><path d="M122 121V152" stroke="#9db3cf" stroke-width="11"/><g transform="translate(75 106)"><path d="M-36 -16Q-33 -21 -22 -19Q-2 -16 27 -19Q36 -21 37 -15L34 -3Q31 0 24 -1H-24Q-34 1 -36 -4Z" fill="#db584f" stroke="#9f3833" stroke-width="1.7"/><path d="M-28 -12Q0 -9 28 -13" stroke="#f69986" stroke-width="2" fill="none" stroke-dasharray="3 3"/></g><g transform="translate(62 63) rotate(0)"><path d="M-13 -3V24H-6M13 -3V24H6" fill="none" stroke="#324763" stroke-width="6" stroke-linejoin="round"/><rect x="-11" y="-50" width="22" height="39" fill="#98adcf"/><rect x="-20" y="-22" width="40" height="24" rx="6" fill="#0a7164"/><path d="M-10 -11H9" stroke="white" stroke-width="3"/></g><path d="M97 68H161L152 59M161 68L152 77" stroke="#0a7164" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><g opacity=".45"><g transform="translate(141 106)"><path d="M-36 -16Q-33 -21 -22 -19Q-2 -16 27 -19Q36 -21 37 -15L34 -3Q31 0 24 -1H-24Q-34 1 -36 -4Z" fill="#db584f" stroke="#9f3833" stroke-width="1.7"/><path d="M-28 -12Q0 -9 28 -13" stroke="#f69986" stroke-width="2" fill="none" stroke-dasharray="3 3"/></g></g></svg><figcaption><b>02</b>左手沿边拖近</figcaption><p>太远时左手沿桌沿拖近，再由右手侧夹。</p></figure><figure><svg viewBox="0 0 240 148" aria-label="左手捏角再交接示意图" role="img"><g transform="translate(116 27) rotate(0)"><path d="M-13 -3V24H-6M13 -3V24H6" fill="none" stroke="#324763" stroke-width="6" stroke-linejoin="round"/><rect x="-11" y="-50" width="22" height="39" fill="#98adcf"/><rect x="-20" y="-22" width="40" height="24" rx="6" fill="#0a7164"/><path d="M-10 -11H9" stroke="white" stroke-width="3"/></g><path d="M115 50Q128 66 133 94L124 128Q110 125 99 99Q99 74 115 50" fill="#db584f" stroke="#a13635" stroke-width="2"/><g transform="translate(161 93) rotate(90)"><path d="M-13 -3V24H-6M13 -3V24H6" fill="none" stroke="#324763" stroke-width="6" stroke-linejoin="round"/><rect x="-11" y="-50" width="22" height="39" fill="#98adcf"/><rect x="-20" y="-22" width="40" height="24" rx="6" fill="#224fc4"/><path d="M-10 -11H9" stroke="white" stroke-width="3"/></g><path d="M84 88A27 17 0 1 1 82 65L72 60M82 65L75 73" stroke="#0a7164" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="46" y="82" fill="#075f56" font-size="14" font-weight="700">90°</text></svg><figcaption><b>03</b>左手捏角再交接</figcaption><p>左手捏角提起，转过来把薄边递给右手。</p></figure><figure><svg viewBox="0 0 240 148" aria-label="右手从上捏角示意图" role="img"><path d="M0 106H158V120H0" fill="#cedbec" stroke="#98adc9" stroke-width="2"/><path d="M122 121V152" stroke="#9db3cf" stroke-width="11"/><g transform="translate(105 106)"><path d="M-36 -16Q-33 -21 -22 -19Q-2 -16 27 -19Q36 -21 37 -15L34 -3Q31 0 24 -1H-24Q-34 1 -36 -4Z" fill="#db584f" stroke="#9f3833" stroke-width="1.7"/><path d="M-28 -12Q0 -9 28 -13" stroke="#f69986" stroke-width="2" fill="none" stroke-dasharray="3 3"/></g><g transform="translate(129 63) rotate(0)"><path d="M-13 -3V24H-6M13 -3V24H6" fill="none" stroke="#324763" stroke-width="6" stroke-linejoin="round"/><rect x="-11" y="-50" width="22" height="39" fill="#98adcf"/><rect x="-20" y="-22" width="40" height="24" rx="6" fill="#224fc4"/><path d="M-10 -11H9" stroke="white" stroke-width="3"/></g><path d="M77 29V76L67 66M77 76L87 66" stroke="#0a7164" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption><b>04</b>右手从上捏角</figcaption><p>右手从上往下捏住一个角，落点偏差大，最后才用。</p></figure></div>
+<div class="steps moments">
+<figure><img src="assets/corner.jpg" alt="腕部相机近看平放的沙包" width="1024" height="608"><figcaption><b>近看</b>腕部相机确认下手位置。</figcaption></figure>
+<figure><img src="assets/pass.jpg" alt="左手把沙包提到右爪前方" width="672" height="399"><figcaption><b>交接</b>左手在胸前转 90°，右手从侧面接住。</figcaption></figure>
+<figure><img src="assets/before.jpg" alt="12 时 47 分第 2 投之前的洞口" width="304" height="180"><figcaption><b>瞄准</b>头部相机找洞口，位置偏时底盘先转，投完转回。</figcaption></figure>
+<figure><img src="assets/rim.jpg" alt="同一投之后，红色沙包在洞口" width="304" height="180"><figcaption><b>修正</b>对比投前投后照片，用看清的落点修正下一投。</figcaption></figure>
+</div>
+<p class="caption">照片，不是录像。最后两张是 12:47:48 这一轮第 2 投的前后对照。侧夹、交接、上捏各存一份修正，留在本机下次接着用。拖近是抓取前的准备动作，不另算一投。</p>
+</section>
+<section id="results" class="part">
+<div class="chapter"><div class="over"><b>05</b> 真机结果</div><h2>36 投，按抓法和版本分别看</h2><p>29 号机在 2026 年 12 月 29 日共启动 19 轮，13 轮有投掷。下表只统计有投出的版本，两个分组看的是同一批记录。</p></div>
+<div class="hint">列全每一投。注明方法、版本、位置、结果和缺失值，按两种分组合计交叉核对。</div>
+<div class="summary-grid">
+<article><h3>按出手前的抓法</h3><div class="table totals"><table aria-label="按抓法统计"><thead><tr><th>抓法</th><th>投数</th><th>板上</th><th>洞口</th><th>板外</th><th>滑脱</th><th>未见</th></tr></thead><tbody><tr><th>侧夹</th><td><b>10</b></td><td>6</td><td>0</td><td>3</td><td>0</td><td>1</td></tr><tr><th>交接</th><td><b>23</b></td><td>10</td><td>2</td><td>2</td><td>2</td><td>7</td></tr><tr><th>上捏</th><td><b>3</b></td><td>0</td><td>0</td><td>2</td><td>1</td><td>0</td></tr></tbody><tfoot><tr><th>合计</th><td><b>36</b></td><td>16</td><td>2</td><td>7</td><td>3</td><td>8</td></tr></tfoot></table></div>
+<div class="time-box"><b>一只要多久</b><p>1.5 系列真机动作分解中，桌沿侧夹约 18 秒，左手交接约 31 秒。整轮还会找包和复查。14:04 的 6 只共 198.2 秒，平均每只约 33 秒。</p></div>
+</article>
+<article><h3>按投出版本</h3><div class="table totals"><table aria-label="按版本统计"><thead><tr><th>版本</th><th>投数</th><th>板上</th><th>洞口</th><th>板外</th><th>滑脱</th><th>未见</th></tr></thead><tbody><tr><th>1.2.0</th><td><b>2</b></td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th>1.3.2</th><td><b>2</b></td><td>0</td><td>0</td><td>2</td><td>0</td><td>0</td></tr><tr><th>1.4.0</th><td><b>3</b></td><td>1</td><td>0</td><td>0</td><td>0</td><td>2</td></tr><tr><th>1.5.0</th><td><b>3</b></td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><th>1.5.1</th><td><b>4</b></td><td>2</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><th>1.6.2</th><td><b>4</b></td><td>3</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><th>1.7.0</th><td><b>4</b></td><td>1</td><td>0</td><td>2</td><td>1</td><td>0</td></tr><tr><th>1.7.1</th><td><b>10</b></td><td>5</td><td>0</td><td>0</td><td>2</td><td>3</td></tr><tr><th>1.8.0</th><td><b>4</b></td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody><tfoot><tr><th>合计</th><td><b>36</b></td><td>16</td><td>2</td><td>7</td><td>3</td><td>8</td></tr></tfoot></table></div></article>
+</div>
+<p class="caption">单位为投。“洞口”只指照片确认在洞口。“未见”指没看到落点，可能进洞，也可能飞出画面，不能当成进洞。1.8.0 仅有 1 轮 4 投，样本不足以估算成功率。</p>
+</section>
+</div>
+<div class="sheet p7 extra">
+<div id="details" class="minor">
+<div class="over"><b>05</b> 真机结果 <em></em> 29 号机　/　2026.12.29</div><h2>逐投记录</h2>
+<p class="bodycopy">轮次是开始时间，序号从每轮第 1 投算起。洞口坐标按出手时的朝向记录，左右以左为正。</p>
+<div class="filter-head screen">
+<div class="filters"><select aria-label="按版本筛选" data-key="version"><option value="">全部版本</option><option>1.2.0</option><option>1.3.2</option><option>1.4.0</option><option>1.5.0</option><option>1.5.1</option><option>1.6.2</option><option>1.7.0</option><option>1.7.1</option><option>1.8.0</option></select><select aria-label="按抓法筛选" data-key="method"><option value="">全部抓法</option><option>右手桌沿侧夹</option><option>左手捏角再交接</option><option>右手从上捏角</option></select><select aria-label="按结果筛选" data-key="result"><option value="">全部结果</option><option>落在板上</option><option>照片确认在洞口</option><option>落在板外地面</option><option>中途滑脱</option><option>没看到落点</option></select><button id="resetTable">清除筛选</button></div>
+<span id="shown" aria-live="polite">显示 36 / 36 投</span></div>
+<p class="screen caption mobile-help">窄屏可左右滑动表格，查看洞口位置和离洞距离。</p>
+<div class="table" id="logs" tabindex="0" role="region" aria-label="全部投掷记录">
+<table><thead><tr><th>轮次</th><th>第几投</th><th>版本</th><th>抓法</th><th>结果</th><th>转身</th><th>洞口（米）<small>前 / 左</small></th><th>离洞（厘米）<small>前后 / 左右</small></th></tr></thead>
+<tbody><tr data-version="1.2.0" data-method="左手捏角再交接" data-result="落在板上"><th>12:00:37</th><td>1</td><td>1.2.0</td><td>交接</td><td><span class="tag pass">板上</span></td><td>—</td><td>3.63 / -0.22</td><td>-33 / -18</td></tr>
+<tr data-version="1.2.0" data-method="左手捏角再交接" data-result="落在板上"><th>12:00:37</th><td>2</td><td>1.2.0</td><td>交接</td><td><span class="tag pass">板上</span></td><td>—</td><td>3.64 / -0.21</td><td>15 / -19</td></tr>
+<tr data-version="1.3.2" data-method="右手从上捏角" data-result="落在板外地面"><th>12:27:14</th><td>1</td><td>1.3.2</td><td>上捏</td><td><span class="tag warn">板外</span></td><td>—</td><td>3.64 / -0.29</td><td>71 / 74</td></tr>
+<tr data-version="1.3.2" data-method="右手从上捏角" data-result="落在板外地面"><th>12:31:55</th><td>1</td><td>1.3.2</td><td>上捏</td><td><span class="tag warn">板外</span></td><td>—</td><td>2.98 / -0.53</td><td>87 / -70</td></tr>
+<tr data-version="1.4.0" data-method="左手捏角再交接" data-result="没看到落点"><th>12:39:57</th><td>1</td><td>1.4.0</td><td>交接</td><td><span class="tag na">未见</span></td><td>—</td><td>2.99 / -0.52</td><td>—</td></tr>
+<tr data-version="1.4.0" data-method="左手捏角再交接" data-result="落在板上"><th>12:39:57</th><td>2</td><td>1.4.0</td><td>交接</td><td><span class="tag pass">板上</span></td><td>—</td><td>2.99 / -0.52</td><td>-16 / 0</td></tr>
+<tr data-version="1.4.0" data-method="左手捏角再交接" data-result="没看到落点"><th>12:42:48</th><td>1</td><td>1.4.0</td><td>交接</td><td><span class="tag na">未见</span></td><td>—</td><td>3.00 / -0.52</td><td>—</td></tr>
+<tr data-version="1.5.0" data-method="右手桌沿侧夹" data-result="落在板外地面"><th>12:47:48</th><td>1</td><td>1.5.0</td><td>侧夹</td><td><span class="tag warn">板外</span></td><td>—</td><td>3.00 / -0.51</td><td>99 / 30</td></tr>
+<tr data-version="1.5.0" data-method="左手捏角再交接" data-result="照片确认在洞口"><th>12:47:48</th><td>2</td><td>1.5.0</td><td>交接</td><td><span class="tag hole">洞口</span></td><td>—</td><td>3.00 / -0.51</td><td>-5 / 3</td></tr>
+<tr data-version="1.5.0" data-method="左手捏角再交接" data-result="落在板上"><th>12:47:48</th><td>3</td><td>1.5.0</td><td>交接</td><td><span class="tag pass">板上</span></td><td>—</td><td>3.01 / -0.51</td><td>17 / 8</td></tr>
+<tr data-version="1.5.1" data-method="右手桌沿侧夹" data-result="落在板上"><th>12:55:21</th><td>1</td><td>1.5.1</td><td>侧夹</td><td><span class="tag pass">板上</span></td><td>—</td><td>3.02 / -0.51</td><td>-11 / 10</td></tr>
+<tr data-version="1.5.1" data-method="右手桌沿侧夹" data-result="落在板外地面"><th>12:55:21</th><td>2</td><td>1.5.1</td><td>侧夹</td><td><span class="tag warn">板外</span></td><td>—</td><td>3.04 / -0.51</td><td>96 / 26</td></tr>
+<tr data-version="1.5.1" data-method="左手捏角再交接" data-result="落在板上"><th>12:55:21</th><td>3</td><td>1.5.1</td><td>交接</td><td><span class="tag pass">板上</span></td><td>—</td><td>3.04 / -0.51</td><td>14 / 11</td></tr>
+<tr data-version="1.5.1" data-method="左手捏角再交接" data-result="没看到落点"><th>12:55:21</th><td>4</td><td>1.5.1</td><td>交接</td><td><span class="tag na">未见</span></td><td>—</td><td>3.05 / -0.51</td><td>—</td></tr>
+<tr data-version="1.6.2" data-method="右手桌沿侧夹" data-result="落在板上"><th>13:12:23</th><td>1</td><td>1.6.2</td><td>侧夹</td><td><span class="tag pass">板上</span></td><td>—</td><td>3.01 / -0.63</td><td>17 / -27</td></tr>
+<tr data-version="1.6.2" data-method="左手捏角再交接" data-result="落在板上"><th>13:12:23</th><td>2</td><td>1.6.2</td><td>交接</td><td><span class="tag pass">板上</span></td><td>—</td><td>3.02 / -0.62</td><td>12 / -10</td></tr>
+<tr data-version="1.6.2" data-method="右手桌沿侧夹" data-result="落在板上"><th>13:20:36</th><td>1</td><td>1.6.2</td><td>侧夹</td><td><span class="tag pass">板上</span></td><td>—</td><td>3.03 / -0.62</td><td>8 / -19</td></tr>
+<tr data-version="1.6.2" data-method="左手捏角再交接" data-result="没看到落点"><th>13:20:36</th><td>2</td><td>1.6.2</td><td>交接</td><td><span class="tag na">未见</span></td><td>—</td><td>3.05 / -0.62</td><td>—</td></tr>
+<tr data-version="1.7.0" data-method="右手桌沿侧夹" data-result="落在板外地面"><th>13:37:30</th><td>1</td><td>1.7.0</td><td>侧夹</td><td><span class="tag warn">板外</span></td><td>—</td><td>3.05 / -0.61</td><td>-81 / 5</td></tr>
+<tr data-version="1.7.0" data-method="左手捏角再交接" data-result="落在板上"><th>13:37:30</th><td>2</td><td>1.7.0</td><td>交接</td><td><span class="tag pass">板上</span></td><td>—</td><td>3.06 / -0.61</td><td>6 / -27</td></tr>
+<tr data-version="1.7.0" data-method="左手捏角再交接" data-result="落在板外地面"><th>13:37:30</th><td>3</td><td>1.7.0</td><td>交接</td><td><span class="tag warn">板外</span></td><td>—</td><td>3.07 / -0.61</td><td>174 / -21</td></tr>
+<tr data-version="1.7.0" data-method="右手从上捏角" data-result="中途滑脱"><th>13:37:30</th><td>4</td><td>1.7.0</td><td>上捏</td><td><span class="tag warn">滑脱</span></td><td>—</td><td>3.07 / -0.61</td><td>—</td></tr>
+<tr data-version="1.7.1" data-method="左手捏角再交接" data-result="落在板上"><th>14:04:45</th><td>1</td><td>1.7.1</td><td>交接</td><td><span class="tag pass">板上</span></td><td>—</td><td>3.07 / -0.61</td><td>9 / 5</td></tr>
+<tr data-version="1.7.1" data-method="左手捏角再交接" data-result="中途滑脱"><th>14:04:45</th><td>2</td><td>1.7.1</td><td>交接</td><td><span class="tag warn">滑脱</span></td><td>—</td><td>3.08 / -0.61</td><td>—</td></tr>
+<tr data-version="1.7.1" data-method="左手捏角再交接" data-result="中途滑脱"><th>14:04:45</th><td>3</td><td>1.7.1</td><td>交接</td><td><span class="tag warn">滑脱</span></td><td>—</td><td>3.08 / -0.61</td><td>—</td></tr>
+<tr data-version="1.7.1" data-method="左手捏角再交接" data-result="没看到落点"><th>14:04:45</th><td>4</td><td>1.7.1</td><td>交接</td><td><span class="tag na">未见</span></td><td>—</td><td>3.08 / -0.61</td><td>—</td></tr>
+<tr data-version="1.7.1" data-method="右手桌沿侧夹" data-result="落在板上"><th>14:04:45</th><td>5</td><td>1.7.1</td><td>侧夹</td><td><span class="tag pass">板上</span></td><td>—</td><td>3.09 / -0.61</td><td>24 / -5</td></tr>
+<tr data-version="1.7.1" data-method="右手桌沿侧夹" data-result="没看到落点"><th>14:04:45</th><td>6</td><td>1.7.1</td><td>侧夹</td><td><span class="tag na">未见</span></td><td>—</td><td>3.09 / -0.60</td><td>—</td></tr>
+<tr data-version="1.7.1" data-method="右手桌沿侧夹" data-result="落在板上"><th>14:09:12</th><td>1</td><td>1.7.1</td><td>侧夹</td><td><span class="tag pass">板上</span></td><td>右7°</td><td>3.39 / -0.26</td><td>-16 / 2</td></tr>
+<tr data-version="1.7.1" data-method="右手桌沿侧夹" data-result="落在板上"><th>14:09:12</th><td>2</td><td>1.7.1</td><td>侧夹</td><td><span class="tag pass">板上</span></td><td>右6°</td><td>3.39 / -0.29</td><td>-42 / 18</td></tr>
+<tr data-version="1.7.1" data-method="左手捏角再交接" data-result="落在板上"><th>14:09:12</th><td>3</td><td>1.7.1</td><td>交接</td><td><span class="tag pass">板上</span></td><td>右5°</td><td>3.38 / -0.36</td><td>-4 / -21</td></tr>
+<tr data-version="1.7.1" data-method="左手捏角再交接" data-result="没看到落点"><th>14:09:12</th><td>4</td><td>1.7.1</td><td>交接</td><td><span class="tag na">未见</span></td><td>右6°</td><td>3.39 / -0.33</td><td>—</td></tr>
+<tr data-version="1.8.0" data-method="左手捏角再交接" data-result="落在板外地面"><th>14:45:39</th><td>1</td><td>1.8.0</td><td>交接</td><td><span class="tag warn">板外</span></td><td>—</td><td>3.40 / -0.59</td><td>59 / 40</td></tr>
+<tr data-version="1.8.0" data-method="左手捏角再交接" data-result="没看到落点"><th>14:45:39</th><td>2</td><td>1.8.0</td><td>交接</td><td><span class="tag na">未见</span></td><td>—</td><td>3.39 / -0.59</td><td>—</td></tr>
+<tr data-version="1.8.0" data-method="左手捏角再交接" data-result="落在板上"><th>14:45:39</th><td>3</td><td>1.8.0</td><td>交接</td><td><span class="tag pass">板上</span></td><td>—</td><td>3.40 / -0.59</td><td>14 / 28</td></tr>
+<tr data-version="1.8.0" data-method="左手捏角再交接" data-result="照片确认在洞口"><th>14:45:39</th><td>4</td><td>1.8.0</td><td>交接</td><td><span class="tag hole">洞口</span></td><td>右4°</td><td>3.44 / -0.34</td><td>-4 / 4</td></tr></tbody></table>
+</div>
+<p class="no-rows" hidden>没有符合条件的投掷记录。请换一组筛选条件。</p>
+<p class="caption">横线表示原表未填，0 表示测得为零。“离洞”保留逐投表原始正负号。侧夹指右手从桌沿夹，交接指左手提起再递给右手，上捏指右手从上方捏角。</p>
+<article class="latest-round" id="new-round">
+<img src="assets/latest.jpg" width="224" height="133" alt="14:45:39 这轮第 4 投后，红色沙包在洞口，左上角板边还有第 3 只">
+<div><h3>14:45:39　1.8.0 首轮，4 只都由左手捏角交给右手</h3><p>第 1 投落在板外地面，远 59 厘米、偏左 40 厘米。第 2 投没看到落点，不算进洞。第 3 投落在左上角板边，远 14 厘米、偏左 28 厘米。第 4 投原地右转约 4° 后投出，投完转回。照片确认在洞口。</p></div>
+</article>
+<div class="two recent screen">
+<article><h3>14:04:45　6 只都抓起，正常结束</h3><p>1.7.1 共 6 投，2 投在板上、2 投滑脱、2 投没看到落点。程序看见桌上已空便结束。</p></article>
+<article><h3>14:09:12　底盘 4 次转过去又转回</h3><p>同一版本，板子放得更远。4 投有 3 投在板上、1 投没看到。第 5 只抓取时触发保护，没出手。</p></article>
+</div>
+<div class="downloads screen"><a download href="shots.csv">下载逐投表 ↓</a><a download href="rounds.csv">下载逐轮表 ↓</a></div>
+</div>
+</div>
+<div class="sheet p8 extra">
+<section id="failure" class="part">
+<div class="chapter"><div class="over"><b>06</b> 失败分类和处理</div><h2>19 轮里，16 轮没正常结束</h2>
+<p>按每轮最先写下的停机原因分组，取消也单列。另有 3 轮正常结束。停机看“轮”，落点看“投”，两边不能相加。<b>先确认停稳，再处理现场。</b></p></div>
+<div class="hint">一种停机只记一次。给出对应处理方法，明确哪些修复还没上机验证。</div>
+<div class="table fail-table"><table><thead><tr><th>停下原因</th><th>轮数</th><th>对应轮次</th><th>怎么处理</th></tr></thead><tbody><tr><th>够不到</th><td>6</td><td>12:39、12:42、12:47、12:55、13:12、13:20</td><td>把剩下的沙包往机器人这边移，靠右手一点。</td></tr><tr><th>下指空间不够</th><td>1</td><td>12:27</td><td>分开平放，给手指留空，边沿伸出 3～6 厘米。</td></tr><tr><th>右手没抓起</th><td>2</td><td>11:58、12:00</td><td>先看抓取照片，检查桌沿和沙包伸出的位置。</td></tr><tr><th>桌沿看不清</th><td>1</td><td>11:48</td><td>移开挡住桌沿的东西，检查桌子是否挪过。</td></tr><tr><th>板子太远</th><td>1</td><td>13:01</td><td>按洞口重新量距离，把板子往机器人这边挪。</td></tr><tr><th>起始姿势不对</th><td>1</td><td>12:26</td><td>先确认双臂与桌子有间距，由熟悉设备的人核对收手位。</td></tr><tr><th>手臂受力保护</th><td>2</td><td>12:17、14:09</td><td>先检查手臂有没有压住东西，请熟悉设备的人确认后处理。</td></tr><tr><th>收到取消</th><td>2</td><td>12:24、12:31</td><td>确认停稳、查看手里有没有沙包，重新检查起始姿势。</td></tr></tbody></table></div>
+<p class="caption">12:55 这一轮先报够不到，收尾时又收到取消，只记在“够不到”。12:17 的记录显示右臂保护，单凭记录不能确认现场原因。</p>
+<div class="callout critical"><h3>14:09 这一轮的第 5 只，左手夹到了桌板</h3><p>左腕受力到了 <b>35.6 牛顿</b>（力的单位），保护停机。29 号机随后解除了左臂保护。1.8.0 首轮没夹到桌板，尚未验证夹到桌板后能否自动松开。<a href="#stop">查看停机处理 ↗</a></p></div>
+</section>
+<section id="open" class="part">
+<div class="chapter"><div class="over"><b>07</b> 还没证明的事</div><h2>能跑完一轮，不代表每只都进洞</h2></div>
+<div class="hint">把未测的条件和已知问题分开。不要用离线用时推断真机表现。</div>
+<div class="facts">
+<article><h3>落点仍有盲区</h3><p>8 投没看到落点，不能补成命中。右手上捏只有 3 投，2 投在板外、1 投滑脱，左右能差半米，放到最后才用。</p></article>
+<article><h3>交接太浅时能否重夹</h3><p>1.8.0 首轮 4 次都一次交接夹稳，没捏空，也没出现只夹到布边而滑脱的情况。交接太浅后重夹的动作没有触发。</p></article>
+<article><h3>真机没试遍转身范围</h3><p>只试了 5 次约 4°～7° 的右转。大角度转身、左转、后退在现场怎样，仍要单独验证。</p></article>
+<article><h3>自动调姿、换速度和换机</h3><p>29 号机这轮开场没触发自动调导轨和腰，动作速度只用过 100，换速度还没实测。28 号机仍未实投。</p></article>
+</div>
+<p class="caption">2026 年 12 月 29 日，安装状态核对到 14:33，实投记录包含 14:45 启动的这一轮。详见逐投表和逐轮表。</p>
+<div class="downloads screen"><a href="report.pdf" download>八页报告 ↓</a><a href="shots.csv" download>36 投明细 ↓</a><a href="rounds.csv" download>19 轮记录 ↓</a></div>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><span>RUA　/　CAP - cornhole投掷沙包　·　2026.12.29</span><a href="#scope">使用范围</a><a href="#deploy">怎么部署</a><a href="#conclusion">返回顶部 ↑</a></div></footer>
+<script>(() => {
+ 'use strict';
+ const one = s => document.querySelector(s), all = s => Array.from(document.querySelectorAll(s));
+ const links=all('#links a'), chapter=links.map(a=>one(a.hash));
+ const header=one('header'), guides=one('#guides'), tabs=all('#heroTabs button'), card=one('#heroImage');
+ function setView(quick) {
+   document.body.classList.toggle('quick',quick);
+   const active=one(quick?'#quick':'#full');
+   all('.view-nav a').forEach(a=>a.removeAttribute('aria-current'));
+   active.setAttribute('aria-current','page');
+   all('#contents option').forEach((opt,i)=>{opt.hidden=quick && i>3});
+   locate();
+ }
+ function updateView(){if(document.body.classList.contains('quick')&&one(location.hash||'#conclusion')?.closest('.extra')) setView(false)}
+ let last;
+ function locate(){
+   let i=0;
+   chapter.forEach((s,j)=>{if(s.offsetHeight && s.getBoundingClientRect().top<=header.offsetHeight+44)i=j});
+   if(!document.body.classList.contains('quick')&&scrollY+innerHeight>=document.body.scrollHeight-4)i=6;
+   if(last!==i){
+     last=i;
+     links.forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+     const a=links[i], parent=a.parentNode;
+     if(a.offsetLeft-parent.scrollLeft<0 || a.offsetLeft+a.offsetWidth>parent.scrollLeft+parent.clientWidth)
+      parent.scrollLeft=a.offsetLeft-(parent.clientWidth-a.offsetWidth)/2;
+   }
+ }
+ guides.onchange=()=>document.body.classList.toggle('with-hints',guides.checked);
+ one('#contents').onchange=e=>{if(e.target.value)location.hash=e.target.value;e.target.selectedIndex=0};
+ one('#full').onclick=()=>setView(false);one('#quick').onclick=()=>setView(true);
+ all('a[href^="#"]').forEach(a=>{if(a.hash&&one(a.hash).closest('.extra'))a.addEventListener('click',()=>setView(false))});
+ window.addEventListener('hashchange',()=>{if(chapter.some(n=>'#'+n.id===location.hash)||location.hash==='#details')updateView()});
+ window.addEventListener('scroll',locate,{passive:true}); window.addEventListener('resize',locate);
+ function showTab(btn){
+   tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+   card.src=btn.dataset.src;card.alt=btn.dataset.alt;one('#photoTime').textContent=btn.dataset.time;
+ }
+ tabs.forEach(btn=>{btn.onclick=()=>showTab(btn)});
+ const yaw=one('#yaw');
+ function angle(){
+   const val=Number(yaw.value), title=val?(val>0?'左转':'右转')+Math.abs(val)+'°':'原地不转';
+   one('#angleLayer').setAttribute('transform','rotate('+(-val)+' 300 393)');
+   one('#turnText').textContent=title;yaw.setAttribute('aria-valuetext',title);
+   all('[data-yaw]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.yaw)===val)));
+   one('#turnNote').textContent=(val===0?'虚线框和原地射程重合。':(val<=-4&&val>=-7?'真机试过这个角度范围。':'这个角度还没有真机投掷记录。'))+'虚线框随角度变化，只作演示。';
+ }
+ yaw.oninput=angle;all('[data-yaw]').forEach(b=>b.onclick=()=>{yaw.value=b.dataset.yaw;angle()});
+ const checks=all('.checklist input');
+ function count(){one('#score').textContent='已核对 '+checks.filter(i=>i.checked).length+' / '+checks.length}
+ checks.forEach(c=>c.onchange=count);
+ one('#resetCheck').onclick=()=>{checks.forEach(c=>c.checked=false);count()};
+ all('.copy').forEach(btn=>btn.onclick=async()=>{
+  const code=btn.previousElementSibling.textContent;
+  try {await navigator.clipboard.writeText(code);btn.textContent='已复制'}
+  catch {
+    const el=document.createElement('textarea');el.value=code;el.style.position='fixed';el.style.top='0';document.body.appendChild(el);el.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch{} el.remove();
+    if(!ok){const r=document.createRange();r.selectNodeContents(btn.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+    btn.textContent=ok?'已复制':'已选中';
+  }
+  setTimeout(()=>btn.textContent='复制',1800);
+ });
+ const filters=all('.filters select'),rows=all('#logs tbody tr');
+ function filterTable(){
+  let n=0;
+  rows.forEach(row=>{
+   const show=filters.every(f=>!f.value||f.value===row.dataset[f.dataset.key]);
+   row.hidden=!show;if(show)n++;
+  });
+  one('#shown').textContent='显示 '+n+' / '+rows.length+' 投';
+  one('.no-rows').hidden=n>0;
+ }
+ filters.forEach(f=>f.onchange=filterTable);
+ one('#resetTable').onclick=()=>{filters.forEach(f=>f.selectedIndex=0);filterTable()};
+ let prevTab,prevAngle;
+ window.addEventListener('beforeprint',()=>{prevTab=tabs.find(b=>b.getAttribute('aria-pressed')==='true');prevAngle=yaw.value;showTab(tabs[0]);yaw.value=-7;angle()});
+ window.addEventListener('afterprint',()=>{if(prevTab)showTab(prevTab);yaw.value=prevAngle||-7;angle()});
+ angle();count();filterTable();locate();
+})();</script>
+</body></html>
