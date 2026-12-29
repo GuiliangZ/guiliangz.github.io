@@ -130,6 +130,27 @@ video{display:block;width:100%;aspect-ratio:1.6;object-fit:contain;pointer-event
 video[hidden]{display:none!important}
 .library video{width:100px;border-radius:6px}dialog video{max-height:75vh;max-width:100%;width:880px}
 @media(max-width:560px){.library video{width:72px}}
+@media print{
+.skip{display:none!important}
+body:not(.compact) :is(#task,#moves,#holding,#limits){break-before:page}
+.chapter{break-inside:avoid;break-after:avoid}
+#ledger summary{break-after:avoid}
+#ledger tr,.plot,.notice,.photo{break-inside:avoid}
+h2{font-size:20pt}
+#demo-rubik .intro h1{font-size:30pt}
+#demo-rubik .hero-grid{display:block}
+#demo-rubik .hero-view{width:69%;margin:14pt auto}
+#demo-rubik .hero-tabs,.controls,.speedNote button{display:none!important}
+#demo-rubik .metrics{grid-template-columns:repeat(4,1fr)}
+#demo-rubik .metrics article b{font-size:18pt}
+#task,#photos,#holding,#speed,#limits,#deploy{padding:6pt 0}
+#task .caption,#photos .caption,#speed .caption,#deploy .caption{font-size:9pt}
+#photos .video-layout{grid-template-columns:1.4fr 1fr}
+#deploy .table, #deploy table{font-size:8pt!important}
+#deploy .deploygrid article{padding:7pt}
+#deploy .deploygrid{gap:9pt}
+#deploy .deploygrid p{font-size:9pt}
+}
 </style></head>
 <body>
 <a class="skip" href="#demo-rubik">跳至报告</a>
