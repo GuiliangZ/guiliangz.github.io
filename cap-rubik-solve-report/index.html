@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f8fb">
-<title>双臂解魔方 · 5 号机 | RUA 技能实验报告</title>
-<meta name="description" content="从桌面抓取到最后一次拧转，逐步查看 5 号机的 22 步解法、实拍关键帧、换手记录和三档速度仿真对照。">
+<title>双臂解魔方 | RUA 技能实验报告</title>
+<meta name="description" content="双臂机器人悬空解三阶魔方：6 号机 19 步真机复原，含逐步解法、读色难题、真机调试历程、仿真验证和四台机器的部署。">
 <style>:root{--navy:#162339;--ink:#132139;--dim:#53647b;--line:#dae1e9;--blue:#194fd3;--tint:#edf3ff;--paper:#f6f8fb;--pine:#0a7164;--orange:#a04b0b;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:var(--paper);scroll-padding-top:140px}
 *{box-sizing:border-box}body,h1,h2,h3,p,figure,ul,ol,dl{margin:0}body{overflow-wrap:break-word;font-variant-numeric:tabular-nums}button,input,select{font:inherit;accent-color:var(--blue)}a{color:var(--blue);text-decoration:none}button,select{border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;border-radius:8px}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #6da3ff;outline-offset:3px}a:hover{text-decoration:underline}button:hover,select:hover{border-color:#91abd3}button[aria-pressed=true],button.is-on{background:var(--tint);border-color:#93b0f7;color:#1544bc}.wrap{width:min(1220px,calc(100% - 11vw));margin:auto}.skip{position:fixed;top:-90px;padding:.7em;background:#fff;z-index:30}.skip:focus{top:5px}header{position:sticky;z-index:8;top:0;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}.top,.brand,.tools,.actions,.chips,.downloads,footer>div,.filter-head,.filters,.smallhead,.simtitle{display:flex;align-items:center;gap:12px}.top{justify-content:space-between;min-height:66px}.brand{color:var(--ink);gap:9px}.brand:hover{text-decoration:none}.brand strong{font:800 24px/1 Arial;letter-spacing:-1.3px}.brand span{color:var(--dim);font-size:.9rem;padding-left:14px;margin-left:6px;border-left:1px solid var(--line)}.tools{gap:10px;font-size:.85rem}.tools select,.tools button,.tools a,.filters select,button.small{padding:7px 12px;font-size:14px;border-radius:7px}.switch{display:flex;align-items:center;gap:7px;margin-right:10px;cursor:pointer;color:var(--dim)}.switch input{position:absolute;opacity:0}.switch i{display:block;height:18px;width:30px;background:#c0cad9;border-radius:15px;position:relative}.switch i:before{content:"";position:absolute;left:3px;top:3px;background:white;width:12px;height:12px;border-radius:100%}.switch input:checked+i{background:var(--blue)}.switch input:checked+i:before{left:15px}.switch input:focus-visible+i{outline:2px solid var(--blue);outline-offset:2px}
 #links{border-top:1px solid #eef1f6}#links .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;overflow-x:auto;scrollbar-width:thin}#links a{font-size:13px;white-space:nowrap;color:var(--dim);padding:10px 0 11px;border-bottom:2px solid transparent}#links a:hover,#links a[aria-current]{color:var(--blue);border-color:var(--blue);text-decoration:none}#links a span{font:500 11px var(--mono);opacity:.85;margin-right:5px}.hero{padding:52px 0 64px}.hero-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:4.6%;align-items:center}.over,.micro{display:flex;align-items:center;font-weight:700;letter-spacing:.05em;font-size:.84rem;color:var(--blue);gap:9px}.over b{font:600 14px var(--mono);border-right:1px solid #9fb6f5;padding-right:.8em}.over em{height:1px;width:27px;background:currentColor;opacity:.65}h1,h2,h3{font-weight:700;line-height:1.24;letter-spacing:-.025em}h1{font-size:clamp(42px,4.8vw,69px);margin:16px 0 20px;white-space:nowrap;letter-spacing:-.055em}h1 span{color:var(--blue);margin-left:5px}h2{font-size:clamp(29px,3vw,42px);margin:10px 0 15px}h3{font-size:20px}.dek{font-size:clamp(18px,1.55vw,22px);line-height:1.68;max-width:29em}.dek strong{white-space:nowrap;color:var(--blue)}.summary,.chapter>p,.bodycopy{font-size:16px;color:var(--dim);max-width:55em}.summary{margin:13px 0 22px;max-width:33em}.actions{flex-wrap:wrap}.primary,.outline,.downloads a{display:inline-flex;justify-content:center;align-items:center;gap:9px;border-radius:8px;padding:11px 18px;font-size:.94rem;font-weight:600}.primary{background:var(--blue);color:#fff}.outline,.downloads a{color:var(--ink);background:#fff;border:1px solid #ccd6e2}.primary:hover{background:#153ea9;text-decoration:none}.outline:hover,.downloads a:hover{color:var(--blue);border-color:#8eaafa;text-decoration:none}
@@ -59,25 +59,25 @@ dialog b{font-size:14px;margin-right:16px}
 :is(.timeline,.segments) div:nth-child(4){--color:#2353c7}
 :is(.timeline,.segments) div:nth-child(5){--color:#d08236}
 #task .facts{margin-top:20px}
-#workbench{padding:22px 25px}.move-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;margin:18px 0 20px}
-#net{display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:3%;margin:10px auto 29px;width:min(88%,440px);aspect-ratio:1.33}
+:is(#workbench,#bench6){padding:22px 25px}.move-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;margin:18px 0 20px}
+:is(#net,#net6){display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:3%;margin:10px auto 29px;width:min(88%,440px);aspect-ratio:1.33}
 .face{border-radius:8%;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));background:#25354f;gap:3%;padding:3%}
 .face.turning{outline:3px solid #2254e4;outline-offset:3px}
 .face span{display:grid;place-items:center;border-radius:13%;font:700 clamp(10px,1.4vw,18px)/1 Arial;color:#fff}
 .face span:is([data-face=U],[data-face=L],[data-face=D]){color:#17253c}
-#workbench .controls button{height:36px;min-width:36px}#workbench .controls button.small{min-width:62px}
+:is(#workbench,#bench6) .controls button{height:36px;min-width:36px}:is(#workbench,#bench6) .controls button.small{min-width:62px}
 .inspect{align-self:center;display:grid;gap:15px;padding:17px;border:1px solid #dfe6f0;border-radius:11px;background:#f7f9fc}
 #refFrame{display:flex;gap:0;flex-direction:column;align-items:flex-start;justify-content:center}
 #refFrame img{aspect-ratio:1.6;max-height:215px;object-fit:contain;background:#132139;border-radius:7px}
 #refFrame .caption{margin-top:6px}#ref[hidden]+.caption{padding:33px 14px;background:#eaf0f9;text-align:center;border-radius:7px;width:100%}
-#sequence{display:grid;grid-template-columns:repeat(23,1fr);gap:5px}
-#sequence button{position:relative;padding:7px 0}
-#sequence small,#sequence b{display:block;font:500 11px var(--mono);color:var(--dim)}
-#sequence b{font-size:16px;font-weight:700;color:var(--ink);margin-top:5px}
-#sequence button:first-child b{font:600 13px/19px inherit;font-size:12px;line-height:19px}
-#sequence button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
-#sequence button[aria-pressed=true] *{color:#fff}
-#sequence .unclear:after{content:"";position:absolute;top:3px;right:3px;height:6px;width:6px;border-radius:50%;background:#e27c11}
+:is(#sequence,#sequence6){display:grid;grid-template-columns:repeat(23,1fr);gap:5px}
+:is(#sequence,#sequence6) button{position:relative;padding:7px 0}
+:is(#sequence,#sequence6) small,:is(#sequence,#sequence6) b{display:block;font:500 11px var(--mono);color:var(--dim)}
+:is(#sequence,#sequence6) b{font-size:16px;font-weight:700;color:var(--ink);margin-top:5px}
+:is(#sequence,#sequence6) button:first-child b{font:600 13px/19px inherit;font-size:12px;line-height:19px}
+:is(#sequence,#sequence6) button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+:is(#sequence,#sequence6) button[aria-pressed=true] *{color:#fff}
+:is(#sequence,#sequence6) .unclear:after{content:"";position:absolute;top:3px;right:3px;height:6px;width:6px;border-radius:50%;background:#e27c11}
 .unclearCell{color:var(--orange);background:#fff2e4}
 .offsets{display:flex;gap:18px;flex-wrap:wrap;margin:20px 0;font:600 clamp(18px,2vw,25px) Arial;color:var(--blue)}
 .jump{display:inline-block;margin-top:15px;font-size:14px;font-weight:600}.jump:hover{text-decoration:underline}
@@ -88,25 +88,25 @@ dialog b{font-size:14px;margin-right:16px}
 #fleet td:nth-child(2){font-family:var(--mono);font-size:13px}
 #downloads a{cursor:pointer}
 @media(max-width:1060px){
-#sequence{grid-template-columns:repeat(12,1fr)}#net{margin:22px auto 30px}
+:is(#sequence,#sequence6){grid-template-columns:repeat(12,1fr)}:is(#net,#net6){margin:22px auto 30px}
 .move-grid{gap:20px}.controls{gap:8px}
 }
 @media(max-width:800px){
 .move-grid{grid-template-columns:minmax(0,1fr);gap:18px}
 .inspect{grid-template-columns:1fr 1.2fr;align-items:center}
-#workbench{padding:16px}#net{width:min(94%,390px)}.face span{font-size:clamp(11px,3.1vw,16px)}
+:is(#workbench,#bench6){padding:16px}:is(#net,#net6){width:min(94%,390px)}.face span{font-size:clamp(11px,3.1vw,16px)}
 .segments{grid-template-columns:repeat(3,1fr);gap:12px 8px}
-#sequence{grid-template-columns:repeat(8,1fr)}.facts{gap:15px}
+:is(#sequence,#sequence6){grid-template-columns:repeat(8,1fr)}.facts{gap:15px}
 }
 @media(max-width:560px){
-#workbench{padding:12px}.smallhead{gap:5px;flex-wrap:wrap}.smallhead h3{font-size:17px}
-#sequence{grid-template-columns:repeat(6,1fr)}
-#sequence button{padding:5px 0}#sequence small{font-size:10px}
-#net{width:95%;gap:3.6%;margin-top:10px}.face.turning{outline-width:2px;outline-offset:2px}
+:is(#workbench,#bench6){padding:12px}.smallhead{gap:5px;flex-wrap:wrap}.smallhead h3{font-size:17px}
+:is(#sequence,#sequence6){grid-template-columns:repeat(6,1fr)}
+:is(#sequence,#sequence6) button{padding:5px 0}:is(#sequence,#sequence6) small{font-size:10px}
+:is(#net,#net6){width:95%;gap:3.6%;margin-top:10px}.face.turning{outline-width:2px;outline-offset:2px}
 .inspect{display:block;padding:12px}#refFrame{margin-top:10px}
-#workbench .controls output{min-width:48px;font-size:12px}
-#workbench .controls button.small{min-width:48px;padding:4px}
-#workbench .controls button{min-width:30px}.controls button{font-size:13px;padding:6px}
+:is(#workbench,#bench6) .controls output{min-width:48px;font-size:12px}
+:is(#workbench,#bench6) .controls button.small{min-width:48px;padding:4px}
+:is(#workbench,#bench6) .controls button{min-width:30px}.controls button{font-size:13px;padding:6px}
 .speed{gap:10px;padding:10px;grid-template-columns:auto 1fr 58px;font-size:14px}
 .segments b{font-size:14px}.segments span{font-size:12px}.segments span:before{margin-right:5px}
 .offsets{gap:13px}.library{grid-template-columns:repeat(3,1fr)}
@@ -118,9 +118,9 @@ dialog b{font-size:14px;margin-right:16px}
 .part,.hero{padding:18px 0}.plot,.metrics article{padding:12px}.headnote{margin:16px 0}
 .summary,.bodycopy,.facts p,.limits p,.deploygrid p{font-size:10pt}
 .library,.jump,.hint,dialog{display:none!important}#photos aside .note{margin-top:0}
-#ledger{break-before:page}#net{width:94%}.face span{font-size:10pt}
-#sequence{grid-template-columns:repeat(12,1fr)}.inspect{display:block}
-#workbench .controls{display:none}.deploygrid{grid-template-columns:repeat(3,1fr)}
+#ledger{break-before:page}:is(#net,#net6){width:94%}.face span{font-size:10pt}
+:is(#sequence,#sequence6){grid-template-columns:repeat(12,1fr)}.inspect{display:block}
+:is(#workbench,#bench6) .controls{display:none}.deploygrid{grid-template-columns:repeat(3,1fr)}
 .segments{grid-template-columns:repeat(5,1fr)}.segments b{font-size:11pt}
 .table{max-height:none!important;overflow:visible!important}.table table{min-width:0!important;font-size:9pt}
 .facts,.two{grid-template-columns:1fr 1fr}
@@ -159,6 +159,23 @@ h2{font-size:20pt}
 .validation{margin:22px 0}
 @media(max-width:830px){#simrows{grid-template-columns:repeat(2,1fr)}#simrows div{padding:8px;gap:6px;font-size:13px}}
 @media print{body:not(.compact) #deploy{break-before:page}.validation{margin:8pt 0}#simrows{grid-template-columns:repeat(3,1fr)}#simrows div{font-size:9pt;padding:4px}}
+
+#sequence6{grid-template-columns:repeat(20,1fr)}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:p}.pipe article{background:#fff;border:1px solid var(--line);border-radius:13px;padding:19px 20px}.pipe article>span{font:600 13px var(--mono);color:var(--blue)}.pipe h3{margin:9px 0 7px;font-size:18px}.pipe p{font-size:14.5px;color:var(--dim)}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}.gallery button{padding:0;border-radius:11px;overflow:hidden;text-align:left;background:#fff}.gallery img{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover}.gallery span{display:block;padding:9px 12px 11px;font-size:13.5px;line-height:1.5;color:var(--dim)}.gallery b{display:block;color:var(--ink);font-size:14.5px}
+.swatches td:not(:first-child),.swatches th:not(:first-child){white-space:nowrap}.sw{display:inline-block;width:46px;height:26px;border-radius:5px;border:1px solid #0002;vertical-align:middle;margin-right:10px}.sw+code{font-size:12.5px}
+.bad{display:grid;gap:11px;margin-top:17px}.bad div{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;font-size:14px}.bad i{display:block;height:15px;border-radius:4px;min-width:3px}.bad p{display:grid;grid-template-columns:1fr 46px;align-items:center;gap:8px;font:13px var(--mono);color:var(--ink)}.bad p+p{margin-top:4px}.legend{display:flex;gap:18px;font-size:13px;color:var(--dim);margin-top:13px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.runs td{font-size:14px}.runs tr.win{background:#edf8f4}.runs tr.win:hover{background:#e4f4ee}
+.fixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}.fixes article{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 20px}.fixes h3{font-size:17px;margin-bottom:8px}.fixes p{font-size:14.5px;color:var(--dim)}.fixes p b{color:var(--pine);font-weight:600}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 18px;margin:10px 0}.faq p{margin-top:9px;font-size:15px;color:var(--dim)}
+.matrix td:not(:first-child),.matrix th:not(:first-child){text-align:center}.hero-view .photo>img{object-fit:cover}
+#timeline6+.ticks+.segments{grid-template-columns:repeat(4,1fr)}
+:is(#timeline6,#segments6) div:nth-child(3){--color:#2353c7}:is(#timeline6,#segments6) div:nth-child(4){--color:#d08236}#colour .two+.facts{margin-top:26px}
+#large6{display:block;width:min(960px,92vw);height:auto;max-height:76vh;object-fit:contain}
+@media(max-width:1060px){#sequence6{grid-template-columns:repeat(10,1fr)}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.fixes{grid-template-columns:1fr}}
+@media(max-width:560px){.table.swatches table{min-width:0}.swatches th,.swatches td{padding:9px 8px}.sw{margin-right:6px}#sequence6{grid-template-columns:repeat(5,1fr)}.pipe{grid-template-columns:1fr}.gallery{gap:9px}#timeline6+.ticks+.segments{grid-template-columns:repeat(2,1fr)}.sw{width:30px}}
+@media print{.pipe,.gallery{grid-template-columns:repeat(4,1fr)}.fixes{grid-template-columns:1fr 1fr}.pipe article,.fixes article,.gallery button,.faq details{break-inside:avoid;padding:8pt}.gallery button{padding:0}#sequence6{grid-template-columns:repeat(10,1fr)}}
 </style></head>
 <body>
 <a class="skip" href="#demo-rubik">跳至报告</a>
@@ -176,30 +193,94 @@ h2{font-size:20pt}
 <section id="demo-rubik" data-name="结论" class="wrap hero">
 <div class="hero-grid">
 <div class="intro">
-<div class="over"><b>01</b> 实验结论 <em></em> 5 号机　/　三阶魔方</div>
+<div class="over"><b>01</b> 实验结论 <em></em> 6 号机　/　三阶魔方</div>
 <h1>双臂解魔方<span>.</span></h1>
-<p class="dek">两只手交替抓握，悬空完成 <strong>22 步拧转</strong>。全程没有检测到掉落，最后的六面复核未通过。</p>
-<p class="summary">按起始读色和已执行的步序推算，六面都已同色。末轮复查还有 9 格看不清，实物是否复原仍待确认。</p>
-<div class="actions"><a class="primary" href="#moves"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M3 1.7v12.6L14.2 8Z"/></svg>逐步看解法</a><a class="outline" href="#photos">查看实拍 ↘</a></div>
+<p class="dek">两只手把魔方举在空中，读色、求解，再一层层拧。<strong>19 步拧完，复原</strong>，一次没掉。</p>
+<p class="summary">拧完后的照片拍到蓝、白、橙、红四面，看得见的格子全部同色。机器人随后把魔方往前递出，等人来接。</p>
+<div class="actions"><a class="primary" href="#six"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M3 1.7v12.6L14.2 8Z"/></svg>逐步看 19 步</a><a class="outline" href="#how">它是怎么做到的 ↘</a></div>
 </div>
 <figure class="hero-view">
-<div class="photo"><img id="heroImage" alt="5 号机实拍" width="1280" height="800"><div class="photo-tag"><i></i><span id="heroLabel">5 号机实拍</span></div><span id="photoTime"></span></div>
-<figcaption class="hero-tabs" id="heroTabs"></figcaption>
+<div class="photo"><img id="hero6" src="photo-done-white-blue.jpg" alt="6 号机拧完后的魔方，蓝面和白面同色" width="960" height="600"><div class="photo-tag"><i></i><span id="hero6Label"></span></div><span id="photoTime"></span></div>
+<figcaption class="hero-tabs" id="hero6Tabs"></figcaption>
 </figure></div>
-<div class="hint">计时从控制程序接入开始，到本轮结果写入为止。图中展示抽取的关键帧，时间为相对起点的分、秒。整页只读，所有交互均在浏览器本地完成。</div>
-<div class="headnote"><div class="micro">实机记录</div><p>5 号机单次记录　·　56 mm 魔方　·　版本 <code>0.1.0-3581736d</code>　·　一次抓起　·　最终状态 <span class="tag warn">复核未通过</span></p></div>
+<div class="hint">计时从控制程序接入开始。照片由机器人自己的相机拍摄，只保留魔方和夹爪附近。整页只读，交互都在浏览器本地完成。</div>
+<div class="headnote"><div class="micro">实机记录</div><p>6 号机　·　2026 年 12 月 29 日 18:06　·　56 mm 魔方　·　版本 <code>0.1.0-e81087d0</code>　·　低速　·　最终状态 <span class="tag pass">已复原</span></p></div>
 <div class="metrics">
-<article><strong>已执行 / 计划步数</strong><b>22 / 22</b><p>最后一步 F′，前面逆时针转 90°</p></article>
-<article><strong>最后一步完成时间</strong><b>23:47.6</b><p>算上末轮复核，全程 29 分 24 秒</p></article>
-<article><strong>换手次数</strong><b>24 <small>次</small></b><p>含末轮复核，交接时另有 4 次重夹</p></article>
-<article><strong>清楚的颜色比对</strong><b>24 / 26</b><p>另有 2 次未判定，均在第 12 步</p></article>
+<article><strong>已执行 / 计划步数</strong><b>19 / 19</b><p>最后一步 D′，下面逆时针转 90°</p></article>
+<article><strong>全程用时</strong><b>28:18</b><p>其中拧转 20 分 44 秒，平均每步 65 秒</p></article>
+<article><strong>检测到的掉落</strong><b>0 <small>次</small></b><p>开始时魔方已在手里，全程悬空</p></article>
+<article><strong>拧转最大受力</strong><b>10.1 <small>N</small></b><p>程序上限 15 N，力矩最大 1.44 N·m</p></article>
 </div>
-<p class="caption">这是一轮实机调试记录。新版另测 11 个仿真场景，7 个通过。<a href="#limits">查看未通过的 4 项及使用限制 ↘</a></p>
+<p class="caption">这是一次成功记录，还不能当成功率看。没有验证过的部分写在<a href="#limits">验证范围 ↘</a></p>
 </section>
-<section id="task" data-name="任务与计时" class="wrap part extended">
-<div class="chapter"><div class="over"><b>02</b> 任务与计时</div>
+<section id="how" data-name="工作原理" class="wrap part">
+<div class="chapter"><div class="over"><b>02</b> 工作原理</div><h2>八个环节，从看见到递出</h2>
+<p>机器人有两条手臂，每只手是一个平行夹爪，手腕和胸前都有相机。一只手托住魔方，另一只手只拧最外面一层，拧完再换手。</p></div>
+<div class="pipe">
+<article><span>01</span><h3>找到魔方</h3><p>胸前两路相机在桌面上找魔方，算出位置和朝向。手腕相机再凑近量一次。</p></article>
+<article><span>02</span><h3>抓起来</h3><p>按每只手指尖实际碰到桌面的高度下手，夹正后抬到胸前。没夹住会再试。</p></article>
+<article><span>03</span><h3>读六面颜色</h3><p>一只手拿着转，另一只手的相机看。被手指挡住的格子，换手后再看。</p></article>
+<article><span>04</span><h3>算出解法</h3><p>先确认读到的是真实存在的魔方状态，再求多组解法，挑换手少、好拧的一组。只要几秒。</p></article>
+<article><span>05</span><h3>对准再拧</h3><p>每次伸手前，用手腕相机对准魔方。拧的时候一直量力，超过 15 N 或 3 N·m 就停下松一点再来。</p></article>
+<article><span>06</span><h3>每步都核对</h3><p>拧完马上看那一层，和“转到位、没转、转错”几种情况比，最像的那种要是“转到位”才往下走。</p></article>
+<article><span>07</span><h3>接稳再松手</h3><p>换手时两只手先一起夹住。检查开度、两侧受力和别劲都合格，原来那只手才慢慢松开。</p></article>
+<article><span>08</span><h3>递给人</h3><p>拧完不再复查六面，直接往前递。有人拉才松手，60 秒没人接就继续夹着。</p></article>
+</div>
+<div class="notice"><b>停下时不主动松手。</b>　动作由独立的保护程序以每秒 50 次的节拍把关。解题程序出错或断线时，手臂停在原地，不发松爪指令；真机上也不许自动把魔方松在桌上。</div>
+</section>
+<section id="six" data-name="6 号机 19 步" class="wrap part">
+<div class="chapter"><div class="over"><b>03</b> 6 号机　/　19 步解法</div><h2>跟着这 19 步，看它怎么复原</h2>
+<p>展开图用的是这个魔方的真实颜色。初始状态是机器人自己读出来的，后面每一步按执行顺序推算，最后正好六面同色。</p></div>
+<div class="plot" style="margin-bottom:18px"><div class="smallhead">这 28 分钟花在哪里 <span>总计 1,698 秒</span></div>
+<div class="timeline" id="timeline6" aria-hidden="true"></div><div class="ticks"><span>00:00</span><span>28:18</span></div><div class="segments" id="segments6"></div>
+<p class="caption">读色读了三轮才读清，用掉 6 分钟。原因和改法见<a href="#colour">读色难题 ↘</a></p></div>
+<div class="plot" id="bench6">
+<div class="smallhead"><h3 id="title6" aria-live="polite"></h3><span class="tag" id="stamp6"></span></div>
+<div class="move-grid"><div><div id="net6" role="img"></div>
+<div class="controls"><button id="play6" class="small">播放</button><button id="prev6" aria-label="上一步">←</button><input type="range" id="move6" step="1" min="0" max="19" value="0" aria-label="选择 6 号机解法步骤"><button id="next6" aria-label="下一步">→</button><output id="progress6" for="move6"></output></div></div>
+<div class="inspect"><div id="detail6"></div><figure><img id="ref6" alt="" width="960" height="600" style="border-radius:7px"><figcaption class="caption" id="refNote6"></figcaption></figure></div></div>
+<div id="sequence6" role="group" aria-label="按步序选择 6 号机的转动"></div>
+<p class="caption">U 上　R 右　F 前　D 下　L 左　B 后。单个字母是顺时针 90°，加 ′ 是逆时针 90°，加 2 是 180°。半圈分成两次 90° 来拧，中间退开重新对准。</p></div>
+<div class="gallery" id="gallery6"></div>
+<div class="notice"><b>怎么知道真的复原了？</b>　三条证据对得上：读到的初始状态，和另外三轮录包各自读出的是同一个魔方；每一步拧完都看过那一层，29 次比对里 28 次清楚；拧完后的照片里，四个面看得见的格子全部同色。黄、绿两面没有直接拍到。</div>
+<p class="hint">单步时间取自每步核对完成的记录。逐步受力只保留了开头两步和最后一步的完整数据，都在 5 N 左右；全程最大值取自本轮结果汇总。</p>
+</section>
+<section id="colour" data-name="读色难题" class="wrap part">
+<div class="chapter"><div class="over"><b>04</b> 读色难题</div><h2>最难的不是拧，是看清颜色</h2>
+<p>6 号机的桌面是一块大屏，当时整片显示亮红色。红光打在魔方上，白的变粉、蓝的发紫，红和橙几乎分不开，前面三轮真机都卡在这里。</p></div>
+<div class="two">
+<article class="plot"><div class="smallhead"><h3>同一轮里，相机看到的颜色</h3><span>红 绿 蓝，0–255</span></div>
+<div class="table swatches"><table><thead><tr><th>真实颜色</th><th>没被屏幕照到</th><th>被红屏照到</th></tr></thead><tbody id="swRows"></tbody></table></div>
+<p class="caption">左手腕相机实测。红和橙的绿色分量都掉到 0，只剩明暗不同。红色格当时不在被照到的那一面。</p></article>
+<article class="plot"><div class="smallhead"><h3>每轮认错几格</h3><span>共 54 格</span></div>
+<div class="bad" id="badRows"></div>
+<div class="legend"><span><i style="background:#d08236"></i>改之前</span><span><i style="background:#0b8473"></i>改之后</span></div>
+<p class="caption">用四轮录包离线重读，同一个魔方。改之前四轮都读不出来，改之后四轮都读对。剩下认错的 3 格，有 2 格是红橙几乎五五开，靠魔方规则定下来。</p></article>
+</div>
+<div class="facts">
+<article><h3>用这台相机的颜色来认</h3><p>原来的六种标准色是在 28 号机上标的。现在用 6 号机自己的照片重新标定，只给 6 号机用。只拿其中两轮标定，去读第三轮，也能读对。</p></article>
+<article><h3>宁可读不出，不能读错</h3><p>一格五五开，就当没看清，交给魔方规则去定，但第二像的答案必须差得足够远。随机抽七成以上的照片、一半再加噪声，反复读 1,287 次，没有一次读错。</p></article>
+</div>
+<div class="notice"><b>现场最省事的办法：</b>　把桌面大屏换成深色画面。没有红光干扰，颜色会好认得多。</div>
+</section>
+<section id="journey" data-name="调试历程" class="wrap part">
+<div class="chapter"><div class="over"><b>05</b> 调试历程</div><h2>从抓不稳，到一次拧完</h2>
+<p>5 号机先解决抓取和换手，6 号机再解决读色和接着做。失败的记录也都留在这里。</p></div>
+<div class="table runs" tabindex="0"><table><thead><tr><th>机器</th><th>第几次</th><th>做到哪一步</th><th class="num">掉落</th><th>为什么停</th></tr></thead><tbody id="runRows"></tbody></table></div>
+<p class="caption">不含单独的只看测试。掉落为程序检测到的次数。</p>
+<div class="fixes extended">
+<article><h3>夹得太浅，会慢慢滑掉</h3><p>原来只伸进去 10–12.5 毫米，指垫压在魔方圆角上。<b>改成 16 毫米</b>，两只手错开半格，避免指尖相碰。</p></article>
+<article><h3>换手时两只手互相别着</h3><p>腕部测力的方向认错了，越调越偏。用两只手受力相反这一点把方向定准，<b>按量到的力把手挪正</b>，合格才松另一只手。</p></article>
+<article><h3>停下来时把魔方松掉了</h3><p>程序结束后夹紧指令断了，魔方掉到桌上。<b>收尾时继续发夹紧指令</b>，直到保护程序接手。</p></article>
+<article><h3>抓取高度差了一厘米多</h3><p>相机估的桌面比指尖实际碰到的高 10–16 毫米，抓得偏浅。<b>改用每只手实测的指尖高度</b>。目前只有 5 号机量过。</p></article>
+<article><h3>手里有魔方时没法接着做</h3><p>空着的手原地转腕，离另一只手的相机只剩 21 毫米，被安全检查拦下。<b>先后撤 12 厘米再转</b>，最近距离变成 93 毫米。</p></article>
+<article><h3>明明夹着，却说不清</h3><p>6 号机左爪读数比别的手大 0.7 毫米，刚好压在判断线上。<b>只对这台放宽范围</b>，受力和相机两道确认不变。</p></article>
+</div>
+</section>
+<section id="task" data-name="5 号机计时" class="wrap part extended">
+<div class="chapter"><div class="over"><b>06</b> 5 号机　/　任务与计时</div>
 <h2>求解只花了几秒，时间花在哪里？</h2>
-<p>求解器耗时 2.1 秒。手腕相机要绕开夹爪看清色块。每换一个转动面，两只手还要重新分工，给转动的那一层留出空间。从开始执行解法到最后一步，用了 20 分 16.8 秒。</p></div>
+<p>这是更早的一轮，也是第一次把一整套解法拧完：22 步，没有掉落，但最后没能确认实物是否复原。求解器耗时 2.1 秒。手腕相机要绕开夹爪看清色块。每换一个转动面，两只手还要重新分工，给转动的那一层留出空间。从开始执行解法到最后一步，用了 20 分 16.8 秒。</p></div>
 <div class="plot">
 <div class="smallhead">实机流程 <span>总计 1,764 秒</span></div>
 <div class="timeline" id="timeline" aria-hidden="true"></div><div class="ticks"><span>00:00</span><span>29:24</span></div>
@@ -211,8 +292,8 @@ h2{font-size:20pt}
 </div>
 <p class="hint">准备与抓取按首次抓起计时，读色截至第一次成功分类。规划包含求解和动作选择。执行计入换手、重夹和逐次核对。末轮复核从最后一次拧转完成算到结果写入。</p>
 </section>
-<section id="photos" data-name="相机实拍" class="wrap part">
-<div class="chapter"><div class="over"><b>03</b> 相机实拍</div>
+<section id="photos" data-name="5 号机实拍" class="wrap part">
+<div class="chapter"><div class="over"><b>07</b> 5 号机　/　相机实拍</div>
 <h2>从桌面到两只手之间</h2>
 <p id="photoLead">这些图片由机器人在定位和对准时拍下，拍摄间隔不固定。拖动滑块可以按顺序查看。</p></div>
 <div class="video-layout"><div>
@@ -224,8 +305,8 @@ h2{font-size:20pt}
 <div class="note"><strong>如何看换手</strong><p>先看夹爪遮住了哪几层，再看哪个面可以独立转动。相机固定在手腕上，魔方在画面中的朝向也会随手腕改变。</p></div></aside></div>
 <div class="hint">手腕相机拍到的是它对面的夹持区域。画面切换到左腕或右腕，不代表这只手正在拧转。相机时间与动作完成时间分别标注。</div>
 </section>
-<section id="moves" data-name="22 步解法" class="wrap part">
-<div class="chapter"><div class="over"><b>04</b> 22 步解法</div>
+<section id="moves" data-name="5 号机 22 步" class="wrap part extended">
+<div class="chapter"><div class="over"><b>08</b> 5 号机　/　22 步解法</div>
 <h2>跟着每一次转动，看六面如何变化</h2>
 <p>点选任一步，展开图会显示完成这一步后的推算状态。蓝框标出转动面。图中用六种示意色区分面，中心字母固定，方便对照。</p></div>
 <div class="plot" id="workbench">
@@ -242,8 +323,8 @@ h2{font-size:20pt}
 <p class="hint">4 个半圈分两次拧，合计转动 26 段。另有 26 次颜色比对，其中 24 次清楚，2 次未判定。两类记录独立计数，比对按下一步开始转动前的时间窗口归入本步。力与力矩取各步的分段峰值。</p>
 <details class="extended" id="ledger"><summary>展开 22 步的时间、转动手与受力记录</summary><div class="table" tabindex="0"><table><thead><tr><th>步序</th><th>转动</th><th>完成时刻</th><th>转动手</th><th>力 · N</th><th>力矩 · N·m</th><th>转动段数</th><th>清楚 / 比对</th></tr></thead><tbody id="moveRows"></tbody></table></div></details>
 </section>
-<section id="holding" data-name="换手与复核" class="wrap part extended">
-<div class="chapter"><div class="over"><b>05</b> 换手与复核</div><h2>接稳了，另一只手才松开</h2>
+<section id="holding" data-name="5 号机换手" class="wrap part extended">
+<div class="chapter"><div class="over"><b>09</b> 5 号机　/　换手与复核</div><h2>接稳了，另一只手才松开</h2>
 <p>夹住两层的手负责托住魔方，另一只手只转动外层。换手时，两只手会短暂地一起夹持。控制器检查开度、指垫受力和手腕负载，再让原来的手逐渐松开。</p></div>
 <div class="two">
 <article class="plot"><div class="smallhead"><h3>第 12 步前的三次调整</h3><span>右手横向位移</span></div>
@@ -256,46 +337,64 @@ h2{font-size:20pt}
 <p class="hint">交接调整取自 handover_regrab 记录，正负号表示手爪局部坐标的两个方向。复核取自最后三条 classified 记录，整轮结果为 cannot_read_cube。</p>
 </section>
 <section id="speed" data-name="三档速度" class="wrap part">
-<div class="chapter"><div class="over"><b>06</b> 三档速度　/　离线仿真</div><h2>同一场景，高速档少用 4 分 25 秒</h2>
+<div class="chapter"><div class="over"><b>10</b> 三档速度　/　离线仿真</div><h2>同一场景，高速档少用 4 分 25 秒</h2>
 <p>三档主要改变手臂移动和拧转速度。靠近桌面、贴近魔方时仍然慢行，力上限和防滑检查保持一致。</p></div>
 <div class="plot">
 <div class="smallhead">仿真用时 <span>以低速为基准</span></div>
-<div id="speeds"></div><div class="caption">选一个档位查看对比。数据来自同一场景的三次仿真，各档仅一条记录，不能预测 5 号机的实机用时。</div>
+<div id="speeds"></div><div class="caption">选一个档位查看对比。数据来自同一场景的三次仿真，各档仅一条记录，不能预测真机用时。真机上完整拧完的两轮都是低速，6 号机平均每步 65 秒。</div>
 <div class="notice" id="speedNote" aria-live="polite"></div></div>
-<div class="hint">节省比例以低速档的 825 秒为分母。速度版与页首实机记录的程序版本和初始条件不同，不能把两组时间直接相减。</div>
+<div class="hint">节省比例以低速档的 825 秒为分母。速度版与真机记录的程序版本和初始条件不同，不能把两组时间直接相减。</div>
 </section>
-<section id="limits" data-name="验证范围" class="wrap part extended">
-<div class="chapter"><div class="over"><b>07</b> 验证范围</div><h2>11 个仿真场景，7 个通过</h2><p>用 5 号机配置测试新版本，每个场景跑一次，固定随机种子为 0。验收要求 11 项全部通过。两项只检查定位或探边，另外九项包含完整解法。</p></div>
-<div class="plot validation">
-<div class="smallhead"><h3>分场景结果</h3><span class="tag warn">仿真验收未通过</span></div>
-<div id="simrows"></div>
-<p class="bodycopy" id="simreason"></p>
-<p class="caption">故障注入只在仿真中进行。场景通过比例不能推算出实机成功率。</p>
+<section id="limits" data-name="验证范围" class="wrap part">
+<div class="chapter"><div class="over"><b>11</b> 验证范围</div><h2>哪些确认了，哪些还没有</h2><p>上真机之前，先在仿真里把各种摆放和故障跑一遍：放得偏、中途掉落、颜色看错、握着的手打滑、离身体太近。</p></div>
+<div class="plot validation"><div class="smallhead"><h3>11 个仿真场景 × 4 台机器的配置</h3><span>每格跑一次</span></div>
+<div class="table matrix" tabindex="0"><table><thead><tr><th>场景</th><th>5 号机</th><th>28 号机</th><th>29 号机</th><th>6 号机</th></tr></thead><tbody id="matrixRows"></tbody></table></div>
+<p class="bodycopy">29 号和 6 号机没有标定过空爪读数。夹爪半合着起步时，程序分不清手里有没有东西，就拒绝启动。把两只爪先张开，同一场景能复原。</p>
+<p class="caption">早先的版本在 5 号机配置下只过 7 项，修好后同样的条件重跑，11 项全过。结果来自 12 月 29 日下午的版本，晚上的修改没有重跑这张表。</p></div>
+<div class="two extended">
+<article class="plot"><div class="smallhead"><h3>6 号机整轮排练</h3><span class="tag pass">3 轮都复原</span></div><p class="bodycopy" style="margin-top:12px">按机器人当时的真实姿势起步，套用真机的规则，每轮拧 18–20 步，没有掉落，也没有碰撞。另有一轮故意加大相机误差，程序认为没看清魔方在哪只手里，没有动就停下了。</p></article>
+<article class="plot"><div class="smallhead"><h3>自动化测试</h3><span>1,135 条</span></div><p class="bodycopy" style="margin-top:12px">分批运行，1,127 条通过，5 条跳过或预期失败，3 条没通过。没通过的 3 条都和 28 号机旧姿势下的精度判断有关，其中一条对准后差 3.4 毫米，要求 3 毫米以内。</p></article>
 </div>
-<div class="two">
-<div class="limits"><h3>本轮可确认</h3>
-<article><b>从桌面抓起，连续完成动作</b><p>右手一次抓起，随后全程悬空操作。日志中没有掉落检测，也没有重新从桌面抓取的记录。</p></article>
-<article><b>解法能还原读到的状态</b><p>从程序读出的起始状态出发，顺次应用 22 个转动，展开图最终每面同色。转动过程记录到的最大力为 11.4 N，最大力矩为 1.63 N·m。</p></article></div>
-<div class="limits"><h3>还需独立验证</h3>
-<article><b>实物的六面和各层位置</b><p>缺少能独立确认终态的完整六面照片。仅凭一次动作记录，也无法排除局部打滑、转角不足或颜色误判。</p></article>
-<article><b>重复成功率和新版本表现</b><p>这一轮无法估计首次成功率、连续运行能力或跨机成功率。中速、高速和递出功能的实机验收还要单独记录。</p></article></div>
+<div class="two" style="margin-top:20px">
+<div class="limits"><h3>已经确认</h3>
+<article><b>能在真机上完整复原</b><p>6 号机从打乱状态拧到复原，19 步，没有掉落。</p></article>
+<article><b>手里拿着魔方也能接着做</b><p>左手、右手拿着重新开始都试过，都能继续。</p></article>
+<article><b>没人接就一直夹着</b><p>递出后等了 60 秒，没有松手，任务正常结束。</p></article></div>
+<div class="limits"><h3>还没验证</h3>
+<article><b>有人来拉时松手</b><p>程序设定拉力约 6 N 就松开，真机上还没有人接过。</p></article>
+<article><b>中速、高速，以及 28、29 号机</b><p>高速在真机上只做过抓取和换手，还没有拧过；中速没有上过真机。28、29 号机还没有在真机上动过臂。</p></article>
+<article><b>拧到一半被叫停</b><p>正常结束时会一直夹着，这点已经确认。两只手正在拧的时候点「原地停下」，能不能一直夹紧，还没有在真机上试过。</p></article>
+<article><b>成功率</b><p>确认复原的只有一次。连续跑多次、换魔方、换灯光的表现，都还要另外测。</p></article></div>
 </div></section>
-<section id="deploy" data-name="跨机部署" class="wrap part">
-<div class="chapter"><div class="over"><b>08</b> 跨机部署</div><h2>在 talk2dag 里选择「解魔方」</h2>
-<p>四台均已安装 <code>cap_rubik_solve</code>。新版默认低速，按配置拧完直接递出。近身换手的仿真出现指尖相碰，当前建议仅运行 <code>look</code>，暂停动臂测试。</p></div>
-<div class="table" tabindex="0"><table><thead><tr><th>机器</th><th>技能版本</th><th>部署状态</th><th>核对事项</th></tr></thead><tbody id="fleet"></tbody></table></div>
-<p class="caption">部署记录截至 2026 年 12 月 29 日（太平洋时间）。已逐台核对节点、三档速度和七个阶段的参数校验。</p>
-<p class="bodycopy"><strong>同图回放</strong>　把同一张桌面图送到四台机器，识别模型都圈出了同一个魔方，分数均为 0.949。再给一张腕部近景，四台都给出 19 个候选，其中有单个色块。后续还要用几何约束筛选，并在各自工位验证定位和抓取。</p>
+<section id="deploy" data-name="部署与使用" class="wrap part">
+<div class="chapter"><div class="over"><b>12</b> 部署与使用</div><h2>在 talk2dag 里选「解魔方」</h2>
+<p>四台机器都装了这个技能，默认低速，拧完直接递出。</p></div>
+<div class="table" tabindex="0"><table><thead><tr><th>机器</th><th>技能版本</th><th>状态</th><th>说明</th></tr></thead><tbody id="fleet"></tbody></table></div>
+<p class="caption">截至 2026 年 12 月 29 日晚（太平洋时间）。</p>
+<h3 class="sub">怎么跑一次</h3>
 <div class="deploygrid">
-<article><span>01 / 参数</span><h3>逐台量取参数</h3><p>按实物填写魔方边长，核对本机桌高、腕相机偏差和夹爪反馈。5 号机的补偿数值只适用于原工位。</p></article>
-<article><span>02 / 验证</span><h3>先只看，再分段</h3><p>先用 <code>look</code> 只读检查。待碰撞风险排除、仿真通过并完成本机标定后，再分阶段验证抓取、换手和读色。</p></article>
-<article><span>03 / 停止</span><h3>停止时保留夹持</h3><p>使用「原地停下」，手中有物时不复位。断联或无法确认停稳时，现场按实体急停，人员远离机械臂。</p></article>
+<article><span>01 / 摆放</span><h3>放好魔方，张开双爪</h3><p>各层对齐，放在桌面空旷处。桌面是大屏的，换成深色画面。确认手臂活动范围内没有人。</p></article>
+<article><span>02 / 填参数</span><h3>量边长，填桌高</h3><p>魔方边长按实物填，默认 55 毫米，常用的这个是 56。6 号和 29 号机还要填实测桌高，6 号机是 0.75 米。</p></article>
+<article><span>03 / 先只看</span><h3>新机器一步步来</h3><p>依次跑 <code>look</code>、<code>feel</code>、<code>probe</code>、<code>read</code>，都正常再跑 <code>full</code>。只有 <code>look</code> 不动手臂。</p></article>
+<article><span>04 / 等它拧</span><h3>大约半小时</h3><p>低速一轮 20–30 分钟，上限 45 分钟。中途不要伸手，也不要改屏幕画面或关灯。</p></article>
+<article><span>05 / 接魔方</span><h3>提示可以接了再拉</h3><p>等页面出现接取提示，60 秒内轻轻一拉，它会松开并退后。任务结束后再拉不会松，要先托住再手动松爪。</p></article>
+<article><span>06 / 停止</span><h3>点「原地停下」</h3><p>手臂停住，程序不会主动张爪。取魔方时先托住，手里有东西时不要复位。断线或看不出是否停稳，就按实体急停。</p></article>
 </div>
-<div class="hint">新版省去末轮六面复核。验收时另记转动是否完成、六面是否同色、层是否对齐、物品是否交到人手中。不要将页面状态直接计为实物复原。</div>
 <div class="downloads" id="downloads"></div>
-</section></main>
-<footer><div class="wrap"><span>RUA　/　CAP 解魔方　·　5 号机实机记录</span><a href="#photos">实拍演示 ↑</a><a href="https://guiliangz.github.io/cap-cloth-wrap-report/#demo-cloth" rel="noreferrer">双臂叠布报告 ↗</a><a href="https://guiliangz.github.io/cap-cell-insert-report/" rel="noreferrer">插电芯报告 ↗</a><a href="#demo-rubik">返回顶部 ↑</a></div></footer>
+</section>
+<section id="faq" data-name="常见问题" class="wrap part">
+<div class="chapter"><div class="over"><b>13</b> 常见问题</div><h2>你可能想问</h2></div>
+<div class="faq">
+<details open><summary>为什么一步要一分钟？</summary><p>真正转动只有几秒。时间主要花在换手、换个位置重新夹，还有每次伸手前的对准和拧完的核对。低速是为了先求稳，仿真里高速能省三成左右的时间。</p></details>
+<details><summary>拧到一半掉了怎么办？</summary><p>程序会发现手里空了，回到桌面重新找、重新抓、重新读色，最多捡 3 次。仿真里专门测过这个场景。真机上早期掉过，后来的两轮长时间记录都没有掉落。</p></details>
+<details><summary>魔方还在手里，能接着跑吗？</summary><p>能。它会先用测力和相机确认魔方在哪只手里，再继续读色。两只手都夹着、或者说不清的时候，它会停下来请人看。</p></details>
+<details><summary>为什么不再做最后的六面检查？</summary><p>每一步拧完都已经看过。末尾再看六面要多花好几分钟，还可能因为反光认不清而误报失败。5 号机那一轮就是这样。</p></details>
+<details><summary>换一个魔方行不行？</summary><p>边长 45–65 毫米可以填。颜色差别大时可能读不出来，它会停下，需要用新魔方的照片重新标一次颜色。目前真机只试过 56 毫米这一种。</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><span>RUA　/　CAP 解魔方　·　6 号机与 5 号机实机记录</span><a href="#six">19 步解法 ↑</a><a href="https://guiliangz.github.io/cap-cloth-wrap-report/#demo-cloth" rel="noreferrer">双臂叠布报告 ↗</a><a href="https://guiliangz.github.io/cap-cell-insert-report/" rel="noreferrer">插电芯报告 ↗</a><a href="#demo-rubik">返回顶部 ↑</a></div></footer>
 <dialog id="lightbox" aria-label="放大查看实拍"><div class="smallhead"><b id="largeTime"></b><button id="close" class="small">关闭 ×</button></div><img id="largePhoto" alt=""></dialog>
+<dialog id="lightbox6" aria-label="放大查看照片"><div class="smallhead"><b id="largeText6"></b><button id="close6" class="small">关闭 ×</button></div><img id="large6" alt=""></dialog>
 <noscript>启用 JavaScript 可浏览相机关键帧、展开图及数据表。</noscript>
 <script src="data.js"></script>
 <script>
@@ -378,7 +477,7 @@ function select(buttons,i){
 let ticker=null;
 function pause(){
   clearInterval(ticker);ticker=null;
-  $('playMoves').textContent='播放';$('playFrames').textContent='连播';
+  $('playMoves').textContent='播放';$('play6').textContent='播放';$('playFrames').textContent='连播';
 }
 function play(target,input,show,delay){
   const toggle=$(target), running=toggle.textContent==='暂停';
@@ -408,11 +507,6 @@ function image(el,frame){
 const photoChapters=[
   ['桌面','胸前定位',0],['近看','右腕近看',27],['读色','抓起后读色',68],['换手','首次换手后',152],['拧转','拧转期间',1150]
 ].map(([short,name,t])=>({short,name,index:frames.reduce((best,f,i)=>Math.abs(f.t-t)<Math.abs(frames[best].t-t)?i:best,0)}));
-function showHero(j){
-  const frame=frames[photoChapters[j].index];
-  image($('heroImage'),frame);$('heroLabel').textContent='实拍 · '+frame.label;
-  $('photoTime').textContent=clock(frame.t);select($('heroTabs'),j);
-}
 function showPhoto(i){
   $('frame').value=i;
   const frame=frames[i];
@@ -433,16 +527,16 @@ $('frame').max=frames.length-1;
 $('frame').oninput=e=>{pause();showPhoto(+e.target.value)};
 $('playFrames').onclick=()=>play('playFrames',$('frame'),showPhoto,900);
 photoChapters.forEach(({name,short,index},j)=>{
-  const tab=make('button',short),item=make('button');
+  const item=make('button');
   const thumb=make('video'),label=make('span');
   thumb.muted=true;thumb.playsInline=true;image(thumb,frames[index]);
   label.append(make('strong',name),clock(frames[index].t));
   item.append(thumb,label);
-  tab.onclick=()=>showHero(j);item.onclick=()=>{pause();showPhoto(index)};
-  $('heroTabs').append(tab);$('library').append(item);
+  item.onclick=()=>{pause();showPhoto(index)};
+  $('library').append(item);
 });
 $('photoLead').textContent='本页选取 '+frames.length+' 张实拍帧，覆盖起点到 '+clock(frames[frames.length-1].t)+'。相机在定位和对准时拍照，记录中没有连续录像。';
-showHero(2);showPhoto(0);
+showPhoto(0);
 
 const faceNames={U:'上',R:'右',F:'前',D:'下',L:'左',B:'后'};
 const palette={U:'#fff',R:'#e04547',F:'#149976',D:'#ffd04b',L:'#ff913f',B:'#3c70df'};
@@ -531,15 +625,14 @@ speeds.forEach(([label,t],i)=>{
 });
 changeSpeed(2);
 R.regression.cases.forEach(item=>{
-  const cell=make('div',null,item.ok?'caseok':'casefailed');
-  cell.append(make('b',item.ok?'通过':'未过'),make('span',item.name));
-  $('simrows').append(cell);
+  const tr=make('tr'),name=make('th',item.name);name.scope='row';tr.append(name);
+  item.ok.forEach(ok=>{const td=make('td');td.append(make('span',ok?'通过':'拒绝启动','tag '+(ok?'pass':'warn')));tr.append(td)});
+  $('matrixRows').append(tr);
 });
-$('simreason').textContent=R.regression.note;
 R.fleet.forEach(row=>{
   const tr=make('tr');
   const name=make('th',row.id);name.scope='row';tr.append(name);
-  const status=make('td');status.append(make('span',row.status,'tag'));
+  const status=make('td');status.append(make('span',row.status,'tag '+(row.status==='最新版'?'pass':'warn')));
   tr.append(make('td',row.version||'—'),status,make('td',row.note));$('fleet').append(tr);
 });
 function download(label,filename,payload,mime){
@@ -552,11 +645,80 @@ function csv(label,name,rows){
   const output='\ufeff'+rows.map(row=>row.map(escape).join(',')).join('\r\n')+'\r\n';
   download(label,name,output,'text/csv');
 }
-csv('22 步明细','rubik-steps.csv',[['步序','转动','完成时间_s','转动手','最大力_N','最大力矩_Nm','分段数','比对数','清楚数','推算状态_URFDLB'],
+csv('6 号机 19 步','rubik-sim6-steps.csv',[['步序','转动','完成时间_s','推算状态_URFDLB'],...R.six.steps.map(s=>[s.i,s.move,s.t,s.state])]);
+csv('5 号机 22 步','rubik-steps.csv',[['步序','转动','完成时间_s','转动手','最大力_N','最大力矩_Nm','分段数','比对数','清楚数','推算状态_URFDLB'],
   ...steps.map(s=>[s.i,s.move,s.t,s.arm,s.force,s.torque,s.parts,s.checks,s.clear,s.state])]);
 csv('三档仿真','rubik-speeds.csv',[['档位','同场景仿真用时_s'],...speeds]);
 csv('跨机部署','rubik-fleet.csv',[['机器','版本','部署状态','核对事项'],...R.fleet.map(r=>[r.id,r.version,r.status,r.note])]);
-download('报告数据','rubik-report.json',JSON.stringify({initial:R.initial,steps,frames:frames.map(({t,label})=>({t,label})),fleet:R.fleet,regression:R.regression,speeds,verified_solved:false,result:'cannot_read_cube'},null,2),'application/json');
+download('报告数据','rubik-report.json',JSON.stringify({initial:R.initial,steps,frames:frames.map(({t,label})=>({t,label})),fleet:R.fleet,regression:R.regression,speeds,sim5_result:'cannot_read_cube',sim6:{initial:R.six.initial,colour:R.six.colour,steps:R.six.steps,result:'done',drops:0,final_check:'skipped',faces_seen_after:['blue','white','orange','red']}},null,2),'application/json');
+
+// ---------- 6 号机 ----------
+const S6=R.six, tint={U:'#ffffff',R:'#2f6fdc',F:'#d92f37',D:'#ffd23d',L:'#1fa35c',B:'#ff8a2b'};
+const tintName={U:'白',R:'蓝',F:'红',D:'黄',L:'绿',B:'橙'};
+const shots6=[
+  {src:'done-white-blue.jpg',tab:'白 · 蓝',label:'拧完后 · 左腕相机',note:'蓝面九格、白面能看到的格子都同色',t:1620},
+  {src:'done-blue-orange.jpg',tab:'蓝 · 橙',label:'拧完后 · 右腕相机',note:'从另一只手看过去，蓝面和橙面',t:1620},
+  {src:'done-red-blue.jpg',tab:'红面',label:'拧完后 · 胸前相机',note:'左手托着，红面朝向身体这一侧',t:1620},
+  {src:'six-18.jpg',tab:'拧之前',label:'读色时 · 左腕相机',note:'打乱的状态，朝下的面被屏幕照得发粉',t:S6.frames.find(f=>f.k===18).t}
+];
+function hero6(j){
+  const p=shots6[j];$('hero6').src='photo-'+p.src;$('hero6').alt=p.note;$('hero6Label').textContent=p.label;
+  $('photoTime').textContent=j<3?'拧完后':clock(p.t);select($('hero6Tabs'),j);
+}
+shots6.forEach((p,j)=>{const b=make('button',p.tab);b.onclick=()=>hero6(j);$('hero6Tabs').append(b)});
+$('hero6Tabs').style.gridTemplateColumns='repeat(4,1fr)';hero6(0);
+[['读色（三轮）',367.2],['求解',3.3],['拧 19 步',1243.6],['递出并等待',83.9]].forEach(([n,t])=>{
+  const a=make('div');a.style.flexGrow=t;$('timeline6').append(a);
+  const b=make('div');b.append(make('span',n),make('b',clock(t)));$('segments6').append(b);
+});
+const cells6=faces.map(face=>{
+  const g=make('div',null,'face');g.style.gridArea=axis[face][1]+' / '+axis[face][0];
+  for(let i=0;i<9;i++)g.append(make('span',i===4?face:''));
+  $('net6').append(g);return g;
+});
+function show6(i){
+  const s=S6.steps[i-1],state=s?s.state:S6.initial,prev=i>1?S6.steps[i-2].t:s?370.5:0,t=s?s.t:367.2;
+  $('move6').value=i;$('progress6').textContent=two(i)+' / 19';$('prev6').disabled=i===0;$('next6').disabled=i===19;
+  cells6.forEach((g,f)=>{
+    g.classList.toggle('turning',!!s&&faces[f]===s.move[0]);
+    Array.from(g.children).forEach((c,j)=>{const k=S6.colour[state[9*f+j]];c.style.backgroundColor=tint[k];c.style.color='UDB'.includes(k)?'#17253c':'#fff'});
+  });
+  $('net6').setAttribute('aria-label','六面颜色。'+faces.map((f,n)=>faceNames[f]+'面 '+Array.from(state.slice(9*n,9*n+9)).map(x=>tintName[S6.colour[x]]).join('')).join('，'));
+  $('title6').textContent=s?'第 '+i+' 步　'+moveName(s.move)+' · '+fullMove(s.move):'初始状态 · 机器人读出来的';
+  $('stamp6').textContent='实机 '+clock(t);
+  const same=faces.filter((f,n)=>new Set(state.slice(9*n,9*n+9)).size===1).length, d=$('detail6');d.replaceChildren();
+  d.append(make('span',i===19?'六面同色':s?'已执行':'读色完成','tag '+(i===19?'pass':'')),kv('已经同色的面',same+' / 6'),s?kv('这一步用时',(t-prev).toFixed(0)+' 秒'):kv('读了几轮','3 轮'),kv('还剩',(19-i)+' 步'));
+  const f=i===19?null:S6.frames.filter(f=>f.t<=t+1).pop(), near=f&&f.t>prev;
+  const pic=i===19?'done-white-blue.jpg':near?'six-'+two(f.k)+'.jpg':null;
+  $('ref6').hidden=!pic;if(pic){$('ref6').src='photo-'+pic;$('ref6').alt='6 号机实拍'}
+  $('refNote6').textContent=i===19?'拧完后，左腕相机实拍。':near?f.cam+' · '+clock(f.t)+(s?'，这一步进行中':'，读色时'):'这一步的照片还留在机器人上，暂时没有取回。';
+  select($('sequence6'),i);
+}
+for(let i=0;i<=19;i++){
+  const s=S6.steps[i-1],b=make('button');b.append(make('small',two(i)),make('b',s?moveName(s.move):'初态'));
+  b.setAttribute('aria-label',s?'第 '+i+' 步，'+fullMove(s.move):'查看初态');b.onclick=()=>{pause();show6(i)};$('sequence6').append(b);
+}
+$('move6').oninput=e=>{pause();show6(+e.target.value)};$('prev6').onclick=()=>{pause();show6(+$('move6').value-1)};$('next6').onclick=()=>{pause();show6(+$('move6').value+1)};
+$('play6').onclick=()=>play('play6',$('move6'),show6,1300);show6(0);
+const fr=k=>S6.frames.find(f=>f.k===k);
+[['six-18.jpg','打乱的魔方',clock(fr(18).t)+'，左腕相机'],['six-24.jpg','换个角度看侧面',clock(fr(24).t)+'，左腕相机'],['six-48.jpg','第 1 步，伸手对准',clock(fr(48).t)+'，右腕相机'],['six-57.jpg','第 2 步，拧转中的绿面',clock(fr(57).t)+'，右腕相机'],['six-60.jpg','第 2 步拧完，核对',clock(fr(60).t)+'，右腕相机'],
+ ['done-white-blue.jpg','拧完：蓝面和白面','左腕相机'],['done-blue-orange.jpg','拧完：蓝面和橙面','右腕相机'],['done-red-blue.jpg','拧完：红面','胸前相机']].forEach(([src,name,note])=>{
+  const b=make('button'),im=make('img'),t=make('span');im.src='photo-'+src;im.alt=name;im.loading='lazy';im.width=960;im.height=600;t.append(make('b',name),note);b.append(im,t);
+  b.onclick=()=>{$('large6').src=im.src;$('large6').alt=name;$('largeText6').textContent=name+' · '+note;$('lightbox6').showModal()};$('gallery6').append(b);
+});
+$('close6').onclick=()=>$('lightbox6').close();$('lightbox6').onclick=e=>{if(e.target===$('lightbox6'))$('lightbox6').close()};
+[['白',[78,73,74],[190,47,109]],['黄',[84,73,4],[190,70,7]],['绿',[20,65,4],[126,70,42]],['蓝',[5,20,57],[121,34,102]],['橙',[107,0,1],[193,0,5]],['红',[65,0,1],null]].forEach(([n,a,b])=>{
+  const tr=make('tr'),th=make('th',n);th.scope='row';tr.append(th);
+  [a,b].forEach(v=>{const td=make('td');if(v){const w=make('span',null,'sw');w.style.background='rgb('+v+')';td.append(w,make('code',v.join(' ')))}else td.textContent='—';tr.append(td)});$('swRows').append(tr);
+});
+[['14:51',4,0],['14:59',8,0],['17:53',7,0],['18:06',9,3]].forEach(([n,a,b])=>{
+  const row=make('div'),box=make('div');box.style.display='block';row.append(make('b',n),box);
+  [[a,'#d08236'],[b,'#0b8473']].forEach(([v,c])=>{const p=make('p'),i=make('i');i.style.background=c;i.style.width=v/9*100+'%';p.append(i,make('span',v+' 格'));box.append(p)});$('badRows').append(row);
+});
+[['5 号机','1','找到魔方，准备抓','0','想把魔方推开再抓，但真机不许在桌上松手'],['5 号机','2','抓起两次','2','夹得浅，换手时又夹偏 6.5 毫米'],['5 号机','3','没有开始','—','上次停下没复位，分不清手里有没有东西'],['5 号机','4','第一次完整换手，拧成 1 步','1','换手没接稳，主动停下'],['5 号机','5','完成 1 次换手','1','抓浅了，换手检查没通过'],['5 号机','6','读清颜色，完成 3 次换手','1','魔方在手里歪了，主动停下'],['5 号机','7','22 步全部拧完','0','最后六面没看清，不能确认复原'],
+ ['6 号机','1','没有开始','—','夹爪半合着，分不清手里有没有东西'],['6 号机','2','抓起魔方，读色三轮','0','读不清颜色'],['6 号机','3','没有开始','—','魔方在手里，空手退不开'],['6 号机','4','重新抓起，换手 6 次，读色三轮','0','读不清颜色'],['6 号机','5','从手里接着做，读色三轮','0','读不清颜色'],['6 号机','6','19 步全部拧完，递出','0','完成，已复原']].forEach((r,i,a)=>{
+  const tr=make('tr');if(i===a.length-1)tr.className='win';r.forEach((v,j)=>tr.append(make(j?'td':'th',v,j===3?'num':'')));$('runRows').append(tr);
+});
 updateNav();
 </script>
 </body></html>
